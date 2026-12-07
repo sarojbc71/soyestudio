@@ -60,7 +60,7 @@ Cloudflare serves `/about` from `about.html` and uses `404.html` for missing pag
 
 ### GitHub Pages (free)
 
-The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`. Turn it on under Settings, then Pages, then Source: GitHub Actions. Until a custom domain is set, the site lives at `https://<user>.github.io/<repo>/`, which is why the workflow sets `BASE_PATH`. Remove that line once the domain points at GitHub Pages.
+The workflow in `.github/workflows/deploy.yml` builds the site on every push to `main` and publishes it to the `gh-pages` branch, which GitHub Pages serves. Until a custom domain is set, the site lives at `https://<user>.github.io/<repo>/`, which is why the workflow sets `BASE_PATH`. Remove that line once the domain points at GitHub Pages.
 
 ## Still to wire up
 
