@@ -193,7 +193,6 @@ input, textarea, select { font: inherit; color: inherit; }
 @media (max-width: 900px) {
   .nav { display: none; }
   .menu-toggle { display: inline-block; }
-  .site-header__actions .btn { display: none; }
 }
 
 /* ---------- Page transition curtain ---------- */
