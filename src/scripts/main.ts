@@ -62,31 +62,58 @@ if (header) {
 initMenu({ scroll, reduced });
 
 /* ---------- Split headings into masked lines ---------- */
-function split(el: HTMLElement) {
-  const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true });
+// autoSplit re-splits when fonts load or the width changes. Building the animation in
+// onSplit lets GSAP carry its progress over to the new lines instead of snapping.
+function split(el: HTMLElement, animate?: (lines: HTMLElement[]) => gsap.core.Animation) {
+  const s = SplitText.create(el, {
+    type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
+    onSplit: animate ? (self) => animate(self.lines as HTMLElement[]) : undefined,
+  });
   el.style.visibility = 'visible';
   return s;
 }
 
 /* ---------- Loader, then the hero ---------- */
 const loader = $('[data-loader]');
-function heroIn() {
+
+// Everything the hero entrance moves starts hidden, so nothing shows at full strength
+// under the lifting loader and then blinks out when the entrance begins.
+const heroTargets = {
+  fade: $$('[data-hero-fade]'),
+  cases: $$('[data-case]'),
+  pics: $$('[data-case-media] picture'),
+  bar: $$('[data-header] .header__bar'),
+};
+if (!reduced && loader) {
+  gsap.set(heroTargets.fade, { opacity: 0, y: 24 });
+  gsap.set(heroTargets.cases, { opacity: 0, x: 60 });
+  gsap.set(heroTargets.pics, { scale: 1.14 });
+  gsap.set(heroTargets.bar, { opacity: 0, y: -12 });
+}
+
+// Built while the loader still covers the page, played as it lifts.
+function buildHero() {
   const title = $('[data-hero-title]');
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  let lineTween: gsap.core.Tween | null = null;
   if (title) {
-    if (reduced) { title.style.visibility = 'visible'; }
-    else {
-      const s = split(title);
-      tl.from(s.lines, { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0);
-    }
+    split(title, (lines) => {
+      // On a re-split, pick up at the same point on the new lines.
+      const progress = lineTween ? lineTween.progress() : 0;
+      lineTween?.kill();
+      lineTween = gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.09, ease: 'expo.out', paused: true });
+      lineTween.progress(progress);
+      if (tl.isActive() || progress > 0) lineTween.play();
+      return lineTween;
+    });
   }
-  tl.to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25);
-  tl.from('[data-case]', { opacity: 0, x: 80, duration: 1.4, stagger: 0.12 }, 0.3);
-  tl.from('[data-case-img]', { scale: 1.18, duration: 2, ease: 'expo.out' }, 0.3);
-  tl.from('[data-header] .header__bar', { opacity: 0, y: -16, duration: 1 }, 0.1);
+  tl.add(() => { lineTween?.play(0); }, 0)
+    .to(heroTargets.bar, { opacity: 1, y: 0, duration: 1 }, 0.1)
+    .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25)
+    .to(heroTargets.cases, { opacity: 1, x: 0, duration: 1.4, stagger: 0.12 }, 0.35)
+    .to(heroTargets.pics, { scale: 1, duration: 2 }, 0.35);
   return tl;
 }
-gsap.set('[data-hero-fade]', { opacity: 0, y: 24 });
 
 function runLoader(): Promise<void> {
   if (!loader) return Promise.resolve();
@@ -126,12 +153,15 @@ function runLoader(): Promise<void> {
       bar.style.transform = `scaleX(${progress.v / 100})`;
       if (progress.v >= 100) {
         gsap.ticker.remove(tick);
+        // Measure pins and split the headline now, while nothing is visible yet.
+        ScrollTrigger.refresh();
+        const hero = buildHero();
         const out = gsap.timeline({
           onComplete: () => { loader.remove(); root.classList.remove('is-loading'); scroll.start(); resolve(); },
         });
         out.to(chars, { yPercent: -110, duration: 0.6, ease: 'expo.in', stagger: 0.02 }, 0.05)
-          .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, 0.4)
-          .add(() => { heroIn(); }, 0.75);
+          .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.45)
+          .add(() => { hero.play(0); }, 0.8);
       }
     };
     gsap.ticker.add(tick);
@@ -148,11 +178,10 @@ function initReveals() {
     return;
   }
   for (const el of $$('[data-split]:not([data-hero-title])')) {
-    const s = split(el);
-    gsap.from(s.lines, {
+    split(el, (lines) => gsap.from(lines, {
       yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08,
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-    });
+    }));
   }
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 90%', once: true,
@@ -315,8 +344,9 @@ initPointer();
 initReviews({ reduced });
 initStrings({ reduced });
 
-runLoader().then(() => {
-  if (reduced) heroIn();
-  ScrollTrigger.refresh();
-});
-window.addEventListener('load', () => ScrollTrigger.refresh());
+if (reduced || !loader) {
+  $$<HTMLElement>('[data-hero-title]').forEach((el) => (el.style.visibility = 'visible'));
+}
+runLoader();
+// Late images can shift the layout: re-measure, but never under the loader or the entrance.
+window.addEventListener('load', () => { if (!root.classList.contains('is-loading')) ScrollTrigger.refresh(); });

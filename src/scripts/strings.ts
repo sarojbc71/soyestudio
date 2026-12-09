@@ -4,8 +4,9 @@ import lines from '../data/cta-lines.json';
 // The CTA's flow lines, played like guitar strings.
 // Each line is a chain of points held at both ends. A 1D wave equation moves them:
 // pluck one and the ripple runs to the ends, reflects, and rings out slowly.
-// Desktop: the cursor plucks any string it crosses. Touch: the strings strum
-// in turn when the panel scrolls into view, and a swipe across them plucks too.
+// Desktop: the cursor plucks any string it crosses. Touch screens get a calmer
+// version: the lines swell slowly like water, and a soft ripple spreads through them
+// when the panel scrolls into view or is tapped.
 
 type Str = {
   baseY: Float32Array; // resting y per node, in CSS px
@@ -105,12 +106,13 @@ export function initStrings({ reduced }: { reduced: boolean }) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx!.clearRect(0, 0, W, H);
     ctx!.lineCap = 'round';
-    for (const s of strings) {
+    const t = performance.now() / 1000;
+    strings.forEach((s, si) => {
       ctx!.beginPath();
-      let px = nodeX(0), py = s.baseY[0] + s.u[0];
+      let px = nodeX(0), py = s.baseY[0] + s.u[0] + water(si, px, s.baseY[0], t);
       ctx!.moveTo(px, py);
       for (let i = 1; i < NODES; i++) {
-        const x = nodeX(i), y = s.baseY[i] + s.u[i];
+        const x = nodeX(i), y = s.baseY[i] + s.u[i] + water(si, x, s.baseY[i], t);
         ctx!.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
         px = x; py = y;
       }
@@ -118,10 +120,39 @@ export function initStrings({ reduced }: { reduced: boolean }) {
       ctx!.strokeStyle = `rgba(255,255,255,${Math.min(0.75, s.alpha + s.glow * 0.45)})`;
       ctx!.lineWidth = 1 + s.glow * 0.8;
       ctx!.stroke();
-    }
+    });
   }
 
-  function loop() {
+  // Touch screens get water instead of strings: a slow swell along every line,
+  // and soft rings that spread out from a point and fade, a few pixels high at most.
+  type Ring = { x: number; y: number; t0: number; amp: number };
+  let rings: Ring[] = [];
+  function water(si: number, x: number, y: number, t: number) {
+    if (!touch) return 0;
+    let d = 1.2 * Math.sin(x * 0.011 + t * 0.8 + si * 0.55) + 0.6 * Math.sin(x * 0.024 - t * 0.55 + si * 1.3);
+    for (const r of rings) {
+      const age = t - r.t0;
+      const dist = Math.hypot(x - r.x, y - r.y);
+      const front = age * 170; // px per second
+      const band = (dist - front) / 70;
+      d += r.amp * Math.sin((dist - front) * 0.07) * Math.exp(-band * band) * Math.exp(-age / 1.4);
+    }
+    return d;
+  }
+  function ripple(x: number, y: number, amp: number) {
+    const t = performance.now() / 1000;
+    rings = rings.filter((r) => t - r.t0 < 5).concat({ x, y, t0: t, amp });
+    start();
+  }
+
+  let lastFrame = 0;
+  function loop(now: number) {
+    if (!inView) { running = false; return; }
+    if (touch) {
+      if (now - lastFrame >= 32) { lastFrame = now; draw(); }
+      requestAnimationFrame(loop);
+      return;
+    }
     const e = step();
     draw();
     if (e < 0.02 && !hovering) { running = false; return; }
@@ -154,15 +185,13 @@ export function initStrings({ reduced }: { reduced: boolean }) {
     last = p;
   }
 
-  // Touch: one strum, string by string, each time the panel comes into view.
-  let strummed = 0;
-  function strum() {
+  // Touch: one gentle ripple from the middle each time the panel comes into view.
+  let rippled = 0;
+  function enterRipple() {
     const now = performance.now();
-    if (now - strummed < 1500) return;
-    strummed = now;
-    strings.forEach((s, i) => {
-      setTimeout(() => pluck(s, W * (0.3 + 0.4 * Math.sin(i * 1.7) ** 2), (i % 2 ? -1 : 1) * (4.2 + (i % 3) * 0.8)), 70 + i * 45);
-    });
+    if (now - rippled < 2500) return;
+    rippled = now;
+    ripple(W / 2, H * 0.55, 5);
   }
 
   build();
@@ -175,9 +204,11 @@ export function initStrings({ reduced }: { reduced: boolean }) {
     panel.addEventListener('pointermove', onMove, { passive: true });
     panel.addEventListener('pointerleave', () => { hovering = false; last = null; });
   } else {
-    ScrollTrigger.create({ trigger: panel, start: 'top 75%', end: 'bottom 25%', onEnter: strum, onEnterBack: strum });
-    panel.addEventListener('pointerdown', (e) => { last = null; onMove(e); });
-    panel.addEventListener('pointermove', onMove, { passive: true });
-    panel.addEventListener('pointerup', () => (last = null));
+    ScrollTrigger.create({ trigger: panel, start: 'top 75%', end: 'bottom 25%', onEnter: enterRipple, onEnterBack: enterRipple });
+    // A tap drops a smaller ripple where the finger lands.
+    panel.addEventListener('pointerdown', (e) => {
+      const r = panel.getBoundingClientRect();
+      ripple(e.clientX - r.left, e.clientY - r.top, 3.5);
+    });
   }
 }
