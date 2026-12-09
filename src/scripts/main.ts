@@ -294,8 +294,10 @@ function initButtons() {
     const tl = gsap.timeline({ paused: true, defaults: { duration: 0.5, ease: 'power3.inOut', stagger: 0.018 } })
       .to(a, { yPercent: -110 }, 0)
       .to(b, { yPercent: 0 }, 0);
-    btn.addEventListener('pointerenter', () => tl.play());
-    btn.addEventListener('pointerleave', () => tl.reverse());
+    // Every hover rolls the same way (new letters up from below). Leaving resets instantly
+    // instead of playing backwards, so the letters never drop back in from the top.
+    btn.addEventListener('pointerenter', () => tl.restart());
+    btn.addEventListener('pointerleave', () => tl.pause(0));
   }
 }
 
