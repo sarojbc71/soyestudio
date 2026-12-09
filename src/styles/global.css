@@ -55,6 +55,25 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: clip; }
+
+/* The browser's scrollbar is hidden everywhere so it never takes width: locking scroll for the
+   loader or the menu can no longer shift the page. scrollbar.ts draws a floating one instead. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.sbar {
+  position: fixed; top: 4px; right: 3px; bottom: 4px; z-index: 250; width: 6px;
+  opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+}
+.sbar.is-visible { opacity: 1; pointer-events: auto; transition-duration: 0.15s; }
+.sbar.is-off, .menu-open .sbar, .is-loading .sbar { display: none; }
+.sbar__thumb {
+  position: absolute; top: 0; left: 0; right: 0; border-radius: 3px;
+  background: rgb(17 19 22 / 0.4); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45); cursor: grab; touch-action: none;
+  transition: background-color 0.2s, width 0.2s;
+}
+.sbar__thumb:hover, .sbar.is-dragging .sbar__thumb { background: rgb(17 19 22 / 0.55); }
+.sbar.is-dragging .sbar__thumb { cursor: grabbing; }
+@media (pointer: coarse) { .sbar { width: 4px; } .sbar.is-visible { pointer-events: none; } }
 body {
   margin: 0;
   background: var(--bg);

@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { initMenu } from './menu';
 import { initReviews } from './reviews';
 import { initStrings } from './strings';
+import { initScrollbar } from './scrollbar';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -62,6 +63,7 @@ if (header) {
 }
 
 initMenu({ scroll, reduced });
+initScrollbar({ jump: (y) => (lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y)) });
 
 /* ---------- Split headings into masked lines ---------- */
 // autoSplit re-splits when fonts load or the width changes. Building the animation in
