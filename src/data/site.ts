@@ -9,7 +9,7 @@ import imgBaba from '../assets/work/baba-seo.jpg';
 import imgBsy from '../assets/work/bsy-law.jpg';
 import imgZynetic from '../assets/work/zynetic.jpg';
 import imgFunk from '../assets/work/funkpiloten.jpg';
-import imgHexcon from '../assets/work/hexcon-design.jpg';
+import imgTemo from '../assets/work/temo-portfolio.jpg';
 import avSandrod from '../assets/avatars/sandrod-zot.jpg';
 
 export const site = {
@@ -111,7 +111,7 @@ export const projects: Project[] = [
   { title: 'BSY Law', tags: 'Branding, web design', image: imgBsy, alt: 'BSY Law diamond logo over a Frankfurt building' },
   { title: 'Zynetic', tags: 'Figma to Webflow', image: imgZynetic, alt: 'Zynetic EV charging website on a tablet', url: 'https://www.zynetic.co/' },
   { title: 'Funkpiloten', tags: 'Web design', image: imgFunk, alt: 'Funkpiloten courier website on a laptop', },
-  { title: 'Hexcon design', tags: 'Figma to Webflow', image: imgHexcon, alt: 'Hexcon design brand spectrum page', url: 'https://hexcon.design/' },
+  { title: 'Temo portfolio', tags: 'Webflow template', image: imgTemo, alt: 'Portfolio home page for Temo, a product designer' },
 ];
 
 export const reasons = [

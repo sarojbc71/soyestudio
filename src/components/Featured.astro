@@ -20,8 +20,8 @@ import { projects, site } from '../data/site';
                   src={p.image}
                   alt={p.alt}
                   formats={['avif', 'webp']}
-                  widths={[400, 600, 880, 1320]}
-                  sizes="(min-width: 1024px) 440px, (min-width: 768px) 352px, 350px"
+                  widths={[400, 700, 880, 1320]}
+                  sizes="(min-width: 1024px) 440px, (min-width: 768px) calc(50vw - 30px), calc(100vw - 40px)"
                   loading="lazy"
                   class="project__img"
                 />
@@ -41,7 +41,7 @@ import { projects, site } from '../data/site';
 
     <div class="featured__more" data-reveal>
       <a class="btn" href={site.allProjects} target="_blank" rel="noopener">
-        <span class="btn__label"><span>See all projects</span><span aria-hidden="true">See all projects</span></span>
+        <span class="btn__label"><span>View all projects</span><span aria-hidden="true">View all projects</span></span>
       </a>
     </div>
   </div>
@@ -50,16 +50,20 @@ import { projects, site } from '../data/site';
 <style>
   /* Grid and spacing from the design: 1 column on phones, 2 on tablets, 3 on desktop. */
   .featured { background: var(--bg-2); }
-  .featured__grid { display: grid; gap: 36px; margin-top: 32px; }
-  @media (min-width: 768px) { .featured__grid { grid-template-columns: repeat(2, 1fr); gap: 40px 16px; margin-top: 40px; } }
+  .featured__grid { display: grid; gap: 30px; margin-top: 32px; }
+  @media (min-width: 768px) { .featured__grid { grid-template-columns: repeat(2, 1fr); gap: 32px 12px; margin-top: 40px; } }
   @media (min-width: 1024px) { .featured__grid { grid-template-columns: repeat(3, 1fr); gap: 32px 20px; margin-top: 48px; } }
 
   .project__inner { display: block; }
-  .project__media { position: relative; aspect-ratio: 350 / 240; overflow: hidden; background: var(--bg); }
-  @media (min-width: 768px) { .project__media { aspect-ratio: 352 / 260; } }
-  @media (min-width: 1024px) { .project__media { aspect-ratio: 440 / 320; } }
-  .project__media :global(picture), .project__media :global(img) { width: 100%; height: 100%; }
-  .project__media :global(img) { object-fit: cover; transition: transform 1.2s var(--ease); }
+  /* Width is the column width; the height comes from the aspect ratio in the design. */
+  .project__media { position: relative; overflow: hidden; background: var(--bg); }
+  .project__media :global(picture) { display: block; width: 100%; }
+  .project__media :global(img) {
+    display: block; width: 100%; height: auto; aspect-ratio: 350 / 255;
+    object-fit: cover; transition: transform 1.2s var(--ease);
+  }
+  @media (min-width: 768px) { .project__media :global(img) { aspect-ratio: 354 / 257; } }
+  @media (min-width: 1024px) { .project__media :global(img) { aspect-ratio: 440 / 320; } }
   .project__text { display: grid; gap: 4px; margin-top: 16px; }
   @media (min-width: 1024px) { .project__text { gap: 12px; margin-top: 32px; } }
   @media (hover: hover) {
