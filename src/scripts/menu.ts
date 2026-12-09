@@ -29,10 +29,10 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
     tl?.kill();
     if (reduced) { gsap.set(panel, { clipPath: 'none' }); }
     else {
-      tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .fromTo(panel, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)' }, { clipPath: 'inset(0 0 0% 0 round 0 0 12px 12px)', duration: 0.6, ease: 'expo.inOut' })
-        .fromTo(items, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.2)
-        .fromTo(foot, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 0.35);
+      tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .fromTo(panel, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)' }, { clipPath: 'inset(0 0 0% 0 round 0 0 12px 12px)', duration: 0.75, ease: 'power3.inOut' })
+        .fromTo(items, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.07 }, 0.3)
+        .fromTo(foot, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5);
     }
     requestAnimationFrame(() => closeBtn!.focus());
   }
@@ -51,7 +51,9 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
     tl?.kill();
     if (reduced) return done();
     tl = gsap.timeline({ onComplete: done })
-      .to(panel, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)', duration: 0.5, ease: 'expo.inOut' });
+      .to(foot, { opacity: 0, y: 8, duration: 0.3, ease: 'power2.in' }, 0)
+      .to([...items].reverse(), { yPercent: 60, opacity: 0, duration: 0.35, stagger: 0.04, ease: 'power2.in' }, 0)
+      .fromTo(panel, { clipPath: 'inset(0 0 0% 0 round 0 0 12px 12px)' }, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)', duration: 0.65, ease: 'power3.inOut', immediateRender: false }, 0.2);
   }
 
   openBtn.addEventListener('click', open);

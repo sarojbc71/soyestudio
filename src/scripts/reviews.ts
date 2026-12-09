@@ -12,23 +12,27 @@ export function initReviews({ reduced }: { reduced: boolean }) {
   const n = cards.length;
   let index = 0;
   let busy = false;
+  let tl: gsap.core.Timeline | null = null;
 
+  const mark = (i: number) => dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
   const show = (i: number) => {
     cards.forEach((c, k) => {
       const on = k === i;
       c.classList.toggle('is-active', on);
       if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
     });
-    dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+    mark(i);
   };
   show(0);
 
   function go(to: number, dir: 1 | -1, fromX = 0) {
-    if (busy || to === index) return;
+    if (busy) tl?.progress(1);
+    if ((to + n) % n === index) return;
     busy = true;
     const from = cards[index];
     const next = cards[(to + n) % n];
     index = (to + n) % n;
+    mark(index);
     if (live) live.textContent = `Review ${index + 1} of ${n}, from ${next.querySelector('.review__name')?.textContent}`;
 
     if (reduced) { show(index); busy = false; return; }
@@ -36,7 +40,7 @@ export function initReviews({ reduced }: { reduced: boolean }) {
     next.removeAttribute('aria-hidden');
     gsap.set(next, { zIndex: 1 });
     gsap.set(from, { zIndex: 2 });
-    const tl = gsap.timeline({
+    tl = gsap.timeline({
       onComplete: () => { gsap.set([from, next], { clearProps: 'all' }); show(index); busy = false; },
     });
     // A shuffle: the top card slides out, tucks behind the next one and fades there. Only the cards
@@ -63,7 +67,8 @@ export function initReviews({ reduced }: { reduced: boolean }) {
   // Drag or swipe the top card.
   let startX = 0, dx = 0, dragging = false, pid = -1;
   deck.addEventListener('pointerdown', (e) => {
-    if (busy || (e.target as HTMLElement).closest('a, button')) return;
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    if (busy) tl?.progress(1);
     dragging = true; startX = e.clientX; dx = 0; pid = e.pointerId;
   });
   deck.addEventListener('pointermove', (e) => {
@@ -71,6 +76,7 @@ export function initReviews({ reduced }: { reduced: boolean }) {
     dx = e.clientX - startX;
     if (Math.abs(dx) > 6 && !deck.hasPointerCapture(pid)) deck.setPointerCapture(pid);
     gsap.set(cards[index], { x: dx, rotate: dx / 30 });
+    mark(Math.abs(dx) > 80 ? (index + (dx < 0 ? 1 : -1) + n) % n : index);
   });
   const end = () => {
     if (!dragging) return;
@@ -81,6 +87,7 @@ export function initReviews({ reduced }: { reduced: boolean }) {
       gsap.set(card, { rotate: 0 });
       go(dir < 0 ? index + 1 : index - 1, dir, dx);
     } else {
+      mark(index);
       gsap.to(cards[index], { x: 0, rotate: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' });
     }
   };
