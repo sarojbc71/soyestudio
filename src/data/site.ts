@@ -121,7 +121,7 @@ export type Project = { title: string; tags: string; image: ImageMetadata; alt: 
 export const projects: Project[] = [
   { title: 'The Logan School', tags: 'Web redesign', image: imgLogan, alt: 'The Logan School home page: Cultivating the curiosities of gifted children', url: 'https://www.theloganschool.org/' },
   { title: 'BABA SEO', tags: 'Figma to Webflow', image: imgBaba, alt: 'BABA SEO website hero: Transform your SEO into a revenue engine', url: 'https://www.baba-seo.com/' },
-  { title: 'BSY Law', tags: 'Branding, web design', image: imgBsy, alt: 'BSY Law diamond logo over a Frankfurt building' },
+  { title: 'BSY Law', tags: 'Branding, web design', image: imgBsy, alt: 'BSY Law diamond logo over a Frankfurt building', url: 'https://www.bsy-law.de/' },
   { title: 'Zynetic', tags: 'Figma to Webflow', image: imgZynetic, alt: 'Zynetic EV charging website on a tablet', url: 'https://www.zynetic.co/' },
   { title: 'Funkpiloten', tags: 'Web design', image: imgFunk, alt: 'Funkpiloten courier website on a laptop', url: 'https://die-funkpiloten.webflow.io/' },
   { title: 'Temo portfolio', tags: 'Webflow template', image: imgTemo, alt: 'Portfolio home page for Temo, a product designer', url: 'https://mosulaa.com/' },
