@@ -53,12 +53,13 @@ export function initReviews({ reduced }: { reduced: boolean }) {
       .fromTo(next, { scale: 0.97, y: 10 }, { scale: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 0.2);
   }
 
-  // Arrows and dots send the card out to the right, away from the heading; a drag follows the hand.
+  // Next sends the top card out to the right, previous to the left; a dot goes the way of its
+  // position (right for a later review, left for an earlier one) and a drag follows the hand.
   const nextFn = () => go(index + 1, 1);
-  const prevFn = () => go(index - 1, 1);
+  const prevFn = () => go(index - 1, -1);
   section.querySelector('[data-review-next]')?.addEventListener('click', nextFn);
   section.querySelector('[data-review-prev]')?.addEventListener('click', prevFn);
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i, 1)));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i, i > index ? 1 : -1)));
   deck.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); nextFn(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prevFn(); }
