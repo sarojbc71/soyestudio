@@ -50,6 +50,8 @@ if (header) {
     start: 0,
     end: 'max',
     onUpdate: (self) => {
+      // The header stays put under the loader: no state changes until the page is shown.
+      if (root.classList.contains('is-loading')) return;
       const y = self.scroll();
       header.classList.toggle('is-scrolled', y > 10);
       const goingDown = y > last;
@@ -82,13 +84,11 @@ const heroTargets = {
   fade: $$('[data-hero-fade]'),
   cases: $$('[data-case]'),
   pics: $$('[data-case-media] picture'),
-  bar: $$('[data-header] .header__bar'),
 };
 if (!reduced && loader) {
   gsap.set(heroTargets.fade, { opacity: 0, y: 24 });
   gsap.set(heroTargets.cases, { opacity: 0, x: 60 });
   gsap.set(heroTargets.pics, { scale: 1.14 });
-  gsap.set(heroTargets.bar, { opacity: 0, y: -12 });
 }
 
 // Built while the loader still covers the page, played as it lifts.
@@ -108,7 +108,6 @@ function buildHero() {
     });
   }
   tl.add(() => { lineTween?.play(0); }, 0)
-    .to(heroTargets.bar, { opacity: 1, y: 0, duration: 1 }, 0.1)
     .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25)
     .to(heroTargets.cases, { opacity: 1, x: 0, duration: 1.4, stagger: 0.12 }, 0.35)
     .to(heroTargets.pics, { scale: 1, duration: 2 }, 0.35);
@@ -137,19 +136,19 @@ function runLoader(): Promise<void> {
   const total = waits.length;
   const target = { v: 0 };
   waits.forEach((p) => p.then(() => { done++; target.v = (done / total) * 100; }));
-  const minTime = quick ? 0.6 : 1.8;
+  const minTime = quick ? 0.8 : 2;
   const t0 = performance.now();
 
   return new Promise((resolve) => {
     const intro = gsap.timeline();
     intro.to(chars, { y: 0, duration: quick ? 0.6 : 1, ease: 'expo.out', stagger: 0.035 });
     const tick = () => {
-      // Ease the counter toward real progress, and never finish before the intro has played.
-      const cap = Math.min(100, ((performance.now() - t0) / 1000 / minTime) * 100);
-      const goal = Math.min(target.v, cap);
-      progress.v += (goal - progress.v) * 0.14;
-      if (goal >= 100 && progress.v > 99.4) progress.v = 100;
-      count.textContent = String(Math.round(progress.v));
+      // A steady count from 000 to 100 over a fixed time. If the page is not ready yet it rests
+      // at 099, and only reaches 100 once fonts and the first image have loaded. It never goes back.
+      const t = Math.min(1, (performance.now() - t0) / 1000 / minTime);
+      const timed = 100 * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+      progress.v = Math.max(progress.v, Math.min(timed, target.v >= 100 ? 100 : 99));
+      count.textContent = String(Math.floor(progress.v)).padStart(3, '0');
       bar.style.transform = `scaleX(${progress.v / 100})`;
       if (progress.v >= 100) {
         gsap.ticker.remove(tick);
@@ -157,7 +156,7 @@ function runLoader(): Promise<void> {
         ScrollTrigger.refresh();
         const hero = buildHero();
         const out = gsap.timeline({
-          onComplete: () => { loader.remove(); root.classList.remove('is-loading'); scroll.start(); resolve(); },
+          onComplete: () => { loader.remove(); root.classList.remove('is-loading'); header?.classList.toggle('is-scrolled', window.scrollY > 10); scroll.start(); resolve(); },
         });
         out.to(chars, { yPercent: -110, duration: 0.6, ease: 'expo.in', stagger: 0.02 }, 0.05)
           .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.45)
@@ -216,71 +215,60 @@ function initReveals() {
   }
 }
 
-/* ---------- Hero case studies: pinned horizontal scroll on desktop ---------- */
+/* ---------- Hero case studies: an endless marquee you can also drag ---------- */
 function initCases() {
   const wrap = $('[data-cases]');
   const track = $('[data-cases-track]');
-  const bar = $('[data-cases-progress]');
-  if (!wrap || !track) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-    root.classList.add('has-pin');
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    const tween = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: wrap,
-        start: () => `top ${Math.max(80, (window.innerHeight - wrap.offsetHeight) / 2)}`,
-        end: () => `+=${distance()}`,
-        pin: $('[data-hero]'),
-        pinSpacing: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => { if (bar) bar.style.transform = `scaleX(${0.333 + self.progress * 0.667})`; },
-      },
-    });
-    // Each image drifts inside its frame for depth.
-    for (const img of $$('[data-case-img] img, img[data-case-img]')) {
-      gsap.fromTo(img, { xPercent: -6, scale: 1.12 }, { xPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: img.closest('[data-case]'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
+  if (!wrap || !track || reduced) return;
+  root.classList.add('has-cases-marquee');
+  // Two extra copies so the loop never shows a gap, whatever the screen width.
+  const originals = $$('[data-case]', track);
+  for (let k = 0; k < 2; k++) {
+    for (const li of originals) {
+      const c = li.cloneNode(true) as HTMLElement;
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('img').forEach((img) => { img.loading = 'lazy'; img.removeAttribute('fetchpriority'); });
+      track.appendChild(c);
     }
-    return () => root.classList.remove('has-pin');
-  });
-  // Touch layouts swipe natively; keep the progress line in step.
-  mm.add('(max-width: 1023px)', () => {
-    const onScroll = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      if (bar && max > 0) bar.style.transform = `scaleX(${0.333 + (track.scrollLeft / max) * 0.667})`;
-    };
-    track.addEventListener('scroll', onScroll, { passive: true });
-    return () => track.removeEventListener('scroll', onScroll);
-  });
-}
+  }
+  const setWidth = () => {
+    const first = originals[0], next = track.children[originals.length] as HTMLElement;
+    return next.offsetLeft - first.offsetLeft;
+  };
+  let w = setWidth();
+  window.addEventListener('resize', () => (w = setWidth()));
 
-/* ---------- Logo marquee that speeds up with scroll velocity ---------- */
-function initMarquee() {
-  const track = $('[data-marquee-track]');
-  if (!track || reduced) return;
-  root.classList.add('has-marquee');
-  let x = 0, boost = 0, dir = 1, paused = false;
-  const base = 0.45;
-  const marquee = $('[data-marquee]')!;
-  marquee.addEventListener('pointerenter', () => (paused = true));
-  marquee.addEventListener('pointerleave', () => (paused = false));
-  ScrollTrigger.create({
-    trigger: marquee, start: 'top bottom', end: 'bottom top',
-    onUpdate: (self) => { boost = Math.min(12, Math.abs(self.getVelocity()) / 220); dir = self.direction; },
+  const speed = window.innerWidth < 768 ? 0.5 : 0.7; // px per frame at 60fps
+  let x = 0, v = 0, dragging = false, lastX = 0, lastT = 0, visible = true;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(wrap);
+
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+  track.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true; lastX = e.clientX; lastT = performance.now(); v = 0;
+    track.setPointerCapture(e.pointerId);
+    root.classList.add('is-dragging-cases');
   });
-  let visible = false;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(marquee);
+  track.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const now = performance.now(), dx = e.clientX - lastX;
+    x += dx;
+    v = (dx / Math.max(1, now - lastT)) * 16.67; // px per frame
+    lastX = e.clientX; lastT = now;
+  });
+  const end = () => { dragging = false; root.classList.remove('is-dragging-cases'); };
+  track.addEventListener('pointerup', end);
+  track.addEventListener('pointercancel', end);
+
   gsap.ticker.add((_, dt) => {
-    if (!visible) return;
-    const speed = paused ? 0 : (base + boost) * dir;
-    boost *= 0.92;
-    x -= speed * (dt / 16.67);
-    const half = track.scrollWidth / 2;
-    if (x <= -half) x += half;
-    if (x > 0) x -= half;
+    if (!visible && !dragging) return;
+    const f = dt / 16.67;
+    if (!dragging) {
+      // Fling momentum eases back into the steady leftward drift.
+      v += (-speed - v) * Math.min(1, 0.04 * f);
+      x += v * f;
+    }
+    if (w > 0) { x = ((x % w) - w) % w; } // keep x in (-w, 0]
     track.style.transform = `translate3d(${x}px,0,0)`;
   });
 }
@@ -305,12 +293,10 @@ function initPointer() {
     document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
     document.addEventListener('pointerover', (e) => {
       const t = e.target as HTMLElement;
-      const view = t.closest('[data-cursor-view]');
       const link = t.closest('a, button');
       const dark = t.closest('.on-dark');
-      cursor.classList.toggle('is-view', !!view);
-      cursor.classList.toggle('is-link', !view && !!link);
-      cursor.classList.toggle('is-hidden', !!dark && !view);
+      cursor.classList.toggle('is-link', !!link);
+      cursor.classList.toggle('is-hidden', !!dark);
     });
   }
   for (const el of $$('[data-magnetic]')) {
@@ -323,22 +309,11 @@ function initPointer() {
     });
     el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
   }
-  for (const card of $$('[data-tilt]')) {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', `${px * 100}%`);
-      card.style.setProperty('--my', `${py * 100}%`);
-      gsap.to(card, { rotateY: (px - 0.5) * 6, rotateX: (0.5 - py) * 6, y: -6, transformPerspective: 900, duration: 0.6, ease: 'power3' });
-    });
-    card.addEventListener('pointerleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.5)' }));
-  }
 }
 
 /* ---------- Boot ---------- */
 initReveals();
 initCases();
-initMarquee();
 initWordmark();
 initPointer();
 initReviews({ reduced });

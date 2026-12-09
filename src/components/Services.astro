@@ -75,7 +75,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .marquee__item { flex: none; padding-right: clamp(40px, 6vw, 72px); }
   .marquee__item img { max-width: none; filter: grayscale(1) contrast(0.9); opacity: 0.62; transition: opacity 0.4s, filter 0.4s; }
   @media (hover: hover) { .marquee__item img:hover { filter: none; opacity: 1; } }
-  /* Before JavaScript runs, a CSS loop keeps the logos moving. */
-  :global(html:not(.has-marquee)) .marquee__track { animation: marquee 40s linear infinite; }
+  /* A steady right-to-left loop; the track holds two copies, so -50% loops seamlessly. */
+  .marquee__track { animation: marquee 45s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
   @keyframes marquee { to { transform: translateX(-50%); } }
 </style>

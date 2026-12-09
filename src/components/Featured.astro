@@ -14,7 +14,7 @@ import { projects } from '../data/site';
         const Tag = p.url ? 'a' : 'div';
         return (
           <li class="project" data-project>
-            <Tag class="project__inner" {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener', 'data-cursor-view': '' } : {})}>
+            <Tag class="project__inner" {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener' } : {})}>
               <div class="project__media" data-clip>
                 <Picture
                   src={p.image}
@@ -50,13 +50,11 @@ import { projects } from '../data/site';
   .project__inner { display: block; }
   .project__media { position: relative; aspect-ratio: 11 / 8; overflow: hidden; background: var(--bg); }
   .project__media :global(picture), .project__media :global(img) { width: 100%; height: 100%; }
-  .project__media :global(img) { object-fit: cover; transition: transform 1.1s var(--ease); }
+  .project__media :global(img) { object-fit: cover; transition: transform 1.2s var(--ease); }
   .project__text { display: grid; gap: 6px; margin-top: 20px; }
   .project__text .body { color: var(--ink-3); }
   @media (min-width: 1024px) { .project__text { gap: 12px; margin-top: 28px; } }
   @media (hover: hover) {
-    a.project__inner:hover :global(img) { transform: scale(1.045); }
-    a.project__inner .project__title { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--ease); }
-    a.project__inner:hover .project__title { background-size: 100% 1px; }
+    a.project__inner:hover :global(img) { transform: scale(1.015); }
   }
 </style>

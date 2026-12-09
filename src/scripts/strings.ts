@@ -77,24 +77,24 @@ export function initStrings({ reduced }: { reduced: boolean }) {
   // Give a string a kick around x, shaped like a finger, not a needle.
   function pluck(s: Str, x: number, amount: number) {
     const f = ((x + W * 0.03) / (W * 1.06)) * (NODES - 1);
-    const width = 4.5;
+    const width = 7;
     for (let i = 1; i < NODES - 1; i++) {
       const d = (i - f) / width;
       s.v[i] += amount * Math.exp(-d * d);
     }
-    s.glow = Math.min(1, s.glow + Math.abs(amount) / 8);
+    s.glow = Math.min(1, s.glow + Math.abs(amount) / 10);
     start();
   }
 
   function step() {
     const k = 0.42;     // tension: how fast the wave travels
-    const damp = 0.0065; // how long a string rings
+    const damp = 0.018; // how long a string rings: short, so it settles quickly
     let energy = 0;
     for (const s of strings) {
       const { u, v } = s;
       for (let sub = 0; sub < 3; sub++) {
         for (let i = 1; i < NODES - 1; i++) v[i] += k * (u[i - 1] + u[i + 1] - 2 * u[i]) - damp * v[i];
-        for (let i = 1; i < NODES - 1; i++) { u[i] += v[i]; if (u[i] > 40) u[i] = 40; else if (u[i] < -40) u[i] = -40; }
+        for (let i = 1; i < NODES - 1; i++) { u[i] += v[i]; if (u[i] > 6) u[i] = 6; else if (u[i] < -6) u[i] = -6; }
       }
       for (let i = 1; i < NODES - 1; i++) energy += u[i] * u[i] + v[i] * v[i];
       s.glow *= 0.965;
@@ -117,8 +117,8 @@ export function initStrings({ reduced }: { reduced: boolean }) {
         px = x; py = y;
       }
       ctx!.lineTo(px, py);
-      ctx!.strokeStyle = `rgba(255,255,255,${Math.min(0.75, s.alpha + s.glow * 0.45)})`;
-      ctx!.lineWidth = 1 + s.glow * 0.8;
+      ctx!.strokeStyle = `rgba(255,255,255,${Math.min(0.4, s.alpha + s.glow * 0.12)})`;
+      ctx!.lineWidth = 1 + s.glow * 0.2;
       ctx!.stroke();
     });
   }
@@ -129,13 +129,13 @@ export function initStrings({ reduced }: { reduced: boolean }) {
   let rings: Ring[] = [];
   function water(si: number, x: number, y: number, t: number) {
     if (!touch) return 0;
-    let d = 1.2 * Math.sin(x * 0.011 + t * 0.8 + si * 0.55) + 0.6 * Math.sin(x * 0.024 - t * 0.55 + si * 1.3);
+    let d = 0.6 * Math.sin(x * 0.01 + t * 0.5 + si * 0.55) + 0.25 * Math.sin(x * 0.022 - t * 0.35 + si * 1.3);
     for (const r of rings) {
       const age = t - r.t0;
       const dist = Math.hypot(x - r.x, y - r.y);
-      const front = age * 170; // px per second
+      const front = age * 120; // px per second
       const band = (dist - front) / 70;
-      d += r.amp * Math.sin((dist - front) * 0.07) * Math.exp(-band * band) * Math.exp(-age / 1.4);
+      d += r.amp * Math.sin((dist - front) * 0.07) * Math.exp(-band * band) * Math.exp(-age / 1.2);
     }
     return d;
   }
@@ -177,7 +177,7 @@ export function initStrings({ reduced }: { reduced: boolean }) {
         const a = last.y - yAt(s, last.x);
         const b = p.y - yAt(s, p.x);
         if ((a < 0 && b >= 0) || (a > 0 && b <= 0)) {
-          const amt = Math.max(-7, Math.min(7, vy * 0.55 + Math.sign(vy || 1) * 1.6));
+          const amt = Math.max(-1.6, Math.min(1.6, vy * 0.15 + Math.sign(vy || 1) * 0.5));
           pluck(s, p.x, amt);
         }
       }
@@ -191,7 +191,7 @@ export function initStrings({ reduced }: { reduced: boolean }) {
     const now = performance.now();
     if (now - rippled < 2500) return;
     rippled = now;
-    ripple(W / 2, H * 0.55, 5);
+    ripple(W / 2, H * 0.55, 2);
   }
 
   build();
@@ -208,7 +208,7 @@ export function initStrings({ reduced }: { reduced: boolean }) {
     // A tap drops a smaller ripple where the finger lands.
     panel.addEventListener('pointerdown', (e) => {
       const r = panel.getBoundingClientRect();
-      ripple(e.clientX - r.left, e.clientY - r.top, 3.5);
+      ripple(e.clientX - r.left, e.clientY - r.top, 1.5);
     });
   }
 }

@@ -152,8 +152,5 @@ ul, ol { padding: 0; list-style: none; }
   }
   .cursor.is-visible { opacity: 1; }
   .cursor.is-link { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgb(15 82 87 / 0.12); }
-  .cursor.is-view { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--brand); }
   .cursor.is-hidden { opacity: 0; }
-  .cursor__label { font-size: 13px; font-weight: 500; opacity: 0; transform: scale(0.6); transition: opacity 0.3s, transform 0.45s var(--ease); }
-  .cursor.is-view .cursor__label { opacity: 1; transform: none; }
 }
