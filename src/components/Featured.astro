@@ -60,15 +60,12 @@ import { projects, site } from '../data/site';
   .project__media :global(picture) { display: block; width: 100%; }
   .project__media :global(img) {
     display: block; width: 100%; height: auto; aspect-ratio: 350 / 255;
-    object-fit: cover; transition: transform 1.2s var(--ease);
+    object-fit: cover;
   }
   @media (min-width: 768px) { .project__media :global(img) { aspect-ratio: 354 / 257; } }
   @media (min-width: 1024px) { .project__media :global(img) { aspect-ratio: 440 / 320; } }
   .project__text { display: grid; gap: 4px; margin-top: 16px; }
   @media (min-width: 1024px) { .project__text { gap: 12px; margin-top: 32px; } }
-  @media (hover: hover) {
-    a.project__inner:hover :global(img) { transform: scale(1.015); }
-  }
 
   .featured__more { display: flex; justify-content: center; margin-top: 32px; }
   .featured__more .btn { width: 100%; }
