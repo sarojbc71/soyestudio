@@ -30,14 +30,14 @@ Open http://localhost:4321. `npm run build` writes the finished site to `dist/`,
 
 ## Motion
 
-- **Page loader.** A teal panel with the wordmark and a counter driven by real loading (fonts and the first hero image). It lifts away and the hero headline rises line by line. Repeat visits in the same session get a shorter version.
+- **Page loader.** A teal panel with the wordmark and a counter that runs steadily from 000 to 100, finishing once the fonts and first hero image have loaded. It lifts away and the hero headline rises line by line. Repeat visits in the same session get a shorter version.
 - **Smooth scroll.** Lenis, synced with GSAP ScrollTrigger. In-page links glide to their section.
 - **Hero case studies.** On desktop the section pins and the cards move sideways as you scroll, with the images drifting inside their frames. On touch screens they swipe with scroll snap.
 - **Reveals.** Headings rise line by line (GSAP SplitText), images open like a blind, rules draw across and the service icons draw their strokes.
 - **Logo marquee.** A steady right-to-left loop, not tied to scrolling.
 - **Review deck.** Arrows, dots, the keyboard or a drag throw the top card aside and the next one settles in.
 - **CTA lines.** Kept very subtle. On desktop the flow lines from the design act as strings: moving the cursor across one gives it a soft, short ripple. On phones and tablets the lines swell slowly like water, with a faint ripple when the panel scrolls into view or is tapped.
-- **Small touches.** Buttons roll their label letter by letter on hover (GSAP SplitText), a very slight zoom on project images, and a light sweep across the footer wordmark.
+- **Small touches.** Buttons roll their label letter by letter on hover (GSAP SplitText) and a very slight zoom on project images.
 
 Everything respects `prefers-reduced-motion`: the loader is skipped, content shows at once, and the strings stay still.
 

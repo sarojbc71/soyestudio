@@ -273,15 +273,6 @@ function initCases() {
   });
 }
 
-/* ---------- Footer wordmark rises and a light sweeps across it ---------- */
-function initWordmark() {
-  const mark = $('[data-wordmark]');
-  if (!mark || reduced) return;
-  gsap.from(mark, { yPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: mark, start: 'top bottom', end: 'bottom bottom', scrub: true } });
-  const shine = $('[data-wordmark-shine]', mark);
-  if (shine) gsap.fromTo(shine, { attr: { x: -300 } }, { attr: { x: 1306 }, duration: 3.2, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.5 });
-}
-
 /* ---------- Buttons: a letter-by-letter roll on hover (fine pointers only) ---------- */
 function initButtons() {
   if (!finePointer || reduced) return;
@@ -304,7 +295,6 @@ function initButtons() {
 /* ---------- Boot ---------- */
 initReveals();
 initCases();
-initWordmark();
 initButtons();
 initReviews({ reduced });
 initStrings({ reduced });
