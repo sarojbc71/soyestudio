@@ -124,7 +124,7 @@ export const projects: Project[] = [
   { title: 'BSY Law', tags: 'Branding, web design', image: imgBsy, alt: 'BSY Law diamond logo over a Frankfurt building' },
   { title: 'Zynetic', tags: 'Figma to Webflow', image: imgZynetic, alt: 'Zynetic EV charging website on a tablet', url: 'https://www.zynetic.co/' },
   { title: 'Funkpiloten', tags: 'Web design', image: imgFunk, alt: 'Funkpiloten courier website on a laptop', },
-  { title: 'Temo portfolio', tags: 'Webflow template', image: imgTemo, alt: 'Portfolio home page for Temo, a product designer' },
+  { title: 'Temo portfolio', tags: 'Webflow template', image: imgTemo, alt: 'Portfolio home page for Temo, a product designer', url: 'https://mosulaa.com/' },
 ];
 
 export const reasons = [
