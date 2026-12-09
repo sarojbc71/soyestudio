@@ -37,13 +37,16 @@ export type Link = { label: string; url?: string };
 // Section anchors stand in for the About and Pricing pages until those pages exist.
 // Pricing points at the booking panel, where pricing is discussed.
 
+// Home goes back to the top; Get in touch goes to the footer, which holds the contact details.
 export const nav = [
+  { label: 'Home', href: '#main' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
   { label: 'Pricing', href: '#contact' },
+  { label: 'Get in touch', href: '#get-in-touch' },
 ];
-// The mobile menu lists Work first, as in the design.
-export const mobileNav = [nav[1], nav[0], nav[2]];
+// The mobile menu lists Work before About, as in the design.
+export const mobileNav = [nav[0], nav[2], nav[1], nav[3], nav[4]];
 
 export const footerLinks: { head: string; links: Link[] }[] = [
   { head: 'Quick links', links: [{ label: 'About', url: '#about' }, { label: 'Pricing', url: '#contact' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },

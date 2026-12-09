@@ -9,7 +9,8 @@
   --card: #f7fafc;
   --frost: rgb(255 255 255 / 0.45);
   --frost-line: rgb(255 255 255 / 0.8);
-  --line: rgb(17 19 22 / 0.12);
+  --border-subtle: #1113161f; /* color/border/subtle in the design */
+  --line: var(--border-subtle);
   --ink: #111316;
   --ink-2: rgb(17 19 22 / 0.65);
   --ink-3: rgb(17 19 22 / 0.55); /* muted, kept at 4.5:1 on the page blue */
