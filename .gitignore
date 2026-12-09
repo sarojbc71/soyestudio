@@ -4,3 +4,4 @@ dist
 *.log
 soyestudio-site.zip
 preview-*.png
+.astro

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Featured from '../components/Featured.astro';
+import Why from '../components/Why.astro';
+import Reviews from '../components/Reviews.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+import { services, site } from '../data/site';
+
+// Describes what the studio sells, for search engines that read structured data.
+const offers = {
+  '@type': 'OfferCatalog',
+  '@id': `${site.url}/#services`,
+  name: 'Webflow website services',
+  itemListElement: services.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: s.title, description: s.text, provider: { '@id': `${site.url}/#studio` } },
+  })),
+};
+---
+<Base schema={[offers]}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Services />
+    <Featured />
+    <div class="sky">
+      <Why />
+      <Reviews />
+      <Cta />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* The page blue fades to white under the reviews, as in the design. */
+  .sky { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 42%, #fff 100%); }
+</style>

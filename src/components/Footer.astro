@@ -1,0 +1,96 @@
+---
+import { site } from '../data/site';
+import wordmarkPath from '../data/wordmark-path.txt?raw';
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark" aria-labelledby="footer-title">
+  <div class="container">
+    <div class="footer__top">
+      <p id="footer-title" class="h2 footer__statement" data-split>Building accessible visuals designed for real-world use.</p>
+      <nav class="footer__cols" aria-label="Footer">
+        <div class="footer__col">
+          <p class="footer__head">Quick links</p>
+          <ul>
+            <li><a href="#about" data-scroll-link>About</a></li>
+            <li><a href="#work" data-scroll-link>Work</a></li>
+            <li><a href={`mailto:${site.email}`}>Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Explore</p>
+          <ul>
+            <li><a href="#work" data-scroll-link>Case studies</a></li>
+            <li><a href="#reviews" data-scroll-link>Reviews</a></li>
+            <li><a href={site.booking} target="_blank" rel="noopener">Book a call</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Socials</p>
+          <ul>
+            {site.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer__mark" aria-hidden="true" data-wordmark>
+      <svg viewBox="0 0 1306 265" fill="none">
+        <defs>
+          <linearGradient id="wm-fade" x1="653" y1="0" x2="653" y2="264" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff" stop-opacity="0.14" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <clipPath id="wm-clip"><path d={wordmarkPath} /></clipPath>
+        </defs>
+        <g clip-path="url(#wm-clip)">
+          <rect width="1306" height="265" fill="url(#wm-fade)" />
+          <rect class="footer__shine" x="-300" y="0" width="300" height="265" fill="url(#wm-shine)" data-wordmark-shine />
+        </g>
+        <defs>
+          <linearGradient id="wm-shine" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff" stop-opacity="0" />
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0.16" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="footer__bottom">
+      <p>©{year} Soye Studio</p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--brand); color: var(--white); padding-top: 64px; overflow: clip; }
+  @media (min-width: 1024px) { .footer { padding-top: 88px; } }
+  .footer__top { display: grid; gap: 48px; }
+  .footer__statement { color: var(--white); max-width: 16ch; }
+  .footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .footer__head { font-size: var(--label); color: rgb(255 255 255 / 0.6); margin-bottom: 16px; }
+  .footer__col ul { display: grid; gap: 12px; }
+  .footer__col a { position: relative; font-size: var(--body); }
+  .footer__col a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }
+  @media (hover: hover) { .footer__col a:hover::after { transform: scaleX(1); transform-origin: left; } }
+  @media (min-width: 768px) { .footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .footer__top { grid-template-columns: 1fr auto; gap: 64px; }
+    .footer__statement { max-width: 480px; }
+    .footer__cols { grid-template-columns: repeat(3, auto); gap: 88px; }
+  }
+
+  .footer__mark { margin-top: 64px; }
+  .footer__mark svg { width: 100%; height: auto; overflow: visible; }
+  @media (min-width: 1024px) { .footer__mark { margin-top: 72px; } }
+
+  .footer__bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+    margin-top: 24px; padding-block: 24px max(24px, env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    font-size: var(--body); color: rgb(255 255 255 / 0.6);
+  }
+  .footer__bottom a { transition: color 0.3s; }
+  .footer__bottom a:hover { color: var(--white); }
+</style>

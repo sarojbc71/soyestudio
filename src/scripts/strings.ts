@@ -1,0 +1,183 @@
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import lines from '../data/cta-lines.json';
+
+// The CTA's flow lines, played like guitar strings.
+// Each line is a chain of points held at both ends. A 1D wave equation moves them:
+// pluck one and the ripple runs to the ends, reflects, and rings out slowly.
+// Desktop: the cursor plucks any string it crosses. Touch: the strings strum
+// in turn when the panel scrolls into view, and a swipe across them plucks too.
+
+type Str = {
+  baseY: Float32Array; // resting y per node, in CSS px
+  u: Float32Array;     // displacement
+  v: Float32Array;     // velocity
+  alpha: number;       // resting opacity from the design
+  glow: number;        // brightens while ringing
+};
+
+const NODES = 72;
+const SRC_H = 469; // height of the design's flow-lines frame
+const X0 = lines[0].x0, X1 = lines[0].x0 + (lines[0].n - 1) * lines[0].dx;
+
+export function initStrings({ reduced }: { reduced: boolean }) {
+  const panel = document.querySelector<HTMLElement>('[data-cta]');
+  const canvas = panel?.querySelector<HTMLCanvasElement>('[data-strings]');
+  if (!panel || !canvas || reduced) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  let W = 0, H = 0, dpr = 1;
+  let strings: Str[] = [];
+  let running = false;
+  let inView = false;
+
+  // Sample a design line at a 0..1 position across the panel.
+  const sample = (ys: number[], t: number) => {
+    const x = X0 + t * (X1 - X0);
+    const f = (x - X0) / lines[0].dx;
+    const i = Math.min(ys.length - 2, Math.max(0, Math.floor(f)));
+    const k = f - i;
+    return ys[i] * (1 - k) + ys[i + 1] * k;
+  };
+
+  function build() {
+    const r = panel!.getBoundingClientRect();
+    W = r.width; H = r.height;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas!.width = Math.round(W * dpr);
+    canvas!.height = Math.round(H * dpr);
+    // Keep the curves' proportions from the design, centred vertically in the panel.
+    const scaleY = H / SRC_H;
+    const old = strings;
+    strings = lines.map((l, s) => {
+      const baseY = new Float32Array(NODES);
+      for (let i = 0; i < NODES; i++) baseY[i] = sample(l.y, i / (NODES - 1)) * scaleY;
+      return {
+        baseY,
+        u: old[s]?.u ?? new Float32Array(NODES),
+        v: old[s]?.v ?? new Float32Array(NODES),
+        alpha: l.o * 1.6,
+        glow: 0,
+      };
+    });
+    draw();
+  }
+
+  const nodeX = (i: number) => (i / (NODES - 1)) * (W * 1.06) - W * 0.03;
+
+  function yAt(s: Str, x: number) {
+    const f = ((x + W * 0.03) / (W * 1.06)) * (NODES - 1);
+    const i = Math.min(NODES - 2, Math.max(0, Math.floor(f)));
+    const k = f - i;
+    return (s.baseY[i] + s.u[i]) * (1 - k) + (s.baseY[i + 1] + s.u[i + 1]) * k;
+  }
+
+  // Give a string a kick around x, shaped like a finger, not a needle.
+  function pluck(s: Str, x: number, amount: number) {
+    const f = ((x + W * 0.03) / (W * 1.06)) * (NODES - 1);
+    const width = 4.5;
+    for (let i = 1; i < NODES - 1; i++) {
+      const d = (i - f) / width;
+      s.v[i] += amount * Math.exp(-d * d);
+    }
+    s.glow = Math.min(1, s.glow + Math.abs(amount) / 8);
+    start();
+  }
+
+  function step() {
+    const k = 0.42;     // tension: how fast the wave travels
+    const damp = 0.0065; // how long a string rings
+    let energy = 0;
+    for (const s of strings) {
+      const { u, v } = s;
+      for (let sub = 0; sub < 3; sub++) {
+        for (let i = 1; i < NODES - 1; i++) v[i] += k * (u[i - 1] + u[i + 1] - 2 * u[i]) - damp * v[i];
+        for (let i = 1; i < NODES - 1; i++) { u[i] += v[i]; if (u[i] > 40) u[i] = 40; else if (u[i] < -40) u[i] = -40; }
+      }
+      for (let i = 1; i < NODES - 1; i++) energy += u[i] * u[i] + v[i] * v[i];
+      s.glow *= 0.965;
+    }
+    return energy;
+  }
+
+  function draw() {
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx!.clearRect(0, 0, W, H);
+    ctx!.lineCap = 'round';
+    for (const s of strings) {
+      ctx!.beginPath();
+      let px = nodeX(0), py = s.baseY[0] + s.u[0];
+      ctx!.moveTo(px, py);
+      for (let i = 1; i < NODES; i++) {
+        const x = nodeX(i), y = s.baseY[i] + s.u[i];
+        ctx!.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
+        px = x; py = y;
+      }
+      ctx!.lineTo(px, py);
+      ctx!.strokeStyle = `rgba(255,255,255,${Math.min(0.75, s.alpha + s.glow * 0.45)})`;
+      ctx!.lineWidth = 1 + s.glow * 0.8;
+      ctx!.stroke();
+    }
+  }
+
+  function loop() {
+    const e = step();
+    draw();
+    if (e < 0.02 && !hovering) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  function start() {
+    if (running || !inView) return;
+    running = true;
+    requestAnimationFrame(loop);
+  }
+
+  // Pointer crossings pluck the strings, in the direction of travel.
+  let hovering = false;
+  let last: { x: number; y: number; t: number } | null = null;
+  function onMove(e: PointerEvent) {
+    const r = panel!.getBoundingClientRect();
+    const p = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() };
+    if (last) {
+      const dt = Math.max(8, p.t - last.t);
+      const vy = (p.y - last.y) / dt * 16;
+      for (const s of strings) {
+        const a = last.y - yAt(s, last.x);
+        const b = p.y - yAt(s, p.x);
+        if ((a < 0 && b >= 0) || (a > 0 && b <= 0)) {
+          const amt = Math.max(-7, Math.min(7, vy * 0.55 + Math.sign(vy || 1) * 1.6));
+          pluck(s, p.x, amt);
+        }
+      }
+    }
+    last = p;
+  }
+
+  // Touch: one strum, string by string, each time the panel comes into view.
+  let strummed = 0;
+  function strum() {
+    const now = performance.now();
+    if (now - strummed < 1500) return;
+    strummed = now;
+    strings.forEach((s, i) => {
+      setTimeout(() => pluck(s, W * (0.3 + 0.4 * Math.sin(i * 1.7) ** 2), (i % 2 ? -1 : 1) * (4.2 + (i % 3) * 0.8)), 70 + i * 45);
+    });
+  }
+
+  build();
+  panel.classList.add('has-strings');
+  new ResizeObserver(() => build()).observe(panel);
+  new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) start(); }, { threshold: 0 }).observe(panel);
+
+  if (!touch) {
+    panel.addEventListener('pointerenter', (e) => { hovering = true; last = null; onMove(e); start(); });
+    panel.addEventListener('pointermove', onMove, { passive: true });
+    panel.addEventListener('pointerleave', () => { hovering = false; last = null; });
+  } else {
+    ScrollTrigger.create({ trigger: panel, start: 'top 75%', end: 'bottom 25%', onEnter: strum, onEnterBack: strum });
+    panel.addEventListener('pointerdown', (e) => { last = null; onMove(e); });
+    panel.addEventListener('pointermove', onMove, { passive: true });
+    panel.addEventListener('pointerup', () => (last = null));
+  }
+}

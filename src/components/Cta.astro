@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+import lines from '../data/cta-lines.json';
+
+// The flow lines from the Figma file double as the static fallback.
+// strings.ts redraws them on a canvas and lets them vibrate like guitar strings.
+const W = 1714, H = 469;
+const paths = lines.map((l) => ({
+  o: l.o,
+  d: l.y.map((y: number, i: number) => `${i ? 'L' : 'M'}${l.x0 + i * l.dx} ${y}`).join(''),
+}));
+---
+<section class="cta" id="contact" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta__panel on-dark" data-cta>
+      <svg class="cta__lines" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" data-cta-svg>
+        {paths.map((p) => <path d={p.d} stroke="#fff" stroke-opacity={p.o} fill="none" vector-effect="non-scaling-stroke" />)}
+      </svg>
+      <canvas class="cta__canvas" aria-hidden="true" data-strings></canvas>
+      <div class="cta__content">
+        <h2 id="cta-title" class="h2 cta__title" data-split>Bring us your big question. A conversation, not a pitch. One team for strategy, design, and development from the first “what if” to launch.</h2>
+        <div data-reveal>
+          <a class="btn btn--light" href={site.booking} target="_blank" rel="noopener" data-magnetic>
+            <span class="btn__label"><span>Book a free discovery call</span><span aria-hidden="true">Book a free discovery call</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-bottom: var(--section); }
+  .cta__panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: 20px;
+    background: var(--brand); color: var(--white);
+    padding: 64px 24px;
+    text-align: center;
+  }
+  @media (min-width: 768px) { .cta__panel { padding: 80px 48px; border-radius: 24px; } }
+  @media (min-width: 1024px) { .cta__panel { padding: 112px 64px; border-radius: var(--r-panel); } }
+
+  .cta__lines, .cta__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .cta__canvas { opacity: 0; transition: opacity 0.6s; }
+  .cta__panel:global(.has-strings) .cta__canvas { opacity: 1; }
+  .cta__panel:global(.has-strings) .cta__lines { opacity: 0; }
+  .cta__panel::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 80% at 50% 50%, rgb(15 82 87 / 0.85), transparent 75%);
+  }
+
+  .cta__content { display: grid; justify-items: center; gap: 32px; }
+  .cta__title { max-width: 30ch; margin-inline: auto; color: var(--white); }
+  @media (min-width: 1024px) { .cta__title { max-width: 1000px; } .cta__content { gap: 40px; } }
+</style>
