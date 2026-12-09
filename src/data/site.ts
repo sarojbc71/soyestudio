@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 
 import caseFunkpiloten from '../assets/work/case-funkpiloten.jpg';
+import caseFabumin from '../assets/work/case-fabumin.jpg';
 import caseLogan from '../assets/work/case-logan-school.jpg';
 import caseBsy from '../assets/work/case-bsy-law.jpg';
 import imgLogan from '../assets/work/the-logan-school.jpg';
@@ -61,6 +62,12 @@ export const caseStudies: CaseStudy[] = [
     text: 'A sharper look and a faster site. See how we tuned the whole design and build process.',
     image: caseFunkpiloten,
     alt: 'Funkpiloten courier website on a laptop: “Built in Hamburg. Trusted worldwide.”',
+  },
+  {
+    client: 'Fabumin',
+    text: 'Landing page redesign, from a better UI to improved user accessibility.',
+    image: caseFabumin,
+    alt: 'Fabumin website on three phones: sustainability, product benefits and the menu',
   },
   {
     client: 'The Logan School',

@@ -87,9 +87,9 @@ const heroTargets = {
   cases: $('[data-cases]'),
 };
 if (!reduced && loader) {
-  gsap.set(heroTargets.fade, { opacity: 0, y: 24 });
+  gsap.set(heroTargets.fade, { opacity: 0, y: 10 });
   // The case studies wait below and rise into place as the loading panel lifts.
-  if (heroTargets.cases) gsap.set(heroTargets.cases, { y: () => Math.round(window.innerHeight * 0.42) });
+  if (heroTargets.cases) gsap.set(heroTargets.cases, { y: () => Math.round(window.innerHeight * 0.12), opacity: 0 });
 }
 
 // Built while the loader still covers the page, played as it lifts.
@@ -102,14 +102,14 @@ function buildHero() {
       // On a re-split, pick up at the same point on the new lines.
       const progress = lineTween ? lineTween.progress() : 0;
       lineTween?.kill();
-      lineTween = gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.09, ease: 'expo.out', paused: true });
+      lineTween = gsap.fromTo(lines, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.07, ease: 'power3.out', paused: true });
       lineTween.progress(progress);
       if (tl.isActive() || progress > 0) lineTween.play();
       return lineTween;
     });
   }
   tl.add(() => { lineTween?.play(0); }, 0)
-    .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25);
+    .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08, ease: 'power3.out' }, 0.2);
   return tl;
 }
 
@@ -160,7 +160,7 @@ function runLoader(): Promise<void> {
         // wordmark and count with it, the case studies rise from below, then the headline comes in.
         out.to(line, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0.15)
           .to(panel, { yPercent: -100, duration: 1.3, ease: 'expo.inOut' }, 0.3);
-        if (heroTargets.cases) out.to(heroTargets.cases, { y: 0, duration: 1.5, ease: 'expo.inOut' }, 0.3);
+        if (heroTargets.cases) out.to(heroTargets.cases, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, 0.7);
         out.add(() => { hero.play(0); }, 1.0);
       }
     };
@@ -223,30 +223,27 @@ function initCases() {
   const track = $('[data-cases-track]');
   if (!wrap || !track || reduced) return;
   root.classList.add('has-cases-marquee');
-  // Two extra copies so the loop never shows a gap, whatever the screen width.
+  // An endless loop both ways: a copy of the set before the originals and one after, so a card is
+  // always waiting on either side. The originals stay in the middle, in view.
   const originals = $$('[data-case]', track);
-  for (let k = 0; k < 2; k++) {
-    for (const li of originals) {
-      const c = li.cloneNode(true) as HTMLElement;
-      c.setAttribute('aria-hidden', 'true');
-      c.querySelectorAll('img').forEach((img) => { img.loading = 'lazy'; img.removeAttribute('fetchpriority'); });
-      track.appendChild(c);
-    }
-  }
-  const setWidth = () => {
-    const first = originals[0], next = track.children[originals.length] as HTMLElement;
-    return next.offsetLeft - first.offsetLeft;
-  };
+  const copy = () => originals.map((li) => {
+    const c = li.cloneNode(true) as HTMLElement;
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+    c.querySelectorAll('img').forEach((img) => { img.loading = 'lazy'; img.removeAttribute('fetchpriority'); });
+    return c;
+  });
+  track.prepend(...copy());
+  track.append(...copy());
+  // One set's width: from the first card of the leading copy to the first original.
+  const setWidth = () => originals[0].offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
   let w = setWidth();
-  window.addEventListener('resize', () => (w = setWidth()));
+  window.addEventListener('resize', () => { const k = w ? x / w : -1; w = setWidth(); x = k * w; });
 
   const speed = window.innerWidth < 768 ? 0.5 : 0.7; // px per frame at 60fps
   let x = 0, v = 0, dragging = false, lastX = 0, lastT = 0, visible = true;
-  // On desktop the second case study starts centred under the headline, as in the design.
-  if (window.innerWidth >= 1024 && originals[1]) {
-    const c = originals[1];
-    x = (window.innerWidth - c.offsetWidth) / 2 - c.getBoundingClientRect().left;
-  }
+  x = -w; // start on the originals, first card at the left edge as in the design
+  track.style.transform = `translate3d(${x}px,0,0)`;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(wrap);
 
   track.addEventListener('dragstart', (e) => e.preventDefault());
@@ -275,7 +272,7 @@ function initCases() {
       v += (-speed - v) * Math.min(1, 0.04 * f);
       x += v * f;
     }
-    if (w > 0) { x = ((x % w) - w) % w; } // keep x in (-w, 0]
+    if (w > 0) { x = ((x % w) - w) % w - w; } // keep x in (-2w, -w]: the originals' set, with a copy each side
     track.style.transform = `translate3d(${x}px,0,0)`;
   });
 }

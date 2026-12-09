@@ -28,7 +28,7 @@ import { caseStudies, site } from '../data/site';
                 formats={['avif', 'webp']}
                 widths={[600, 900, 1200, 1600, 2200]}
                 sizes="(min-width: 1024px) 1100px, calc(100vw - 48px)"
-                loading={i === 0 ? 'eager' : 'lazy'}
+                loading={i < 2 ? 'eager' : 'lazy'}
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 class="case__img"
                 data-case-img
@@ -81,7 +81,7 @@ import { caseStudies, site } from '../data/site';
   .cases__track::-webkit-scrollbar { display: none; }
   .case { flex: 0 0 var(--card-w); scroll-snap-align: start; }
   @media (min-width: 768px) { .cases__track { gap: 12px; } }
-  @media (min-width: 1024px) { .cases__track { --card-w: min(1100px, calc(100vw - 2 * var(--pad))); gap: 20px; } }
+  @media (min-width: 1024px) { .cases__track { --card-w: min(1100px, calc(100vw - 2 * var(--pad))); gap: 16px; } }
 
   /* With JavaScript the track becomes an endless, draggable marquee. */
   :global(.has-cases-marquee) .hero__cases { overflow: hidden; }
