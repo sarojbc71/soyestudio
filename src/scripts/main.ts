@@ -82,11 +82,12 @@ const loader = $('[data-loader]');
 // under the lifting loader and then blinks out when the entrance begins.
 const heroTargets = {
   fade: $$('[data-hero-fade]'),
-  cases: $$('[data-case]'),
+  cases: $('[data-cases]'),
 };
 if (!reduced && loader) {
   gsap.set(heroTargets.fade, { opacity: 0, y: 24 });
-  gsap.set(heroTargets.cases, { opacity: 0, x: 60 });
+  // The case studies wait below and rise into place as the loading panel lifts.
+  if (heroTargets.cases) gsap.set(heroTargets.cases, { y: () => Math.round(window.innerHeight * 0.42) });
 }
 
 // Built while the loader still covers the page, played as it lifts.
@@ -106,8 +107,7 @@ function buildHero() {
     });
   }
   tl.add(() => { lineTween?.play(0); }, 0)
-    .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25)
-    .to(heroTargets.cases, { opacity: 1, x: 0, duration: 1.4, stagger: 0.12 }, 0.35);
+    .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25);
   return tl;
 }
 
@@ -121,7 +121,8 @@ function runLoader(): Promise<void> {
 
   const count = $('[data-loader-count]', loader)!;
   const bar = $('[data-loader-bar]', loader)!;
-  const chars = $$('.loader__char', loader);
+  const panel = $('[data-loader-panel]', loader)!;
+  const line = $('[data-loader-line]', loader)!;
   const progress = { v: 0 };
 
   // Real progress: the fonts plus the images above the fold.
@@ -137,15 +138,13 @@ function runLoader(): Promise<void> {
   const t0 = performance.now();
 
   return new Promise((resolve) => {
-    const intro = gsap.timeline();
-    intro.to(chars, { y: 0, duration: quick ? 0.6 : 1, ease: 'expo.out', stagger: 0.035 });
     const tick = () => {
-      // A steady count from 000 to 100 over a fixed time. If the page is not ready yet it rests
-      // at 099, and only reaches 100 once fonts and the first image have loaded. It never goes back.
+      // A steady count from 0 to 100 over a fixed time. If the page is not ready yet it rests
+      // at 99, and only reaches 100 once fonts and the first image have loaded. It never goes back.
       const t = Math.min(1, (performance.now() - t0) / 1000 / minTime);
       const timed = 100 * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       progress.v = Math.max(progress.v, Math.min(timed, target.v >= 100 ? 100 : 99));
-      count.textContent = String(Math.floor(progress.v)).padStart(3, '0');
+      count.textContent = String(Math.floor(progress.v));
       bar.style.transform = `scaleX(${progress.v / 100})`;
       if (progress.v >= 100) {
         gsap.ticker.remove(tick);
@@ -155,9 +154,12 @@ function runLoader(): Promise<void> {
         const out = gsap.timeline({
           onComplete: () => { loader.remove(); root.classList.remove('is-loading'); header?.classList.toggle('is-scrolled', window.scrollY > 10); scroll.start(); resolve(); },
         });
-        out.to(chars, { yPercent: -110, duration: 0.6, ease: 'expo.in', stagger: 0.02 }, 0.05)
-          .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.45)
-          .add(() => { hero.play(0); }, 0.8);
+        // As in the design: the line fades, the panel's bottom edge lifts to the top taking the
+        // wordmark and count with it, the case studies rise from below, then the headline comes in.
+        out.to(line, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0.15)
+          .to(panel, { yPercent: -100, duration: 1.3, ease: 'expo.inOut' }, 0.3);
+        if (heroTargets.cases) out.to(heroTargets.cases, { y: 0, duration: 1.5, ease: 'expo.inOut' }, 0.3);
+        out.add(() => { hero.play(0); }, 1.0);
       }
     };
     gsap.ticker.add(tick);
@@ -238,6 +240,11 @@ function initCases() {
 
   const speed = window.innerWidth < 768 ? 0.5 : 0.7; // px per frame at 60fps
   let x = 0, v = 0, dragging = false, lastX = 0, lastT = 0, visible = true;
+  // On desktop the second case study starts centred under the headline, as in the design.
+  if (window.innerWidth >= 1024 && originals[1]) {
+    const c = originals[1];
+    x = (window.innerWidth - c.offsetWidth) / 2 - c.getBoundingClientRect().left;
+  }
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(wrap);
 
   track.addEventListener('dragstart', (e) => e.preventDefault());
