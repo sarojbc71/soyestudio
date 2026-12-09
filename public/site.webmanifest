@@ -2,7 +2,7 @@
   "name": "Soye Studio",
   "short_name": "Soye Studio",
   "icons": [
-    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "webclip.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
   ],
   "theme_color": "#0f5257",
