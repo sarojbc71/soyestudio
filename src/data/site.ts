@@ -12,6 +12,11 @@ import imgZynetic from '../assets/work/zynetic.jpg';
 import imgFunk from '../assets/work/funkpiloten.jpg';
 import imgTemo from '../assets/work/temo-portfolio.jpg';
 import avSandrod from '../assets/avatars/sandrod-zot.jpg';
+import avKiki from '../assets/avatars/akhieli-kiki.jpg';
+import avBobby from '../assets/avatars/bobby-sng.jpg';
+import avCam from '../assets/avatars/cam-strobz.jpg';
+import avFelix from '../assets/avatars/felix-meier.jpg';
+import avJFloyd from '../assets/avatars/janelle-floyd.jpg';
 
 export const site = {
   name: 'Soye Studio',
@@ -166,6 +171,7 @@ export const reviews: Review[] = [
       'Working with Soye Studio was an absolute pleasure. They went above and beyond to design a website that’s not only beautiful but also user-focused, offering creative ideas that really elevated the experience. Truly experts — not just copy-paste designers. Thank you, Soye Studio!',
     name: 'Akhieli Kiki',
     role: 'USA',
+    avatar: avKiki,
     initials: 'AK',
   },
   {
@@ -173,6 +179,7 @@ export const reviews: Review[] = [
       'I’m truly grateful for the exceptional service provided by Soye Studio. Despite my last-minute requests, they remained patient, professional, and genuinely attentive to my needs. They worked efficiently and delivered outstanding results. I highly recommend their website development services!',
     name: 'Bobby Sng',
     role: 'Singapore',
+    avatar: avBobby,
     initials: 'BS',
   },
   {
@@ -180,6 +187,7 @@ export const reviews: Review[] = [
       'Soye Studio exceeded expectations in every way! Their professionalism and attention to detail in web design were truly exceptional. The collaboration was smooth, thanks to their responsiveness and cooperative approach. I HIGHLY recommend working with them!',
     name: 'Cam Strobz',
     role: 'Canada',
+    avatar: avCam,
     initials: 'CS',
   },
   {
@@ -187,6 +195,7 @@ export const reviews: Review[] = [
       'Soye Studio’s professionalism in website design is truly impressive! The experience was seamless, thanks to their quick responsiveness and courteous communication. Couldn’t have asked for a better collaboration!',
     name: 'Felix Meier',
     role: 'Germany',
+    avatar: avFelix,
     initials: 'FM',
   },
   {
@@ -194,6 +203,7 @@ export const reviews: Review[] = [
       'This was a great experience! Soye Studio was communicative, highly skilled, and delivered exactly what I envisioned — and fast. I’m thrilled with the result and will absolutely work with them again. Looking forward to more projects ahead!',
     name: 'J Floyd',
     role: 'USA',
+    avatar: avJFloyd,
     initials: 'JF',
   },
 ];
