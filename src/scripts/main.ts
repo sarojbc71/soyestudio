@@ -83,12 +83,10 @@ const loader = $('[data-loader]');
 const heroTargets = {
   fade: $$('[data-hero-fade]'),
   cases: $$('[data-case]'),
-  pics: $$('[data-case-media] picture'),
 };
 if (!reduced && loader) {
   gsap.set(heroTargets.fade, { opacity: 0, y: 24 });
   gsap.set(heroTargets.cases, { opacity: 0, x: 60 });
-  gsap.set(heroTargets.pics, { scale: 1.14 });
 }
 
 // Built while the loader still covers the page, played as it lifts.
@@ -109,8 +107,7 @@ function buildHero() {
   }
   tl.add(() => { lineTween?.play(0); }, 0)
     .to(heroTargets.fade, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.25)
-    .to(heroTargets.cases, { opacity: 1, x: 0, duration: 1.4, stagger: 0.12 }, 0.35)
-    .to(heroTargets.pics, { scale: 1, duration: 2 }, 0.35);
+    .to(heroTargets.cases, { opacity: 1, x: 0, duration: 1.4, stagger: 0.12 }, 0.35);
   return tl;
 }
 
@@ -192,12 +189,13 @@ function initReveals() {
       scrollTrigger: { trigger: group, start: 'top 85%', once: true },
     });
   }
-  // Images open like a blind as they arrive.
+  // Images open like a blind as they arrive. The image itself is never scaled, so its crop is always
+  // exactly the one in the design.
   for (const el of $$('[data-clip]')) {
-    const img = $('img', el);
-    gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
-      .fromTo(el, { clipPath: 'inset(18% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.out' })
-      .from(img, { scale: 1.2, duration: 1.8, ease: 'expo.out' }, 0);
+    gsap.fromTo(el, { clipPath: 'inset(18% 0 0 0)' }, {
+      clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.out', clearProps: 'clipPath',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    });
   }
   // Rules draw from left to right.
   for (const el of $$('[data-rule]')) {
