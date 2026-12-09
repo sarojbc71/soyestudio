@@ -4,12 +4,12 @@ import { caseStudies, site } from '../data/site';
 ---
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__intro container">
-    <h1 id="hero-title" class="h1 hero__title" data-split data-hero-title>Webflow website designed to outperform your competitors.</h1>
+    <h1 id="hero-title" class="h1 hero__title" data-split data-hero-title>Webflow websites that make your competitors a little nervous.</h1>
     <div class="hero__side">
-      <p class="large hero__lead" data-hero-fade>SEO-optimised, quick to load and simple to edit. We plan, design and build your site in Webflow, then hand it over ready to scale.</p>
-      <div data-hero-fade>
+      <p class="large hero__lead" data-hero-fade>Fast to load, easy to find on Google and simple for your team to edit. We plan, design and build it in Webflow, then hand you the keys.</p>
+      <div class="hero__btn" data-hero-fade>
         <a class="btn" href={site.booking} target="_blank" rel="noopener">
-          <span class="btn__label"><span>Book a discovery call</span><span aria-hidden="true">Book a discovery call</span></span>
+          <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
         </a>
       </div>
     </div>
@@ -27,41 +27,50 @@ import { caseStudies, site } from '../data/site';
                 alt={c.alt}
                 formats={['avif', 'webp']}
                 widths={[600, 900, 1200, 1600, 2200]}
-                sizes="(min-width: 1024px) 77vw, (min-width: 768px) 73vw, 86vw"
+                sizes="(min-width: 1024px) 1100px, (min-width: 768px) 560px, 300px"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 class="case__img"
                 data-case-img
               />
             </div>
-            <figcaption class="large case__caption"><strong>{c.client}:</strong> {c.text}</figcaption>
+            <figcaption class="case__caption">{c.client}: {c.text}</figcaption>
           </figure>
         </li>
       ))}
     </ul>
-    <div class="cases__progress container" aria-hidden="true"><span data-cases-progress></span></div>
   </div>
 </section>
 
 <style>
-  .hero { padding-top: calc(var(--nav-h) + 48px); padding-bottom: var(--section); overflow: clip; }
-  @media (min-width: 1024px) { .hero { padding-top: calc(var(--nav-h) + 64px); } }
+  /* Spacing from the design: mobile 80 / 40 / 72, tablet 132 / 56 / 96, desktop 200 / 100 / 80. */
+  .hero { padding-top: calc(var(--nav-h) + 80px); padding-bottom: 72px; overflow: clip; }
+  @media (min-width: 768px) { .hero { padding-top: calc(var(--nav-h) + 132px); padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .hero { padding-top: calc(var(--nav-h) + 200px); padding-bottom: 80px; } }
 
-  .hero__intro { display: grid; gap: 24px; }
-  .hero__side { display: grid; gap: 28px; justify-items: start; }
-  .hero__title { max-width: 14ch; }
-  @media (min-width: 768px) { .hero__intro { gap: 28px; } .hero__lead { max-width: 54ch; } }
+  .hero__intro { display: grid; gap: 20px; }
+  .hero__side { display: grid; gap: 20px; }
+  .hero__btn { padding-top: 8px; }
+  .hero__btn .btn { width: 100%; }
+  @media (min-width: 768px) {
+    .hero__intro, .hero__side { gap: 24px; }
+    .hero__lead { max-width: 560px; }
+    .hero__btn .btn { width: auto; }
+  }
   @media (min-width: 1024px) {
-    .hero__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 64px; align-items: start; }
-    .hero__title { max-width: 620px; }
-    .hero__side { padding-top: 10px; }
+    .hero__intro { grid-template-columns: minmax(0, 600px) minmax(0, 500px); justify-content: space-between; column-gap: 40px; align-items: end; }
+    .hero__title { text-wrap: wrap; }
+    .hero__side { gap: 30px; }
+    .hero__lead { max-width: none; }
+    .hero__btn { padding-top: 0; }
   }
 
-  .hero__cases { margin-top: 48px; }
-  @media (min-width: 1024px) { .hero__cases { margin-top: 80px; } }
+  .hero__cases { margin-top: 40px; }
+  @media (min-width: 768px) { .hero__cases { margin-top: 56px; } }
+  @media (min-width: 1024px) { .hero__cases { margin-top: 100px; } }
 
   .cases__track {
-    --card-w: 86vw;
+    --card-w: 300px;
     display: flex; gap: 16px;
     padding-inline: var(--pad);
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
@@ -69,10 +78,8 @@ import { caseStudies, site } from '../data/site';
   }
   .cases__track::-webkit-scrollbar { display: none; }
   .case { flex: 0 0 var(--card-w); scroll-snap-align: start; }
-  @media (min-width: 768px) { .cases__track { --card-w: 73vw; gap: 20px; } }
-  @media (min-width: 1024px) {
-    .cases__track { --card-w: min(1100px, 77vw); }
-  }
+  @media (min-width: 768px) { .cases__track { --card-w: 560px; } }
+  @media (min-width: 1024px) { .cases__track { --card-w: 1100px; gap: 20px; } }
 
   /* With JavaScript the track becomes an endless, draggable marquee. */
   :global(.has-cases-marquee) .hero__cases { overflow: hidden; }
@@ -84,15 +91,13 @@ import { caseStudies, site } from '../data/site';
   :global(.has-cases-marquee) .case { flex-basis: var(--card-w); }
   :global(.is-dragging-cases) .cases__track { cursor: grabbing; }
 
-  .case__media { position: relative; aspect-ratio: 1100 / 664; overflow: hidden; background: var(--bg-2); }
+  .case__media { position: relative; aspect-ratio: 300 / 190; overflow: hidden; background: var(--bg-2); }
+  @media (min-width: 768px) { .case__media { aspect-ratio: 560 / 340; } }
+  @media (min-width: 1024px) { .case__media { aspect-ratio: 1100 / 664; } }
   .case__media :global(picture), .case__media :global(img) { width: 100%; height: 100%; }
   .case__media :global(img) { object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
-  .case__caption { margin-top: 20px; max-width: 46ch; }
-  .case__caption strong { font-weight: 400; color: var(--ink); }
-  @media (min-width: 1024px) { .case__caption { margin-top: 28px; max-width: 650px; } }
+  .case__caption { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--ink); }
+  @media (min-width: 768px) { .case__caption { font-size: 15px; } }
+  @media (min-width: 1024px) { .case__caption { margin-top: 24px; max-width: 800px; font-size: 20px; line-height: 1.5; letter-spacing: -0.01em; color: #231f20; } }
 
-  .cases__progress { margin-top: 32px; }
-  .cases__progress::before { content: ''; display: block; height: 1px; background: var(--line); }
-  .cases__progress span { display: block; height: 1px; margin-top: -1px; background: var(--brand); transform-origin: left; transform: scaleX(0.333); }
-  :global(.has-cases-marquee) .cases__progress { display: none; }
 </style>

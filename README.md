@@ -35,7 +35,7 @@ Open http://localhost:4321. `npm run build` writes the finished site to `dist/`,
 - **Hero case studies.** On desktop the section pins and the cards move sideways as you scroll, with the images drifting inside their frames. On touch screens they swipe with scroll snap.
 - **Reveals.** Headings rise line by line (GSAP SplitText), images open like a blind, rules draw across and the service icons draw their strokes.
 - **Logo marquee.** A steady right-to-left loop, not tied to scrolling.
-- **Review deck.** Arrows, dots, the keyboard or a drag throw the top card aside and the next one settles in.
+- **Review deck.** Arrows, dots, the keyboard or a drag shuffle the top card behind the next one. Only the cards move; the text is never faded or split, and the card on top is always solid, so it stays readable.
 - **CTA lines.** Kept very subtle. On desktop the flow lines from the design act as strings: moving the cursor across one gives it a soft, short ripple. On phones and tablets the lines swell slowly like water, with a faint ripple when the panel scrolls into view or is tapped.
 - **Small touches.** Buttons roll their label letter by letter on hover (GSAP SplitText) and a very slight zoom on project images.
 
@@ -63,6 +63,7 @@ Everything respects `prefers-reduced-motion`: the loader is skipped, content sho
 
 ## Still to do
 
-- About, Pricing, case study, Terms and Privacy pages. Until they exist, the nav and footer point to sections on the home page.
-- A Dribbble link, if you want it in the footer and menu: add it to `socials` in `src/data/site.ts`.
+- About, Pricing, Blog, case study, Terms and Privacy pages. Until they exist, About and Case studies point to sections on the home page, Pricing points to the booking panel, and Blog, Terms & Conditions and Privacy policy show as plain text. Add a `url` in `src/data/site.ts` and they become links.
+- A Dribbble profile URL: add it to the Dribbble entry in `socials` in `src/data/site.ts`; until then it shows as plain text.
+- A Work page for “See all projects”. For now it opens the project list on the current live site (`allProjects` in `src/data/site.ts`).
 - Live URLs for BABA SEO, BSY Law and Funkpiloten, so those project cards can link out like the others.

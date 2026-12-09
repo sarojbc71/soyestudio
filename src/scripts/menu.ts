@@ -2,8 +2,8 @@ import { gsap } from 'gsap';
 
 type Scroll = { stop: () => void; start: () => void; to: (t: string | HTMLElement | number) => void };
 
-// The mobile menu: a full-screen sheet that drops in, links rise one by one.
-// Focus stays inside while it is open, and Escape, the close button or a link closes it.
+// The mobile menu: a panel unrolls under the bar and the links rise one by one.
+// Focus stays inside while it is open; Escape, the close button, a link or a tap below closes it.
 export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean }) {
   const menuEl = document.querySelector<HTMLElement>('[data-menu]');
   const openEl = document.querySelector<HTMLButtonElement>('[data-menu-open]');
@@ -11,8 +11,9 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
   if (!menuEl || !openEl || !closeEl) return;
   const menu = menuEl, openBtn = openEl, closeBtn = closeEl;
 
-  const items = menu.querySelectorAll('.menu__link > *');
-  const foot = menu.querySelectorAll('.menu__foot > *');
+  const panel = menu.querySelector<HTMLElement>('[data-menu-panel]')!;
+  const items = menu.querySelectorAll('.menu__link');
+  const foot = menu.querySelectorAll('.menu__cta');
   let isOpen = false;
   let tl: gsap.core.Timeline | null = null;
 
@@ -26,13 +27,12 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
     openBtn!.setAttribute('aria-expanded', 'true');
     scroll.stop();
     tl?.kill();
-    if (reduced) { gsap.set(menu, { clipPath: 'none' }); }
+    if (reduced) { gsap.set(panel, { clipPath: 'none' }); }
     else {
       tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.8, ease: 'expo.inOut' })
-        .fromTo(items, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.025 }, 0.35)
-        .fromTo(menu.querySelectorAll('.menu__item'), { borderBottomColor: 'transparent' }, { borderBottomColor: 'rgba(17,19,22,0.12)', duration: 0.6, stagger: 0.05 }, 0.4)
-        .fromTo(foot, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06 }, 0.5);
+        .fromTo(panel, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)' }, { clipPath: 'inset(0 0 0% 0 round 0 0 12px 12px)', duration: 0.6, ease: 'expo.inOut' })
+        .fromTo(items, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.2)
+        .fromTo(foot, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 0.35);
     }
     requestAnimationFrame(() => closeBtn!.focus());
   }
@@ -51,12 +51,12 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
     tl?.kill();
     if (reduced) return done();
     tl = gsap.timeline({ onComplete: done })
-      .to(foot, { opacity: 0, duration: 0.2 })
-      .to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'expo.inOut' }, 0.05);
+      .to(panel, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)', duration: 0.5, ease: 'expo.inOut' });
   }
 
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', () => close());
+  menu.querySelector('[data-menu-scrim]')?.addEventListener('click', () => close());
   menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]').forEach((a) =>
     a.addEventListener('click', (e) => {
       const id = a.getAttribute('href');

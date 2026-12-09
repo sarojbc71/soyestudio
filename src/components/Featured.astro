@@ -1,12 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
-import { projects } from '../data/site';
+import { projects, site } from '../data/site';
 ---
 <section class="featured section" id="work" aria-labelledby="work-title">
   <div class="container">
     <div class="section-head">
       <p class="label" data-reveal>Selected work</p>
-      <h2 id="work-title" class="h2" data-split>Featured work</h2>
+      <h2 id="work-title" class="h2" data-split>Work we’re proud of</h2>
     </div>
 
     <ul class="featured__grid">
@@ -21,7 +21,7 @@ import { projects } from '../data/site';
                   alt={p.alt}
                   formats={['avif', 'webp']}
                   widths={[400, 600, 880, 1320]}
-                  sizes="(min-width: 1024px) 31vw, (min-width: 768px) 47vw, 90vw"
+                  sizes="(min-width: 1024px) 440px, (min-width: 768px) 352px, 350px"
                   loading="lazy"
                   class="project__img"
                 />
@@ -38,23 +38,36 @@ import { projects } from '../data/site';
         );
       })}
     </ul>
+
+    <div class="featured__more" data-reveal>
+      <a class="btn" href={site.allProjects} target="_blank" rel="noopener">
+        <span class="btn__label"><span>See all projects</span><span aria-hidden="true">See all projects</span></span>
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
+  /* Grid and spacing from the design: 1 column on phones, 2 on tablets, 3 on desktop. */
   .featured { background: var(--bg-2); }
-  .featured__grid { display: grid; gap: 40px; margin-top: 40px; }
-  @media (min-width: 768px) { .featured__grid { grid-template-columns: repeat(2, 1fr); gap: 48px 20px; } }
-  @media (min-width: 1024px) { .featured__grid { grid-template-columns: repeat(3, 1fr); gap: 56px 20px; margin-top: 64px; } }
+  .featured__grid { display: grid; gap: 36px; margin-top: 32px; }
+  @media (min-width: 768px) { .featured__grid { grid-template-columns: repeat(2, 1fr); gap: 40px 16px; margin-top: 40px; } }
+  @media (min-width: 1024px) { .featured__grid { grid-template-columns: repeat(3, 1fr); gap: 32px 20px; margin-top: 48px; } }
 
   .project__inner { display: block; }
-  .project__media { position: relative; aspect-ratio: 11 / 8; overflow: hidden; background: var(--bg); }
+  .project__media { position: relative; aspect-ratio: 350 / 240; overflow: hidden; background: var(--bg); }
+  @media (min-width: 768px) { .project__media { aspect-ratio: 352 / 260; } }
+  @media (min-width: 1024px) { .project__media { aspect-ratio: 440 / 320; } }
   .project__media :global(picture), .project__media :global(img) { width: 100%; height: 100%; }
   .project__media :global(img) { object-fit: cover; transition: transform 1.2s var(--ease); }
-  .project__text { display: grid; gap: 6px; margin-top: 20px; }
-  .project__text .body { color: var(--ink-3); }
-  @media (min-width: 1024px) { .project__text { gap: 12px; margin-top: 28px; } }
+  .project__text { display: grid; gap: 4px; margin-top: 16px; }
+  @media (min-width: 1024px) { .project__text { gap: 12px; margin-top: 32px; } }
   @media (hover: hover) {
     a.project__inner:hover :global(img) { transform: scale(1.015); }
   }
+
+  .featured__more { display: flex; justify-content: center; margin-top: 32px; }
+  .featured__more .btn { width: 100%; }
+  @media (min-width: 768px) { .featured__more { margin-top: 40px; } .featured__more .btn { width: auto; } }
+  @media (min-width: 1024px) { .featured__more { margin-top: 48px; } }
 </style>

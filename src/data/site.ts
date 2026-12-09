@@ -11,54 +11,63 @@ import imgZynetic from '../assets/work/zynetic.jpg';
 import imgFunk from '../assets/work/funkpiloten.jpg';
 import imgHexcon from '../assets/work/hexcon-design.jpg';
 import avSandrod from '../assets/avatars/sandrod-zot.jpg';
-import avAkhieli from '../assets/avatars/akhieli-kiki.jpg';
-import avBobby from '../assets/avatars/bobby-sng.jpg';
-import avCam from '../assets/avatars/cam-strobz.jpg';
-import avFelix from '../assets/avatars/felix-meier.jpg';
-import avJanelle from '../assets/avatars/janelle-floyd.jpg';
 
 export const site = {
   name: 'Soye Studio',
   url: 'https://soyestudio.com',
   title: 'Soye Studio · Webflow design and development studio',
   description:
-    'Soye Studio plans, designs and builds SEO-optimised Webflow websites that load fast and are simple to edit. 50+ projects for clients in 15+ countries.',
+    'Soye Studio plans, designs and builds Webflow websites that load fast, are easy to find on Google and simple for your team to edit. 50+ projects for clients in 15+ countries.',
   email: 'info@soyestudio.com',
   phone: '+9779846447070',
   booking: 'https://calendly.com/sarojbc/30min',
   country: 'NP',
-  // Add Dribbble here when there is a profile to link to; the footer and menu list these in order.
+  // Items without a url show as plain text until the page or profile exists.
   socials: [
+    { label: 'Dribbble', url: undefined },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/soyestudio' },
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
-  ],
+  ] as Link[],
+  // Temporary: the full project list on the current live site, until a Work page exists here.
+  allProjects: 'https://www.soyestudio.com/#Featured-projects',
 };
 
+export type Link = { label: string; url?: string };
+
 // Section anchors stand in for the About and Pricing pages until those pages exist.
+// Pricing points at the booking panel, where pricing is discussed.
+
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Pricing', href: '#contact' },
 ];
+// The mobile menu lists Work first, as in the design.
+export const mobileNav = [nav[1], nav[0], nav[2]];
+
+export const footerLinks: { head: string; links: Link[] }[] = [
+  { head: 'Quick links', links: [{ label: 'About', url: '#about' }, { label: 'Pricing', url: '#contact' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },
+  { head: 'Explore', links: [{ label: 'Case studies', url: '#work' }, { label: 'Blog' }] },
+];
+export const legalLinks: Link[] = [{ label: 'Terms & Conditions' }, { label: 'Privacy policy' }];
 
 export type CaseStudy = { client: string; text: string; image: ImageMetadata; alt: string };
 export const caseStudies: CaseStudy[] = [
   {
     client: 'Funkpiloten',
-    text: 'Learn how we optimise website design and development, for a better look and better performance too.',
+    text: 'A sharper look and a faster site. See how we tuned the whole design and build process.',
     image: caseFunkpiloten,
     alt: 'Funkpiloten courier website on a laptop: “Built in Hamburg. Trusted worldwide.”',
   },
   {
     client: 'The Logan School',
-    text: 'Learn how we approached the redesign for the brand and helped them improve user experience by 60%.',
+    text: 'How our redesign improved the user experience by 60%.',
     image: caseLogan,
     alt: 'The Logan School for Creative Learning website with a child looking through binoculars',
   },
   {
     client: 'BSY Law',
-    text: 'From branding to website design and development. Our full process, which improved efficiency and the final outcome.',
+    text: 'Brand, website and build under one roof. Follow the full journey from logo to launch.',
     image: caseBsy,
     alt: 'BSY Law brand mark in front of a historic building in Frankfurt',
   },
@@ -68,17 +77,17 @@ export const services = [
   {
     icon: 'pen',
     title: 'Website design',
-    text: 'Brand-focused, user-first design that creates clarity, consistency, and meaningful user experiences.',
+    text: 'Design that makes your brand clear at a glance and makes it easy for visitors to take the next step.',
   },
   {
     icon: 'browser',
     title: 'Webflow development',
-    text: 'Performance-driven builds with strong structure and SEO foundations, so your site is fast, scalable and reliable.',
+    text: 'Clean, fast Webflow builds with SEO baked in, so your site grows without breaking a sweat.',
   },
   {
     icon: 'heart',
     title: 'Website care',
-    text: 'Keep your website secure, updated, and working smoothly with ongoing expert care.',
+    text: 'We keep your site secure, updated and running smoothly, so you can get back to running your business.',
   },
 ];
 
@@ -109,30 +118,30 @@ export const reasons = [
   {
     icon: 'pointer',
     title: 'Motion with a purpose',
-    text: 'GSAP and Webflow interactions that guide attention and make each page easier to follow.',
+    text: 'GSAP and Webflow interactions that guide the eye and make every page easier to follow.',
     tags: 'GSAP, Webflow Interactions',
   },
   {
     icon: 'shield',
     title: 'Privacy and accessibility',
-    text: 'GDPR and WCAG practices on every page, so your site respects visitor data and works for more people.',
+    text: 'GDPR and WCAG practices on every page, so your site respects visitor data and works for everyone.',
     tags: 'GDPR, WCAG',
   },
   {
     icon: 'code',
     title: 'Clean, readable code',
-    text: 'Client-First class naming, a dedicated style page and organised variables keep the project easy to pick up.',
+    text: 'Client-First naming, a style guide page and tidy variables, so any developer can pick it up without a headache.',
     tags: 'Client-First, style page, variables',
   },
   {
     icon: 'buoy',
     title: 'Support after launch',
-    text: 'Video guides show you how to edit and publish, and 14 days of free support even after the project has been completed.',
+    text: 'Video guides show you how to edit and publish, plus 14 days of free support after launch. We don’t vanish.',
     tags: 'Video guides, 14 days of support',
   },
 ];
 
-export type Review = { quote: string; name: string; role: string; avatar: ImageMetadata };
+export type Review = { quote: string; name: string; role: string; avatar?: ImageMetadata; initials: string };
 export const reviews: Review[] = [
   {
     quote:
@@ -140,40 +149,41 @@ export const reviews: Review[] = [
     name: 'Sandrod Zot',
     role: 'UX Designer, Georgia',
     avatar: avSandrod,
+    initials: 'SZ',
   },
   {
     quote:
-      'Working with Soye Studio was an absolute pleasure. They went above and beyond to design a website that’s not only beautiful but also user-focused, offering creative ideas that really elevated the experience. Truly experts, not copy-paste designers. Thank you, Soye Studio!',
+      'Working with Soye Studio was an absolute pleasure. They went above and beyond to design a website that’s not only beautiful but also user-focused, offering creative ideas that really elevated the experience. Truly experts — not just copy-paste designers. Thank you, Soye Studio!',
     name: 'Akhieli Kiki',
-    role: 'The Peri Nation, USA',
-    avatar: avAkhieli,
+    role: 'USA',
+    initials: 'AK',
   },
   {
     quote:
       'I’m truly grateful for the exceptional service provided by Soye Studio. Despite my last-minute requests, they remained patient, professional, and genuinely attentive to my needs. They worked efficiently and delivered outstanding results. I highly recommend their website development services!',
     name: 'Bobby Sng',
-    role: 'BSA, Singapore',
-    avatar: avBobby,
+    role: 'Singapore',
+    initials: 'BS',
   },
   {
     quote:
       'Soye Studio exceeded expectations in every way! Their professionalism and attention to detail in web design were truly exceptional. The collaboration was smooth, thanks to their responsiveness and cooperative approach. I HIGHLY recommend working with them!',
     name: 'Cam Strobz',
     role: 'Canada',
-    avatar: avCam,
+    initials: 'CS',
   },
   {
     quote:
       'Soye Studio’s professionalism in website design is truly impressive! The experience was seamless, thanks to their quick responsiveness and courteous communication. Couldn’t have asked for a better collaboration!',
     name: 'Felix Meier',
     role: 'Germany',
-    avatar: avFelix,
+    initials: 'FM',
   },
   {
     quote:
-      'This was a great experience! Soye Studio was communicative, highly skilled, and delivered exactly what I envisioned, and fast. I’m thrilled with the result and will absolutely work with them again. Looking forward to more projects ahead!',
-    name: 'Janelle Floyd',
-    role: 'Girl in Christ, USA',
-    avatar: avJanelle,
+      'This was a great experience! Soye Studio was communicative, highly skilled, and delivered exactly what I envisioned — and fast. I’m thrilled with the result and will absolutely work with them again. Looking forward to more projects ahead!',
+    name: 'J Floyd',
+    role: 'USA',
+    initials: 'JF',
   },
 ];

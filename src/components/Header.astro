@@ -1,6 +1,5 @@
 ---
-import Icon from './Icon.astro';
-import { nav, site } from '../data/site';
+import { nav, mobileNav, site } from '../data/site';
 const base = import.meta.env.BASE_URL;
 ---
 <header class="header" data-header>
@@ -8,7 +7,7 @@ const base = import.meta.env.BASE_URL;
     <a class="wordmark" href={base} aria-label="Soye Studio, home">soyestudio<span>.</span></a>
     <nav class="header__nav" aria-label="Main">
       <ul>
-        {nav.map((l) => <li><a class="nav-link" href={l.href} data-scroll-link><span data-text={l.label}>{l.label}</span></a></li>)}
+        {nav.map((l) => <li><a class="nav-link" href={l.href} data-scroll-link>{l.label}</a></li>)}
       </ul>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
@@ -18,37 +17,30 @@ const base = import.meta.env.BASE_URL;
   </div>
 </header>
 
+<!-- Mobile menu, the open state from the design: the bar stays, a panel drops down under it. -->
 <div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
-  <div class="menu__top container">
-    <a class="wordmark" href={base} tabindex="-1" aria-hidden="true">soyestudio<span>.</span></a>
-    <button class="menu-btn menu-btn--close" type="button" data-menu-close>
-      <span class="sr-only">Close menu</span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-    </button>
+  <div class="menu__top">
+    <div class="container menu__bar">
+      <a class="wordmark" href={base} tabindex="-1" aria-hidden="true">soyestudio<span>.</span></a>
+      <button class="menu-btn" type="button" data-menu-close>
+        <span class="sr-only">Close menu</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
   </div>
-  <nav class="menu__nav container" aria-label="Mobile">
-    <ul>
-      {nav.map((l, i) => (
-        <li class="menu__item">
-          <a class="menu__link" href={l.href} data-scroll-link data-menu-link>
-            <span class="menu__index">{String(i + 1).padStart(2, '0')}</span>
-            <span class="menu__text">{l.label}</span>
-            <Icon name="arrow-up-right" size={20} class="menu__arrow" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-  <div class="menu__foot container">
-    <p class="large menu__prompt">Have a project in mind? Let’s talk it through.</p>
-    <a class="btn btn--block" href={site.booking} target="_blank" rel="noopener">
-      <span class="btn__label"><span>Book a discovery call</span><span aria-hidden="true">Book a discovery call</span></span>
+  <div class="menu__panel" data-menu-panel>
+    <nav aria-label="Mobile">
+      <ul class="menu__list">
+        {mobileNav.map((l) => (
+          <li class="menu__item"><a class="menu__link" href={l.href} data-scroll-link data-menu-link>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn--block menu__cta" href={site.booking} target="_blank" rel="noopener">
+      <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
     </a>
-    <ul class="menu__socials">
-      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      {site.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
-    </ul>
   </div>
+  <div class="menu__scrim" data-menu-scrim></div>
 </div>
 
 <style>
@@ -56,24 +48,24 @@ const base = import.meta.env.BASE_URL;
     position: fixed; inset: 0 0 auto; z-index: 100;
     transition: transform 0.6s var(--ease), background-color 0.4s, box-shadow 0.4s;
   }
-  .header::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); transform-origin: left; }
+  .header::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
+  @media (min-width: 768px) { .header::after { background: var(--brand-soft); } }
   .header.is-scrolled { background: rgb(195 215 229 / 0.9); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); }
   .header.is-hidden { transform: translateY(-100%); }
   .header__bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
-  .wordmark { font-size: 20px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--brand); }
+  .wordmark { font-size: 20px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--brand); white-space: nowrap; }
   .wordmark span { display: inline-block; transition: transform 0.5s var(--ease); }
   @media (hover: hover) { .wordmark:hover span { transform: translateY(-4px); } }
   @media (min-width: 768px) { .wordmark { font-size: 22px; } }
   @media (min-width: 1024px) { .wordmark { font-size: 24px; } }
 
   .header__nav { display: none; }
-  .header__nav ul { display: flex; gap: 32px; }
-  .nav-link { display: inline-block; font-size: 16px; line-height: 1.5; overflow: hidden; }
-  .nav-link span { position: relative; display: inline-block; transition: transform 0.5s var(--ease); }
-  .nav-link span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--brand); }
-  @media (hover: hover) { .nav-link:hover span { transform: translateY(-100%); } }
-  @media (min-width: 768px) { .header__nav { display: block; } .menu-btn:not(.menu-btn--close) { display: none; } }
+  .header__nav ul { display: flex; gap: 24px; }
+  .nav-link { font-size: 15px; line-height: 1.55; color: var(--ink-2); transition: color 0.3s; }
+  .nav-link:hover { color: var(--ink); }
+  @media (min-width: 768px) { .header__nav { display: block; } .header .menu-btn { display: none; } }
+  @media (min-width: 1024px) { .header__nav ul { gap: 36px; } .nav-link { font-size: 16px; } }
 
   .menu-btn {
     width: 40px; height: 40px; border-radius: var(--r-ctl);
@@ -82,26 +74,21 @@ const base = import.meta.env.BASE_URL;
     transition: background-color 0.3s;
   }
   .menu-btn:active { background: var(--brand-soft); }
-  .menu-btn__bar { display: block; width: 18px; height: 1.6px; border-radius: 2px; background: currentColor; }
+  .menu-btn__bar { display: block; width: 18px; height: 1.6px; border-radius: 1px; background: var(--ink); }
 
-  /* Mobile menu, the open state from the Figma file */
-  .menu {
-    position: fixed; inset: 0; z-index: 120;
-    display: flex; flex-direction: column;
-    background: var(--bg);
-    padding-bottom: max(32px, env(safe-area-inset-bottom));
-    overflow-y: auto; overscroll-behavior: contain;
-  }
+  .menu { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; }
   .menu[hidden] { display: none; }
-  .menu__top { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-  .menu__nav { padding-top: 24px; flex: 1; }
-  .menu__nav ul { border-top: 1px solid var(--line); }
-  .menu__item { border-bottom: 1px solid var(--line); overflow: hidden; }
-  .menu__link { display: flex; align-items: baseline; gap: 14px; padding: 22px 0; }
-  .menu__index { min-width: 18px; font-size: var(--label); font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .menu__text { flex: 1; font-size: var(--h2); font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; }
-  .menu__link :global(.menu__arrow) { align-self: center; color: var(--brand); transition: transform 0.4s var(--ease); }
-  .menu__link:active :global(.menu__arrow) { transform: translate(3px, -3px); }
-  .menu__foot { display: grid; gap: 24px; padding-top: 32px; }
-  .menu__socials { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 8px; font-size: var(--body); color: var(--ink-2); }
+  .menu__top { position: relative; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .menu__bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+  .menu__panel {
+    position: relative; z-index: 1;
+    display: grid; gap: 24px;
+    padding: 24px var(--pad) 32px;
+    background: #dee9f1;
+    border-radius: 0 0 12px 12px;
+  }
+  .menu__list { display: grid; gap: 24px; }
+  .menu__item { overflow: hidden; }
+  .menu__link { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); }
+  .menu__scrim { flex: 1; }
 </style>

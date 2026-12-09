@@ -33,7 +33,7 @@ const graph = {
       address: { '@type': 'PostalAddress', addressCountry: site.country },
       areaServed: 'Worldwide',
       knowsAbout: ['Webflow development', 'Website design', 'Figma to Webflow', 'Technical SEO', 'Web accessibility', 'GSAP animation'],
-      sameAs: site.socials.map((s) => s.url),
+      sameAs: site.socials.filter((s) => s.url).map((s) => s.url),
     },
     {
       '@type': 'WebSite',

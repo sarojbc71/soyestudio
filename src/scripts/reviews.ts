@@ -39,16 +39,22 @@ export function initReviews({ reduced }: { reduced: boolean }) {
     const tl = gsap.timeline({
       onComplete: () => { gsap.set([from, next], { clearProps: 'all' }); show(index); busy = false; },
     });
-    tl.fromTo(from, { x: fromX }, { x: dir * 420 + fromX, y: -30, rotate: dir * 14, opacity: 0, duration: 0.7, ease: 'power3.in' }, 0)
-      .fromTo(next, { scale: 0.92, y: 26, rotate: -dir * 3, opacity: 0.4 }, { scale: 1, y: 0, rotate: 0, opacity: 1, duration: 0.9, ease: 'expo.out' }, 0.25)
-      .fromTo(next.querySelectorAll('.review__quote, .review__person'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: 'expo.out' }, 0.45);
+    // A shuffle: the top card slides out, tucks behind the next one and fades there. Only the cards
+    // move; the text inside is never faded or split, and the card on top is always solid, so two
+    // reviews never show through each other.
+    const out = dir * from.offsetWidth * 0.66;
+    tl.fromTo(from, { x: fromX }, { x: out, y: -10, rotate: dir * 5, duration: 0.38, ease: 'power2.out' }, 0)
+      .set(from, { zIndex: 0 }, 0.38)
+      .to(from, { x: 0, y: 14, rotate: 0, scale: 0.96, opacity: 0, duration: 0.45, ease: 'power2.inOut' }, 0.38)
+      .fromTo(next, { scale: 0.97, y: 10 }, { scale: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 0.2);
   }
 
-  const nextFn = () => go(index + 1, -1);
+  // Arrows and dots send the card out to the right, away from the heading; a drag follows the hand.
+  const nextFn = () => go(index + 1, 1);
   const prevFn = () => go(index - 1, 1);
   section.querySelector('[data-review-next]')?.addEventListener('click', nextFn);
   section.querySelector('[data-review-prev]')?.addEventListener('click', prevFn);
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i, i > index ? -1 : 1)));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i, 1)));
   deck.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); nextFn(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prevFn(); }
