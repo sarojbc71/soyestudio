@@ -19,7 +19,7 @@ const paths = lines.map((l) => ({
       </svg>
       <canvas class="cta__canvas" aria-hidden="true" data-strings></canvas>
       <div class="cta__content">
-        <h2 id="cta-title" class="h2 cta__title" data-split><span class="cta__line">Got a big idea? Let’s talk it through.</span> <span class="cta__line">No pitch, no pressure. One team for strategy, design</span> <span class="cta__line">and development, from the first “what if” to launch.</span></h2>
+        <h2 id="cta-title" class="h2 cta__title" data-split>Got a big idea? Let’s talk it through. No pitch, no pressure. One team for strategy, design and development, from the first “what if” to launch.</h2>
         <div class="cta__btn" data-reveal>
           <a class="btn btn--light" href={site.booking} target="_blank" rel="noopener">
             <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
@@ -66,13 +66,12 @@ const paths = lines.map((l) => ({
   }
 
   .cta__content { display: grid; justify-items: center; gap: 32px; }
-  .cta__title { max-width: 30ch; margin-inline: auto; color: var(--white); }
+  /* No forced breaks: the heading wraps on its own, balanced so the lines come out even. */
+  .cta__title { max-width: 30ch; margin-inline: auto; color: var(--white); text-wrap: balance; }
   .cta__btn, .cta__btn .btn { width: 100%; }
   @media (min-width: 768px) { .cta__btn, .cta__btn .btn { width: auto; } .cta__title { max-width: 640px; } }
   @media (min-width: 1024px) {
     .cta__title { max-width: 1006px; }
-    /* On desktop each phrase is its own line, as in the design; smaller screens wrap freely. */
-    .cta__line { display: block; }
     .cta__content { gap: 48px; }
   }
 </style>
