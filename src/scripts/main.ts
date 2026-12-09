@@ -70,6 +70,8 @@ initScrollbar({ jump: (y) => (lenis ? lenis.scrollTo(y, { immediate: true }) : w
 // onSplit lets GSAP carry its progress over to the new lines instead of snapping.
 function split(el: HTMLElement, animate?: (lines: HTMLElement[]) => gsap.core.Animation) {
   const s = SplitText.create(el, {
+    // autoSplit re-splits on resize and when fonts load; an animation returned from onSplit is
+    // carried over at the same progress, so a heading that has already appeared does not replay.
     type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
     onSplit: animate ? (self) => animate(self.lines as HTMLElement[]) : undefined,
   });

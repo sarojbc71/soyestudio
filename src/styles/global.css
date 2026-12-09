@@ -141,6 +141,10 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- Reveal defaults (motion script lifts these) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); }
 .js [data-split] { visibility: hidden; }
+/* Split headings fill their container (up to their max-width), so their width always follows the
+   window and SplitText's autoSplit re-splits the lines on every resize. Shrink-to-fit headings
+   (centred ones) would otherwise keep the width of their first split. */
+[data-split] { width: 100%; }
 .split-line { display: block; overflow: clip; overflow-clip-margin: 0.12em; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .split-line > span { display: block; }
 @media (prefers-reduced-motion: reduce) {
