@@ -17,7 +17,6 @@ type Str = {
 };
 
 const NODES = 72;
-const SRC_H = 469; // height of the design's flow-lines frame
 const X0 = lines[0].x0, X1 = lines[0].x0 + (lines[0].n - 1) * lines[0].dx;
 
 export function initStrings({ reduced }: { reduced: boolean }) {
@@ -48,17 +47,19 @@ export function initStrings({ reduced }: { reduced: boolean }) {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas!.width = Math.round(W * dpr);
     canvas!.height = Math.round(H * dpr);
-    // Keep the curves' proportions from the design, centred vertically in the panel.
-    const scaleY = H / SRC_H;
+    // As in the design: the lines sit in the lower part of the panel (they start 162px down a
+    // 421px panel and run off the bottom), scaled with the panel width on smaller screens.
+    const scale = Math.min(1, Math.max(0.6, W / 1360));
+    const top = H - (421 - 162) * scale;
     const old = strings;
     strings = lines.map((l, s) => {
       const baseY = new Float32Array(NODES);
-      for (let i = 0; i < NODES; i++) baseY[i] = sample(l.y, i / (NODES - 1)) * scaleY;
+      for (let i = 0; i < NODES; i++) baseY[i] = top + sample(l.y, i / (NODES - 1)) * scale;
       return {
         baseY,
         u: old[s]?.u ?? new Float32Array(NODES),
         v: old[s]?.v ?? new Float32Array(NODES),
-        alpha: l.o * 1.6,
+        alpha: l.o * 0.75, // the design's line opacity, with the group at 75%
         glow: 0,
       };
     });

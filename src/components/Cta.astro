@@ -4,7 +4,8 @@ import lines from '../data/cta-lines.json';
 
 // The flow lines from the Figma file double as the static fallback.
 // strings.ts redraws them on a canvas and lets them vibrate like guitar strings.
-const W = 1714, H = 469;
+// The lines run from x -40 to 1400 in the design's frame; the panel shows them from -25 to 1415.
+const H = 469;
 const paths = lines.map((l) => ({
   o: l.o,
   d: l.y.map((y: number, i: number) => `${i ? 'L' : 'M'}${l.x0 + i * l.dx} ${y}`).join(''),
@@ -13,12 +14,12 @@ const paths = lines.map((l) => ({
 <section class="cta" id="contact" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta__panel on-dark" data-cta>
-      <svg class="cta__lines" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" data-cta-svg>
+      <svg class="cta__lines" viewBox={`-40 0 1440 ${H}`} preserveAspectRatio="none" aria-hidden="true" data-cta-svg>
         {paths.map((p) => <path d={p.d} stroke="#fff" stroke-opacity={p.o} fill="none" vector-effect="non-scaling-stroke" />)}
       </svg>
       <canvas class="cta__canvas" aria-hidden="true" data-strings></canvas>
       <div class="cta__content">
-        <h2 id="cta-title" class="h2 cta__title" data-split>Got a big idea? Let’s talk it through.<br class="cta__br" /> No pitch, no pressure. One team for strategy, design<br class="cta__br" /> and development, from the first “what if” to launch.</h2>
+        <h2 id="cta-title" class="h2 cta__title" data-split><span class="cta__line">Got a big idea? Let’s talk it through.</span> <span class="cta__line">No pitch, no pressure. One team for strategy, design</span> <span class="cta__line">and development, from the first “what if” to launch.</span></h2>
         <div class="cta__btn" data-reveal>
           <a class="btn btn--light" href={site.booking} target="_blank" rel="noopener">
             <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
@@ -43,23 +44,35 @@ const paths = lines.map((l) => ({
   @media (min-width: 768px) { .cta__panel { padding: 80px 48px; border-radius: 24px; } }
   @media (min-width: 1024px) { .cta__panel { padding: 100px 48px 80px; border-radius: var(--r-panel); } }
 
-  .cta__lines, .cta__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  /* The flow lines fill the lower part of the panel and run off the bottom, at 75% (from the design:
+     162px down a 421px panel, 469px tall). --s scales them down with the panel on smaller screens. */
+  .cta__panel { --s: 0.6; }
+  @media (min-width: 768px) { .cta__panel { --s: 0.8; } }
+  @media (min-width: 1024px) { .cta__panel { --s: 1; } }
+  .cta__lines {
+    position: absolute; left: -1.84%; width: 103.68%; z-index: -1; pointer-events: none;
+    top: calc(100% - 259px * var(--s)); height: calc(469px * var(--s)); opacity: 0.75;
+  }
+  .cta__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   .cta__canvas { opacity: 0; transition: opacity 0.6s; }
   .cta__panel:global(.has-strings) .cta__canvas { opacity: 1; }
   .cta__panel:global(.has-strings) .cta__lines { opacity: 0; }
+  /* A soft glow behind the headline (the design's blurred ellipse, 900 by 400). */
   .cta__panel::after {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(60% 80% at 50% 50%, rgb(15 82 87 / 0.85), transparent 75%);
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    left: 50%; top: calc(92px * var(--s)); width: min(900px, 130%); height: calc(400px * var(--s));
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: rgb(95 163 163 / 0.135); filter: blur(60px);
   }
 
   .cta__content { display: grid; justify-items: center; gap: 32px; }
   .cta__title { max-width: 30ch; margin-inline: auto; color: var(--white); }
   .cta__btn, .cta__btn .btn { width: 100%; }
-  .cta__br { display: none; }
   @media (min-width: 768px) { .cta__btn, .cta__btn .btn { width: auto; } .cta__title { max-width: 640px; } }
   @media (min-width: 1024px) {
     .cta__title { max-width: 1006px; }
-    .cta__br { display: inline; }
+    /* On desktop each phrase is its own line, as in the design; smaller screens wrap freely. */
+    .cta__line { display: block; }
     .cta__content { gap: 48px; }
   }
 </style>
