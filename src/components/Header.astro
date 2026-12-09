@@ -22,9 +22,9 @@ const base = import.meta.env.BASE_URL;
   <div class="menu__top">
     <div class="container menu__bar">
       <a class="wordmark" href={base} tabindex="-1" aria-hidden="true">soyestudio<span>.</span></a>
-      <button class="menu-btn" type="button" data-menu-close>
+      <button class="menu-btn menu-btn--x" type="button" data-menu-close>
         <span class="sr-only">Close menu</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <span class="menu-btn__bar" data-menu-bar></span><span class="menu-btn__bar" data-menu-bar></span>
       </button>
     </div>
   </div>
@@ -75,6 +75,12 @@ const base = import.meta.env.BASE_URL;
   }
   .menu-btn:active { background: var(--brand-soft); }
   .menu-btn__bar { display: block; width: 18px; height: 1.6px; border-radius: 1px; background: var(--ink); }
+  /* The close button holds the same two bars, stacked in the centre. menu.ts starts them where the
+     hamburger's bars sit (3.8px above and below), then slides them together and turns them into an X. */
+  .menu-btn--x { position: relative; }
+  .menu-btn--x .menu-btn__bar { position: absolute; left: 50%; top: 50%; margin: -0.8px 0 0 -9px; }
+  .menu-btn--x .menu-btn__bar:first-of-type { transform: rotate(45deg); }
+  .menu-btn--x .menu-btn__bar:last-of-type { transform: rotate(-45deg); }
 
   .menu { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; }
   .menu[hidden] { display: none; }
