@@ -34,29 +34,27 @@ export const site = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/soyestudio' },
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
   ] as Link[],
-  // Temporary: the full project list on the current live site, until a Work page exists here.
-  allProjects: 'https://www.soyestudio.com/#Featured-projects',
+  // No Work page yet: the button shows but links nowhere until a url is added here.
+  allProjects: undefined as string | undefined,
 };
 
 export type Link = { label: string; url?: string };
 
-// Section anchors stand in for the About and Pricing pages until those pages exist.
-// Pricing points at the booking panel, where pricing is discussed.
-
-// Home goes back to the top; Get in touch goes to the footer, which holds the contact details.
-export const nav = [
+// Home goes back to the top. The other pages don't exist yet, so their items have no href
+// and link nowhere for now: add an href when each page is ready.
+export const nav: { label: string; href?: string }[] = [
   { label: 'Home', href: '#main' },
-  { label: 'About', href: '#about' },
-  { label: 'Work', href: '#work' },
-  { label: 'Pricing', href: '#contact' },
-  { label: 'Get in touch', href: '#get-in-touch' },
+  { label: 'About' },
+  { label: 'Work' },
+  { label: 'Pricing' },
+  { label: 'Get in touch' },
 ];
 // The mobile menu lists Work before About, as in the design.
 export const mobileNav = [nav[0], nav[2], nav[1], nav[3], nav[4]];
 
 export const footerLinks: { head: string; links: Link[] }[] = [
-  { head: 'Quick links', links: [{ label: 'About', url: '#about' }, { label: 'Pricing', url: '#contact' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },
-  { head: 'Explore', links: [{ label: 'Case studies', url: '#work' }, { label: 'Blog' }] },
+  { head: 'Quick links', links: [{ label: 'About' }, { label: 'Pricing' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },
+  { head: 'Explore', links: [{ label: 'Case studies' }, { label: 'Blog' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions' }, { label: 'Privacy policy' }];
 

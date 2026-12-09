@@ -40,7 +40,7 @@ import { projects, site } from '../data/site';
     </ul>
 
     <div class="featured__more" data-reveal>
-      <a class="btn" href={site.allProjects} target="_blank" rel="noopener">
+      <a class="btn" {...(site.allProjects ? { href: site.allProjects, target: '_blank', rel: 'noopener' } : {})}>
         <span class="btn__label"><span>View all projects</span><span aria-hidden="true">View all projects</span></span>
       </a>
     </div>
