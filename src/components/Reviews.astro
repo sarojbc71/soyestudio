@@ -81,10 +81,15 @@ import { reviews } from '../data/site';
     width: 44px; height: 44px; border-radius: var(--r-ctl);
     display: grid; place-items: center;
     border: 1px solid var(--line); color: var(--ink);
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
   }
-  .arrow--next { background: var(--brand); border-color: var(--brand); color: var(--white); }
-  @media (hover: hover) { .arrow:hover { background: rgb(255 255 255 / 0.45); } .arrow--next:hover { background: var(--brand-2); } }
+  .arrow :global(svg) { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .arrow:focus-visible { background: var(--brand); border-color: var(--brand); color: var(--white); }
+  @media (hover: hover) {
+    .arrow:hover { background: var(--brand); border-color: var(--brand); color: var(--white); }
+    .arrow:hover :global(svg) { transform: translateX(-3px); }
+    .arrow--next:hover :global(svg) { transform: translateX(3px); }
+  }
   @media (min-width: 768px) { .arrow { width: 48px; height: 48px; } }
 
   .deck { position: relative; display: grid; width: 100%; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
