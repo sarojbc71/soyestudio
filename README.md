@@ -23,7 +23,7 @@ Open http://localhost:4321. `npm run build` writes the finished site to `dist/`,
 | `src/components/` | One file per section: `Header` (with the mobile menu), `Hero`, `Services` (with the logo marquee), `Featured`, `Why`, `Reviews`, `Cta`, `Footer`, plus `Loader` and `Icon`. |
 | `src/layouts/Base.astro` | The page shell and SEO: title, description, canonical, Open Graph and Twitter tags, and JSON-LD structured data. |
 | `src/styles/global.css` | Colour and type tokens from the Figma file, buttons, and reveal defaults. |
-| `src/scripts/` | Motion. `main.ts` (loader, smooth scroll, reveals, case study marquee, cursor), `menu.ts`, `reviews.ts`, `strings.ts`. |
+| `src/scripts/` | Motion. `main.ts` (loader, smooth scroll, reveals, case study marquee, button hover), `menu.ts`, `reviews.ts`, `strings.ts`. |
 | `src/assets/` | Project images and avatars. Astro converts them to AVIF and WebP at several widths. |
 | `src/icons/` | SVG icons, inlined so they take `currentColor`. |
 | `public/` | Files served as they are: client logos, favicon, share image, robots.txt, manifest. |
@@ -37,7 +37,7 @@ Open http://localhost:4321. `npm run build` writes the finished site to `dist/`,
 - **Logo marquee.** A steady right-to-left loop, not tied to scrolling.
 - **Review deck.** Arrows, dots, the keyboard or a drag throw the top card aside and the next one settles in.
 - **CTA lines.** Kept very subtle. On desktop the flow lines from the design act as strings: moving the cursor across one gives it a soft, short ripple. On phones and tablets the lines swell slowly like water, with a faint ripple when the panel scrolls into view or is tapped.
-- **Small touches.** Magnetic buttons, a small cursor dot, a very slight zoom on project images, and a light sweep across the footer wordmark.
+- **Small touches.** Buttons roll their label letter by letter on hover (GSAP SplitText), a very slight zoom on project images, and a light sweep across the footer wordmark.
 
 Everything respects `prefers-reduced-motion`: the loader is skipped, content shows at once, and the strings stay still.
 

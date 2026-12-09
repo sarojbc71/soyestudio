@@ -108,25 +108,14 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--btn-bg); color: var(--btn-fg);
   font-size: var(--label); font-weight: 500; line-height: 1.4; white-space: nowrap;
   overflow: hidden;
-  transition: transform 0.5s var(--ease), box-shadow 0.4s var(--ease);
-  will-change: transform;
 }
-.btn::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: var(--btn-hover, var(--brand-2));
-  transform: translateY(101%); border-radius: inherit;
-  transition: transform 0.55s var(--ease);
-}
+/* Two copies of the label stacked in one cell. On hover main.ts rolls the letters:
+   each one rises out of view while its twin rises from below into its place. */
 .btn__label { position: relative; display: inline-grid; overflow: hidden; }
-.btn__label > span { grid-area: 1 / 1; transition: transform 0.55s var(--ease); }
+.btn__label > span { grid-area: 1 / 1; }
 .btn__label > span + span { transform: translateY(110%); }
-@media (hover: hover) {
-  .btn:hover::before { transform: none; }
-  .btn:hover .btn__label > span:first-child { transform: translateY(-110%); }
-  .btn:hover .btn__label > span + span { transform: none; }
-}
-.btn:active { transform: scale(0.97); }
-.btn--light { --btn-bg: var(--white); --btn-fg: var(--brand); --btn-hover: #e5eef4; }
+.btn__label .btn__char { display: inline-block; will-change: transform; }
+.btn--light { --btn-bg: var(--white); --btn-fg: var(--brand); }
 .btn--block { width: 100%; }
 
 /* ---------- Reveal defaults (motion script lifts these) ---------- */
@@ -140,17 +129,3 @@ ul, ol { padding: 0; list-style: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* ---------- Custom cursor (fine pointers only) ---------- */
-.cursor { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .cursor {
-    position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;
-    display: grid; place-items: center;
-    width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
-    background: var(--brand); color: var(--white);
-    opacity: 0; transition: width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease), opacity 0.3s, background-color 0.3s;
-  }
-  .cursor.is-visible { opacity: 1; }
-  .cursor.is-link { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgb(15 82 87 / 0.12); }
-  .cursor.is-hidden { opacity: 0; }
-}

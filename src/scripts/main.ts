@@ -282,32 +282,22 @@ function initWordmark() {
   if (shine) gsap.fromTo(shine, { attr: { x: -300 } }, { attr: { x: 1306 }, duration: 3.2, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.5 });
 }
 
-/* ---------- Cursor, magnetic buttons and card light (fine pointers only) ---------- */
-function initPointer() {
+/* ---------- Buttons: a letter-by-letter roll on hover (fine pointers only) ---------- */
+function initButtons() {
   if (!finePointer || reduced) return;
-  const cursor = $('[data-cursor]');
-  if (cursor) {
-    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); cursor.classList.add('is-visible'); }, { passive: true });
-    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target as HTMLElement;
-      const link = t.closest('a, button');
-      const dark = t.closest('.on-dark');
-      cursor.classList.toggle('is-link', !!link);
-      cursor.classList.toggle('is-hidden', !!dark);
-    });
-  }
-  for (const el of $$('[data-magnetic]')) {
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - r.left - r.width / 2) * 0.3);
-      yTo((e.clientY - r.top - r.height / 2) * 0.4);
-    });
-    el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+  for (const btn of $$('.btn')) {
+    const [front, back] = $$<HTMLElement>('.btn__label > span', btn);
+    if (!front || !back) continue;
+    const a = new SplitText(front, { type: 'chars', charsClass: 'btn__char' }).chars;
+    const b = new SplitText(back, { type: 'chars', charsClass: 'btn__char' }).chars;
+    // The back copy sits in place; its letters start one line below.
+    gsap.set(back, { y: 0 });
+    gsap.set(b, { yPercent: 110 });
+    const tl = gsap.timeline({ paused: true, defaults: { duration: 0.5, ease: 'power3.inOut', stagger: 0.018 } })
+      .to(a, { yPercent: -110 }, 0)
+      .to(b, { yPercent: 0 }, 0);
+    btn.addEventListener('pointerenter', () => tl.play());
+    btn.addEventListener('pointerleave', () => tl.reverse());
   }
 }
 
@@ -315,7 +305,7 @@ function initPointer() {
 initReveals();
 initCases();
 initWordmark();
-initPointer();
+initButtons();
 initReviews({ reduced });
 initStrings({ reduced });
 
