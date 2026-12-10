@@ -285,6 +285,14 @@ function initCases() {
   });
 }
 
+/* ---------- Logo marquee: only runs while it is on screen ---------- */
+function initLogoMarquee() {
+  const marquee = $('[data-marquee]');
+  if (!marquee || reduced) return;
+  // The scroll itself is a CSS animation; pausing it keeps its place, so it resumes where it stopped.
+  new IntersectionObserver(([e]) => marquee.classList.toggle('is-paused', !e.isIntersecting)).observe(marquee);
+}
+
 /* ---------- Buttons: a letter-by-letter roll on hover (fine pointers only) ---------- */
 function initButtons() {
   if (!finePointer || reduced) return;
@@ -309,6 +317,7 @@ function initButtons() {
 /* ---------- Boot ---------- */
 initReveals();
 initCases();
+initLogoMarquee();
 initButtons();
 initReviews({ reduced });
 initStrings({ reduced });
