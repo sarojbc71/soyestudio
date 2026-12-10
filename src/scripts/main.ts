@@ -66,14 +66,20 @@ initMenu({ scroll, reduced });
 initScrollbar({ jump: (y) => (lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y)) });
 
 /* ---------- Split headings into masked lines ---------- */
-// autoSplit re-splits when fonts load or the width changes. Building the animation in
-// onSplit lets GSAP carry its progress over to the new lines instead of snapping.
+// autoSplit re-splits when fonts load or the width changes while the animation runs. Building
+// the animation in onSplit lets GSAP carry its progress over to the new lines instead of snapping.
 function split(el: HTMLElement, animate?: (lines: HTMLElement[]) => gsap.core.Animation) {
   const s = SplitText.create(el, {
     // autoSplit re-splits on resize and when fonts load; an animation returned from onSplit is
     // carried over at the same progress, so a heading that has already appeared does not replay.
     type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
-    onSplit: animate ? (self) => animate(self.lines as HTMLElement[]) : undefined,
+    onSplit: animate ? (self) => {
+      const anim = animate(self.lines as HTMLElement[]);
+      // Once the lines have played in, put the heading back to its original markup: plain text
+      // for screen readers, and no more re-splitting on resize.
+      anim.eventCallback('onComplete', () => self.revert());
+      return anim;
+    } : undefined,
   });
   el.style.visibility = 'visible';
   return s;
