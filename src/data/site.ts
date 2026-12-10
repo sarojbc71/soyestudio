@@ -30,11 +30,15 @@ export const site = {
     'Soye Studio plans, designs and builds Webflow websites that load fast, are easy to find on Google and simple for your team to edit. 50+ projects for clients in 15+ countries.',
   email: 'info@soyestudio.com',
   phone: '+9779846447070',
+  phoneLabel: '+977 984 644 7070',
+  address: 'Kathmandu, Nepal 44600',
+  // Optional form backend (Formspree, Web3Forms...). Without one, the contact form opens the
+  // visitor's email app with the message filled in.
+  formEndpoint: undefined as string | undefined,
   booking: 'https://calendly.com/sarojbc/30min',
   country: 'NP',
   // Items without a url show as plain text until the page or profile exists.
   socials: [
-    { label: 'Dribbble', url: undefined },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/soyestudio' },
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
   ] as Link[],
@@ -50,13 +54,13 @@ export const nav: { label: string; href?: string }[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   { label: 'Work' },
-  { label: 'Pricing' },
-  { label: 'Get in touch', href: '#get-in-touch' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'Get in touch', href: '/contact/' },
 ];
 export const mobileNav = [nav[0], nav[2], nav[1], nav[3], nav[4]];
 
 export const footerLinks: { head: string; links: Link[] }[] = [
-  { head: 'Quick links', links: [{ label: 'About', url: '/about/' }, { label: 'Pricing' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },
+  { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },
   { head: 'Explore', links: [{ label: 'Case studies' }, { label: 'Blog' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions' }, { label: 'Privacy policy' }];
@@ -231,4 +235,37 @@ export const steps = [
   { stage: 'Design', title: 'Give your brand a digital home', text: 'We design the details in Figma, then refine them with you for desktop and mobile.' },
   { stage: 'Development', title: 'Bring every detail to life', text: 'We build the approved design as a fast, responsive Webflow site with considered interactions.' },
   { stage: 'Launch and support', title: 'Go live with confidence', text: 'Testing, launch and 14 days of support. Video guides help you take over, and ongoing care is there if you need it.' },
+];
+
+/* ---------- Pricing and contact ---------- */
+export type Plan = { tier: string; name: string; text: string; price: string; time: string; features: string[]; featured?: boolean };
+export const plans: Plan[] = [
+  {
+    tier: 'Starter', name: 'Landing page', price: '$949', time: 'Ready in 7 days',
+    text: 'One focused page to launch a product, test an idea or start collecting leads.',
+    features: ['1 custom page, designed in Figma', 'Responsive on every device', 'Contact form for leads capture', 'Accessibility checked against WCAG', 'Hosting and domain set up', 'Video guide to edit your page', '14 days free post launch support'],
+  },
+  {
+    tier: 'Business', name: 'Business website', price: '$3,499', time: 'Ready in 21 days', featured: true,
+    text: 'A complete website your team can update, built to be found on Google.',
+    features: ['Everything in Starter', 'Up to 7 custom pages', 'CMS for your blog, projects or news', 'SEO and speed optimization', 'GSAP and Webflow interactions', 'Clean Client-First build that’s easy to edit'],
+  },
+  {
+    tier: 'Premium', name: 'Ecommerce', price: '$6,499', time: 'Ready in 45 days',
+    text: 'An online store that’s easy to shop and easy to run.',
+    features: ['Everything in Business', 'Webflow Ecommerce store setup', 'Custom product, cart and checkout pages', 'Payments, checkout and mailing integration', 'Inventory setup and product filtering', 'Store management training', '30 days free post launch support'],
+  },
+];
+
+export const care = {
+  price: '$125',
+  features: ['24/7 website monitoring', 'Content updates and bug fixes', 'Backups and security', 'Monthly performance reports'],
+};
+
+export const faqs = [
+  { q: 'How do we get started?', a: 'Book a free 30-minute call and tell us about your project. Afterwards we send you a quote and a timeline. If both work for you, we send the agreement and get started.' },
+  { q: 'How long does a website take?', a: 'It depends on the package: about 7 days for a landing page, 21 days for a business website and 45 days for an online store. We confirm the exact timeline in your quote.' },
+  { q: 'How much does a website cost?', a: 'Our packages start at $949 for a landing page, $3,499 for a business website and $6,499 for an online store. Larger or custom projects are quoted after a call.' },
+  { q: 'Do I need to provide the content?', a: 'It helps if you have it, but you don’t have to. Our content writer can write or polish your copy and make it ready for search.' },
+  { q: 'What happens after launch?', a: 'Every project includes free support after launch, plus video guides so your team can edit the site. For ongoing help, Website Care covers monitoring, updates, backups and monthly reports for $125 a month.' },
 ];

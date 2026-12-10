@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const url = `${site.url}/contact/`;
+const contactPage = { '@type': 'ContactPage', '@id': `${url}#page`, url, name: 'Contact Soye Studio', about: { '@id': `${site.url}/#studio` } };
+const socials = site.socials.filter((s) => s.url);
+---
+<Base
+  title="Contact Soye Studio | Talk to us about your website"
+  description="Tell us about your website project, or book a free 30-minute call. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu, working with clients in 15+ countries."
+  schema={[contactPage]}
+>
+  <Header />
+  <main id="main">
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="contact__info">
+          <div class="contact__intro">
+            <p class="label" data-hero-fade>Get in touch</p>
+            <h1 id="contact-title" class="h1" data-split data-hero-title>Let’s talk about your website.</h1>
+            <p class="large" data-hero-fade>Tell us what you need and we’ll get back to you by email. Prefer to talk? <a class="contact__inline" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute call.</a></p>
+          </div>
+          <div class="contact__links" data-hero-fade>
+            <p class="label contact__reach">Reach out to us</p>
+            <ul class="contact__cards">
+              <li><a class="ccard" href={`mailto:${site.email}`}><span class="label">Email</span><span class="body ccard__value">{site.email}</span></a></li>
+              <li><a class="ccard" href={`tel:${site.phone}`}><span class="label">Call us</span><span class="body ccard__value">{site.phoneLabel}</span></a></li>
+              <li>
+                <div class="ccard">
+                  <span class="label">Follow us</span>
+                  <span class="body ccard__value">
+                    {socials.map((s, i) => <>{i > 0 && ', '}<a class="ccard__link" href={s.url} target="_blank" rel="noopener">{s.label}</a></>)}
+                  </span>
+                </div>
+              </li>
+              <li><div class="ccard"><span class="label">Visit us</span><span class="body ccard__value">{site.address}</span></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <form class="cform" data-contact-form data-endpoint={site.formEndpoint} data-email={site.email} novalidate={false} data-hero-fade>
+          <h2 class="h3 cform__title">Send us a message</h2>
+          <div class="cform__fields">
+            <div class="cform__row">
+              <div class="field">
+                <label class="label field__label" for="f-first">First name<span aria-hidden="true">*</span></label>
+                <input class="field__input" id="f-first" name="first_name" type="text" autocomplete="given-name" placeholder="Your first name" required />
+              </div>
+              <div class="field">
+                <label class="label field__label" for="f-last">Last name</label>
+                <input class="field__input" id="f-last" name="last_name" type="text" autocomplete="family-name" placeholder="Your last name" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="label field__label" for="f-email">Email<span aria-hidden="true">*</span></label>
+              <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+            </div>
+            <div class="field">
+              <label class="label field__label" for="f-topic">What can we help with?<span aria-hidden="true">*</span></label>
+              <input class="field__input" id="f-topic" name="topic" type="text" placeholder="Webflow build, redesign, SEO, speed, website care…" required data-topic />
+            </div>
+            <div class="field">
+              <label class="label field__label" for="f-message">Message</label>
+              <textarea class="field__input field__input--area" id="f-message" name="message" rows="5" placeholder="Tell us about your project, goals and timeline"></textarea>
+            </div>
+          </div>
+          <label class="consent">
+            <input class="consent__box" type="checkbox" name="updates" value="yes" />
+            <span class="body">Keep me in the loop with occasional updates, festive wishes, and offers. Opt out anytime. No spam, we promise.</span>
+          </label>
+          <div class="cform__actions">
+            <button class="btn" type="submit">
+              <span class="btn__label"><span>Send message</span><span aria-hidden="true">Send message</span></span>
+            </button>
+            <p class="body cform__status" role="status" aria-live="polite" data-form-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <Faq />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const topic = form.querySelector<HTMLInputElement>('[data-topic]');
+    // Links like /contact/?topic=Website%20Care fill in the topic.
+    const asked = new URLSearchParams(location.search).get('topic');
+    if (topic && asked) topic.value = asked.slice(0, 120);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const endpoint = form.dataset.endpoint;
+      const name = `${data.get('first_name') ?? ''} ${data.get('last_name') ?? ''}`.trim();
+      if (endpoint) {
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          status.textContent = 'Thanks, your message is on its way. We’ll reply by email soon.';
+        } catch {
+          status.textContent = `Sorry, that didn’t send. Please email us at ${form.dataset.email}.`;
+        }
+        return;
+      }
+      // No form backend yet: open the visitor's email app with everything filled in.
+      const lines = [
+        `Name: ${name}`,
+        `Email: ${data.get('email')}`,
+        `What can we help with: ${data.get('topic')}`,
+        '',
+        String(data.get('message') ?? ''),
+        '',
+        data.get('updates') ? 'Yes, keep me in the loop with updates.' : '',
+      ];
+      const subject = `Website enquiry from ${name}`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n').trim())}`;
+      status.textContent = `Your email app should open with the message ready to send. If it doesn’t, email us at ${form.dataset.email}.`;
+    });
+  }
+</script>
+
+<style>
+  /* Desktop from the design: 120px under the nav and above the FAQ, a 560px info column and a
+     680px form card, 120px apart. */
+  .contact { padding-top: calc(var(--nav-h) + 64px); padding-bottom: var(--section); }
+  @media (min-width: 768px) { .contact { padding-top: calc(var(--nav-h) + 96px); } }
+  @media (min-width: 1024px) { .contact { padding-top: calc(var(--nav-h) + 120px); } }
+  .contact__inner { display: grid; gap: 48px; }
+  @media (min-width: 1024px) {
+    .contact__inner { grid-template-columns: minmax(0, 560px) minmax(0, 680px); justify-content: space-between; align-items: start; column-gap: 40px; }
+  }
+
+  .contact__info { display: grid; gap: 40px; align-content: start; }
+  @media (min-width: 1024px) { .contact__info { gap: 64px; } }
+  .contact__intro { display: grid; gap: 12px; }
+  .contact__intro .large { margin-top: 12px; }
+  .contact__inline { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .contact__links { display: grid; gap: 16px; }
+  .contact__reach { color: var(--ink-3); }
+  .contact__cards { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .contact__cards { grid-template-columns: 1fr 1fr; } }
+  .contact__cards > li { display: grid; }
+  .ccard { display: grid; align-content: start; gap: 10px; padding: 24px; border-radius: var(--r-card); background: var(--frost); transition: background-color 0.3s; }
+  .ccard .label { color: var(--brand); }
+  .ccard__value { color: var(--ink); overflow-wrap: anywhere; }
+  a.ccard:hover, .ccard__link:hover { background-color: rgb(255 255 255 / 0.7); }
+  .ccard__link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.3s; }
+  .ccard__link:hover { background: none; text-decoration-color: currentColor; }
+
+  .cform { display: grid; gap: 32px; padding: 24px; border-radius: var(--r-card); background: var(--frost); }
+  @media (min-width: 768px) { .cform { padding: 40px; } }
+  .cform__title { color: var(--ink); }
+  .cform__fields { display: grid; gap: 20px; }
+  .cform__row { display: grid; gap: 20px; }
+  @media (min-width: 560px) { .cform__row { grid-template-columns: 1fr 1fr; gap: 16px; } }
+  .field { display: grid; gap: 8px; }
+  .field__label { color: var(--ink); }
+  .field__label span { color: var(--brand); margin-left: 2px; }
+  .field__input {
+    width: 100%; min-height: 55px; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+    font: inherit; font-size: max(16px, var(--body)); line-height: 1.55; color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field__input::placeholder { color: var(--ink-3); }
+  .field__input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .field__input--area { min-height: 140px; resize: vertical; }
+
+  .consent { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .consent__box { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--brand); }
+  .cform__actions { display: grid; gap: 12px; justify-items: start; }
+  .cform__actions .btn { width: 100%; }
+  @media (min-width: 768px) { .cform__actions .btn { width: auto; } }
+  .cform__status:empty { display: none; }
+</style>
