@@ -1,0 +1,68 @@
+---
+import { steps } from '../../data/site';
+const base = import.meta.env.BASE_URL;
+---
+<section class="process section" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="label" data-reveal>How we work</p>
+      <div class="process__head">
+        <h2 id="process-title" class="h2 process__title" data-split>Great work starts with a clear process.</h2>
+        <p class="large process__lead" data-reveal>Open conversations, useful feedback and one team from the first call to launch, and after.</p>
+      </div>
+    </div>
+    <hr class="process__rule" data-rule />
+    <ol class="process__grid" data-stagger>
+      {steps.map((s, i) => (
+        <li class="step" data-stagger-item>
+          <p class="step__top"><span class="label">{s.stage}</span><span class="label step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></p>
+          <div class="step__text">
+            <h3 class="h3">{s.title}</h3>
+            <p class="body">{s.text}</p>
+          </div>
+        </li>
+      ))}
+      <li class="step step--care on-dark" data-stagger-item>
+        <p class="label step__eyebrow">Beyond launch</p>
+        <div class="step__text step__text--care">
+          <h3 class="h3">Keep your site at its best.</h3>
+          <p class="body">Website Care keeps your site updated, secure and running smoothly after launch.</p>
+        </div>
+        <div>
+          <a class="btn btn--light" href={`${base}#services`}>
+            <span class="btn__label"><span>Explore Website Care</span><span aria-hidden="true">Explore Website Care</span></span>
+          </a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__head { display: grid; gap: 12px; }
+  @media (min-width: 768px) { .process__head { gap: 16px; } }
+  @media (min-width: 1024px) {
+    .process__head { grid-template-columns: minmax(0, 620px) minmax(0, 411px); justify-content: space-between; align-items: end; gap: 40px; }
+  }
+
+  .process__rule { margin: 32px 0; border: 0; border-top: 1px solid var(--line); transform-origin: left; }
+  @media (min-width: 768px) { .process__rule { margin: 40px 0; } }
+  @media (min-width: 1024px) { .process__rule { margin: 48px 0; } }
+
+  /* One column on phones, two on tablets, three on desktop. The care card closes the grid. */
+  .process__grid { display: grid; gap: 12px; }
+  @media (min-width: 768px) { .process__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .process__grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
+  .step { display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-card); background: var(--frost); }
+  .step__top { display: flex; justify-content: space-between; gap: 8px; }
+  .step__num { color: var(--ink-3); }
+  .step__text { display: grid; gap: 8px; padding-top: 48px; }
+  .step__text .h3 { color: var(--ink); }
+
+  .step--care { gap: 24px; background: var(--brand); color: var(--white); }
+  .step--care .step__eyebrow { color: rgb(255 255 255 / 0.75); }
+  .step--care .step__text--care { padding-top: 0; }
+  .step--care .h3 { color: var(--white); }
+  .step--care .body { color: rgb(255 255 255 / 0.8); }
+</style>

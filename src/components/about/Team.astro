@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import { team } from '../../data/site';
+---
+<section class="team section" aria-labelledby="team-title">
+  <div class="container">
+    <h2 id="team-title" class="h2" data-split>Behind the studio</h2>
+    <ul class="team__grid" data-stagger>
+      {team.map((m) => (
+        <li class="member" data-stagger-item>
+          <Picture src={m.photo} alt={`Portrait of ${m.name}`} formats={['avif', 'webp']} widths={[325, 480, 650]} sizes="(min-width: 1024px) 325px, (min-width: 768px) calc(50vw - 30px), calc(100vw - 40px)" class="member__photo" />
+          <div class="member__text">
+            <h3 class="h3">{m.name}</h3>
+            <p class="body">{m.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team { background: var(--bg-2); }
+  /* One column on phones, two on tablets, four on desktop. */
+  .team__grid { display: grid; gap: 32px; margin-top: 32px; }
+  @media (min-width: 768px) { .team__grid { grid-template-columns: repeat(2, 1fr); gap: 32px 12px; margin-top: 40px; } }
+  @media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 64px; } }
+  .member :global(picture) { display: block; }
+  .member :global(.member__photo) { display: block; width: 100%; height: auto; aspect-ratio: 325 / 320; object-fit: cover; background: var(--bg); }
+  .member__text { display: grid; gap: 4px; padding-top: 20px; }
+</style>

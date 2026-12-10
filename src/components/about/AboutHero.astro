@@ -1,0 +1,66 @@
+---
+import { Image, Picture } from 'astro:assets';
+import laptop from '../../assets/about/studio-laptop.jpg';
+import studio from '../../assets/about/studio-team.jpg';
+import badge from '../../assets/about/satisfaction.png';
+const base = import.meta.env.BASE_URL;
+---
+<section class="ahero" aria-labelledby="about-title">
+  <div class="ahero__intro container">
+    <h1 id="about-title" class="h1 ahero__title" data-split data-hero-title>Six years of designing and building Webflow websites.</h1>
+    <div class="ahero__side">
+      <p class="large" data-hero-fade>Soye Studio is a small design and Webflow team based in Nepal. We build fast, well-made websites for businesses in 15+ countries, then stay on to look after them.</p>
+      <div class="ahero__btn" data-hero-fade>
+        <a class="btn" href={`${base}#work`}>
+          <span class="btn__label"><span>See our work</span><span aria-hidden="true">See our work</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- data-cases: the photos rise into place as the loading panel lifts, like the home case studies. -->
+  <div class="ahero__media" data-cases>
+    <Picture src={laptop} alt="A client website by Soye Studio open on a laptop: “Built in Hamburg. Trusted worldwide.”" formats={['avif', 'webp']} widths={[480, 720, 1080, 1440]} sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" class="ahero__img" />
+    <div class="ahero__photo">
+      <Picture src={studio} alt="The Soye Studio team reviewing a design together at the studio" formats={['avif', 'webp']} widths={[480, 720, 1080, 1440]} sizes="(min-width: 768px) 50vw, 100vw" loading="eager" class="ahero__img" />
+      <Image src={badge} alt="95% customer satisfaction" widths={[272, 545]} sizes="(min-width: 1024px) 272px, (min-width: 768px) 191px, 169px" class="ahero__badge" />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Spacing from the design: mobile 80 / 72, tablet 132 / 96, desktop 164 / 80 above and below the intro. */
+  .ahero { padding-top: calc(var(--nav-h) + 80px); overflow: clip; }
+  @media (min-width: 768px) { .ahero { padding-top: calc(var(--nav-h) + 132px); } }
+  @media (min-width: 1024px) { .ahero { padding-top: calc(var(--nav-h) + 164px); } }
+
+  .ahero__intro { display: grid; gap: 20px; padding-bottom: 72px; }
+  .ahero__side { display: grid; gap: 24px; }
+  .ahero__btn .btn { width: 100%; }
+  @media (min-width: 768px) {
+    .ahero__intro { gap: 24px; padding-bottom: 96px; }
+    .ahero__side .large { max-width: 560px; }
+    .ahero__btn .btn { width: auto; }
+  }
+  @media (min-width: 1024px) {
+    .ahero__intro { grid-template-columns: minmax(0, 640px) minmax(0, 500px); justify-content: space-between; column-gap: 40px; align-items: end; padding-bottom: 80px; }
+    .ahero__side { gap: 30px; }
+    .ahero__side .large { max-width: none; }
+  }
+
+  /* Two photos edge to edge: stacked on phones, side by side from tablet up. */
+  .ahero__media { display: grid; }
+  @media (min-width: 768px) { .ahero__media { grid-template-columns: 1fr 1fr; } }
+  .ahero__photo { position: relative; }
+  .ahero__media :global(picture) { display: block; }
+  .ahero__media :global(.ahero__img) { display: block; width: 100%; height: auto; aspect-ratio: 720 / 500; object-fit: cover; background: var(--bg-2); }
+
+  /* The satisfaction card sits on the studio photo: 169px on phones, 191px on tablets, 272px on desktop. */
+  .ahero__photo :global(.ahero__badge) {
+    position: absolute; top: 12px; right: 12px;
+    width: 169px; height: auto; border-radius: 6px;
+    box-shadow: 0 8px 24px rgb(17 19 22 / 0.12);
+  }
+  @media (min-width: 768px) { .ahero__photo :global(.ahero__badge) { top: 16px; right: 16px; width: 191px; border-radius: 7px; } }
+  @media (min-width: 1024px) { .ahero__photo :global(.ahero__badge) { top: 30px; right: 30px; width: 272px; border-radius: 10px; } }
+</style>

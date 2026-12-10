@@ -3,12 +3,14 @@ import { site, footerLinks, legalLinks, type Link } from '../data/site';
 import wordmarkPath from '../data/wordmark-path.txt?raw';
 const year = new Date().getFullYear();
 
+const base = import.meta.env.BASE_URL;
 const cols: { head: string; links: Link[] }[] = [...footerLinks, { head: 'Socials', links: site.socials }];
 // A link without a url shows as plain text until its page or profile exists.
 const attrs = (l: Link) => {
   if (!l.url) return null;
   if (l.url.startsWith('#')) return { href: l.url, 'data-scroll-link': '' };
   if (l.url.startsWith('mailto:')) return { href: l.url };
+  if (l.url.startsWith('/')) return { href: base + l.url.slice(1) };
   return { href: l.url, target: '_blank', rel: 'noopener' };
 };
 ---

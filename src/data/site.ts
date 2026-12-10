@@ -1,4 +1,4 @@
-// Every fact on the home page lives here, so copy changes never touch markup.
+// Every fact on the site lives here, so copy changes never touch markup.
 import type { ImageMetadata } from 'astro';
 
 import caseFunkpiloten from '../assets/work/case-funkpiloten.jpg';
@@ -17,6 +17,10 @@ import avBobby from '../assets/avatars/bobby-sng.jpg';
 import avCam from '../assets/avatars/cam-strobz.jpg';
 import avFelix from '../assets/avatars/felix-meier.jpg';
 import avJFloyd from '../assets/avatars/janelle-floyd.jpg';
+import teamSaroj from '../assets/about/saroj-budhathoki.jpg';
+import teamPrakash from '../assets/about/prakash-timilshina.jpg';
+import teamAunupama from '../assets/about/aunupama-maharjan.jpg';
+import teamSunil from '../assets/about/sunil-pandey.jpg';
 
 export const site = {
   name: 'Soye Studio',
@@ -40,20 +44,19 @@ export const site = {
 
 export type Link = { label: string; url?: string };
 
-// Home goes back to the top. The other pages don't exist yet, so their items have no href
-// and link nowhere for now: add an href when each page is ready.
+// Paths starting with / are pages (Header adds the base path); # links glide to a section on
+// the same page. Items without an href have no page yet and show as plain text.
 export const nav: { label: string; href?: string }[] = [
-  { label: 'Home', href: '#main' },
-  { label: 'About' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
   { label: 'Work' },
   { label: 'Pricing' },
-  { label: 'Get in touch' },
+  { label: 'Get in touch', href: '#get-in-touch' },
 ];
-// The mobile menu lists Work before About, as in the design.
 export const mobileNav = [nav[0], nav[2], nav[1], nav[3], nav[4]];
 
 export const footerLinks: { head: string; links: Link[] }[] = [
-  { head: 'Quick links', links: [{ label: 'About' }, { label: 'Pricing' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },
+  { head: 'Quick links', links: [{ label: 'About', url: '/about/' }, { label: 'Pricing' }, { label: 'Contact', url: 'mailto:info@soyestudio.com' }] },
   { head: 'Explore', links: [{ label: 'Case studies' }, { label: 'Blog' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions' }, { label: 'Privacy policy' }];
@@ -204,4 +207,28 @@ export const reviews: Review[] = [
     avatar: avJFloyd,
     initials: 'JF',
   },
+];
+
+/* ---------- About page ---------- */
+export const stats = [
+  { value: '50+', label: 'Projects delivered' },
+  { value: '6+', label: 'Years of experience' },
+  { value: '95%', label: 'Client satisfaction' },
+  { value: '50+', label: 'Clients in 15+ countries' },
+];
+
+export type Member = { name: string; role: string; photo: ImageMetadata };
+export const team: Member[] = [
+  { name: 'Saroj Budhathoki', role: 'UX Design & Webflow developer', photo: teamSaroj },
+  { name: 'Prakash Timilshina', role: 'Backend Developer, Devops', photo: teamPrakash },
+  { name: 'Aunupama Maharjan', role: 'Content writer and SEO', photo: teamAunupama },
+  { name: 'Sunil Pandey', role: 'Frontend Development, Devops', photo: teamSunil },
+];
+
+export const steps = [
+  { stage: 'Discovery', title: 'Find the right direction', text: 'We listen, ask questions and agree on what your website needs to do for your business.' },
+  { stage: 'Wireframes', title: 'Map the experience', text: 'We test page structure and user journeys in wireframes before any visual design starts.' },
+  { stage: 'Design', title: 'Give your brand a digital home', text: 'We design the details in Figma, then refine them with you for desktop and mobile.' },
+  { stage: 'Development', title: 'Bring every detail to life', text: 'We build the approved design as a fast, responsive Webflow site with considered interactions.' },
+  { stage: 'Launch and support', title: 'Go live with confidence', text: 'Testing, launch and 14 days of support. Video guides help you take over, and ongoing care is there if you need it.' },
 ];

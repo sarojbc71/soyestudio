@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import AboutHero from '../components/about/AboutHero.astro';
+import Philosophy from '../components/about/Philosophy.astro';
+import Team from '../components/about/Team.astro';
+import Process from '../components/about/Process.astro';
+import Reviews from '../components/Reviews.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+import { site, team } from '../data/site';
+
+const url = `${site.url}/about/`;
+const aboutPage = {
+  '@type': 'AboutPage',
+  '@id': `${url}#page`,
+  url,
+  name: 'About Soye Studio',
+  about: { '@id': `${site.url}/#studio` },
+  mainEntity: {
+    '@id': `${site.url}/#studio`,
+    employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role })),
+  },
+};
+---
+<Base
+  title="About Soye Studio | Webflow design and development team"
+  description="Soye Studio is a small Webflow team in Nepal. Six years of designing, building and caring for fast, accessible websites for businesses in 15+ countries."
+  schema={[aboutPage]}
+>
+  <Header />
+  <main id="main">
+    <AboutHero />
+    <Philosophy />
+    <Team />
+    <div class="sky">
+      <Process />
+      <Reviews />
+      <Cta />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* The page blue fades to white under the reviews, as on the home page. */
+  .sky { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 42%, #fff 100%); }
+</style>
