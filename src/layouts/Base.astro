@@ -93,7 +93,7 @@ const graph = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('soye-visited')==='1')document.documentElement.classList.add('is-return');}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

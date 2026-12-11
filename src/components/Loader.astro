@@ -2,7 +2,8 @@
 // The first paint is this panel (from the Figma loading frames): the wordmark and a large counter
 // along the bottom, with a thin line that fills as the page loads. main.ts counts real loads into
 // it, then lifts the panel away while the hero case studies rise into place.
-// Without JavaScript it never shows.
+// Without JavaScript it never shows. It only runs on the first page of a visit: after that,
+// moving between pages uses the transition panel below (see initPageTransitions in main.ts).
 ---
 <div class="loader" data-loader aria-hidden="true">
   <div class="loader__panel" data-loader-panel>
@@ -15,10 +16,17 @@
     </div>
   </div>
 </div>
+<div class="ptrans" data-ptrans aria-hidden="true">
+  <div class="ptrans__panel" data-ptrans-panel>
+    <div class="loader__foot"><p class="loader__word">soyestudio.</p></div>
+  </div>
+</div>
 
 <style>
   .loader { display: none; position: fixed; inset: 0; z-index: 300; pointer-events: none; }
   :global(.js) .loader { display: block; pointer-events: auto; }
+  /* Later pages of a visit: the panel already covers the page (no counter) and wipes away. */
+  :global(.is-return) .loader__row :global(.loader__count), :global(.is-return) .loader__bar { display: none; }
   .loader__panel {
     position: absolute; inset: 0;
     background: var(--brand); color: var(--white);
@@ -26,7 +34,7 @@
   }
   .loader__foot {
     position: absolute; left: 0; right: 0; bottom: 0;
-    width: 100%; max-width: var(--maxw); margin-inline: auto;
+    width: 100%;
     padding: 40px var(--pad);
     display: grid; gap: 10px;
   }
@@ -41,4 +49,9 @@
   }
   .loader__bar { position: relative; height: 1px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
   .loader__bar span { position: absolute; inset: 0; background: var(--white); transform-origin: left; transform: scaleX(0); }
+  /* Page transition: the same brand panel rises from the bottom to cover the page before leaving. */
+  .ptrans { position: fixed; inset: 0; z-index: 301; pointer-events: none; overflow: hidden; }
+  .ptrans__panel { position: absolute; inset: 0; background: var(--brand); color: var(--white); will-change: transform; }
+  .ptrans { visibility: hidden; }
+  .ptrans.is-active { visibility: visible; pointer-events: auto; }
 </style>

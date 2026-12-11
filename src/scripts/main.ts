@@ -124,7 +124,9 @@ function buildHero() {
 function runLoader(): Promise<void> {
   if (!loader) return Promise.resolve();
   if (reduced) { loader.remove(); return Promise.resolve(); }
-  const quick = sessionStorage.getItem('soye-visited') === '1';
+  // The counting loader plays once per visit. Every later page opens under a plain brand panel
+  // (the second half of the page transition) that wipes away as soon as the fonts are ready.
+  const quick = root.classList.contains('is-return');
   sessionStorage.setItem('soye-visited', '1');
   scroll.stop();
   root.classList.add('is-loading');
@@ -144,7 +146,8 @@ function runLoader(): Promise<void> {
   const total = waits.length;
   const target = { v: 0 };
   waits.forEach((p) => p.then(() => { done++; target.v = (done / total) * 100; }));
-  const minTime = quick ? 0.8 : 2;
+  const minTime = quick ? 0 : 2;
+  if (quick) target.v = 100;
   const t0 = performance.now();
 
   return new Promise((resolve) => {
@@ -166,10 +169,11 @@ function runLoader(): Promise<void> {
         });
         // As in the design: the line fades, the panel's bottom edge lifts to the top taking the
         // wordmark and count with it, the case studies rise from below, then the headline comes in.
-        out.to(line, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0.15)
-          .to(panel, { yPercent: -100, duration: 1.3, ease: 'expo.inOut' }, 0.3);
-        if (heroTargets.cases) out.to(heroTargets.cases, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, 0.7);
-        out.add(() => { hero.play(0); }, 1.0);
+        const lift = quick ? 0 : 0.3;
+        if (!quick) out.to(line, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0.15);
+        out.to(panel, { yPercent: -100, duration: quick ? 1.1 : 1.3, ease: 'expo.inOut' }, lift);
+        if (heroTargets.cases) out.to(heroTargets.cases, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, lift + 0.4);
+        out.add(() => { hero.play(0); }, lift + 0.7);
       }
     };
     gsap.ticker.add(tick);
@@ -314,6 +318,39 @@ function initButtons() {
   }
 }
 
+/* ---------- Page transitions ---------- */
+// A click on a link to another page of the site raises the brand panel from the bottom until it
+// covers the screen, then navigates. The next page opens under the same panel and wipes it away.
+function initPageTransitions() {
+  const wrap = $('[data-ptrans]');
+  const panel = $('[data-ptrans-panel]', wrap ?? undefined);
+  if (!wrap || !panel || reduced) return;
+  gsap.set(panel, { yPercent: 100 });
+  let leaving = false;
+  document.addEventListener('click', (e) => {
+    if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a || a.target && a.target !== '_self' || a.hasAttribute('download') || a.hasAttribute('data-scroll-link')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+    // Same page (or just an anchor on it): let the browser handle it.
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    e.preventDefault();
+    leaving = true;
+    wrap.classList.add('is-active');
+    scroll.stop();
+    gsap.to(panel, { yPercent: 0, duration: 0.8, ease: 'expo.inOut', onComplete: () => { location.href = url.href; } });
+  });
+  // Coming back with the browser's back button can restore this page with the panel still up.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    leaving = false;
+    gsap.set(panel, { yPercent: 100 });
+    wrap.classList.remove('is-active');
+    scroll.start();
+  });
+}
+
 /* ---------- Boot ---------- */
 initReveals();
 initCases();
@@ -321,6 +358,7 @@ initLogoMarquee();
 initButtons();
 initReviews({ reduced });
 initStrings({ reduced });
+initPageTransitions();
 
 if (reduced || !loader) {
   $$<HTMLElement>('[data-hero-title]').forEach((el) => (el.style.visibility = 'visible'));
