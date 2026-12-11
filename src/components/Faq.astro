@@ -59,19 +59,25 @@ import { faqs } from '../data/site';
       e.preventDefault();
       tl?.kill();
       if (!item.open || item.dataset.closing) {
-        const from = item.dataset.closing ? body.offsetHeight : 0;
+        // The body's CSS margin-top (-12px on desktop) is eased in with the height. Applying it
+        // at once made the card snap 12px shorter as it began to open: the small flick.
+        const closing = !!item.dataset.closing;
+        const from = closing ? body.offsetHeight : 0;
+        const fromMargin = closing ? getComputedStyle(body).marginTop : '0px';
         delete item.dataset.closing;
         item.classList.remove('is-closing');
         item.open = true;
+        gsap.set(body, { clearProps: 'marginTop' });
+        const toMargin = getComputedStyle(body).marginTop;
         tl = gsap.timeline()
-          .fromTo(body, { height: from }, { height: 'auto', duration: 0.6, ease: 'power3.inOut' })
+          .fromTo(body, { height: from, marginTop: fromMargin }, { height: 'auto', marginTop: toMargin, duration: 0.6, ease: 'power3.inOut' })
           .fromTo(text, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.15)
-          .add(() => { gsap.set(body, { clearProps: 'height' }); });
+          .add(() => { gsap.set(body, { clearProps: 'height,marginTop' }); });
       } else {
         item.dataset.closing = '1';
         tl = gsap.timeline()
           .to(text, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in' })
-          .fromTo(body, { height: body.offsetHeight }, { height: 0, duration: 0.5, ease: 'power3.inOut' }, 0.1);
+          .fromTo(body, { height: body.offsetHeight }, { height: 0, marginTop: 0, duration: 0.5, ease: 'power3.inOut' }, 0.1);
         // The icon turns back to a plus as the close starts, not when it ends.
         item.classList.add('is-closing');
         tl.eventCallback('onComplete', () => { item.open = false; item.classList.remove('is-closing'); delete item.dataset.closing; gsap.set([body, text], { clearProps: 'all' }); });
