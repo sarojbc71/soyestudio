@@ -35,7 +35,7 @@ export const site = {
   // Optional form backend (Formspree, Web3Forms...). Without one, the contact form opens the
   // visitor's email app with the message filled in.
   formEndpoint: undefined as string | undefined,
-  booking: 'https://calendly.com/sarojbc/30min',
+  booking: 'https://cal.com/soyestudio/book-a-call',
   country: 'NP',
   // Items without a url show as plain text until the page or profile exists.
   socials: [
