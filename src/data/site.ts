@@ -57,7 +57,7 @@ export const nav: { label: string; href?: string }[] = [
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Get in touch', href: '/contact/' },
 ];
-export const mobileNav = [nav[0], nav[2], nav[1], nav[3], nav[4]];
+export const mobileNav = nav;
 
 export const footerLinks: { head: string; links: Link[] }[] = [
   { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },

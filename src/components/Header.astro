@@ -45,16 +45,7 @@ const link = (href: string) => {
       </ul>
     </nav>
     <div class="menu__foot" data-menu-foot>
-      <div class="menu__info">
-        <div>
-          <p class="label menu__label">Email</p>
-          <a class="body menu__value" href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
-        <div>
-          <p class="label menu__label">Follow us</p>
-          <p class="body menu__value">{site.socials.filter((x) => x.url).map((x, i) => <>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noopener">{x.label}</a></>)}</p>
-        </div>
-      </div>
+      <p class="large menu__note">Bring us your big question. No pitch, just a real conversation.</p>
       <a class="btn btn--light btn--block" href={site.booking} target="_blank" rel="noopener">
         <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
       </a>
@@ -107,20 +98,17 @@ const link = (href: string) => {
   .menu__bar, .menu__body { position: relative; }
   .menu__bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
   .menu__mark { color: var(--white); }
-  .menu .menu-btn { border-color: rgb(255 255 255 / 0.24); }
+  .menu .menu-btn { border: 0; background: rgb(229 238 244 / 0.1); }
   .menu .menu-btn__bar { background: var(--white); }
   .menu__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 48px; padding-bottom: 32px; overflow-y: auto; }
-  .menu__list { display: grid; gap: 8px; }
+  .menu__list { display: grid; gap: 16px; }
   /* Each link sits in its own mask so it can rise from below the line. */
   .menu__mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
   .menu__link {
     display: block; font-size: 36px; font-weight: 500; line-height: 1.12; letter-spacing: -0.04em;
-    color: rgb(255 255 255 / 0.72); transition: color 0.3s;
+    color: var(--white);
   }
-  .menu__link[aria-current], .menu__link:active { color: var(--white); }
   .menu__foot { display: grid; gap: 24px; }
-  .menu__info { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .menu__label { color: rgb(255 255 255 / 0.6); margin-bottom: 6px; }
-  .menu__value { color: var(--white); overflow-wrap: anywhere; }
-  .menu__value a { color: inherit; }
+  .menu__note { color: var(--white); }
+  .menu__foot .btn--light { --btn-bg: var(--bg); }
 </style>
