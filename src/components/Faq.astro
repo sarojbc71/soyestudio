@@ -7,14 +7,14 @@ import { faqs } from '../data/site';
       <p class="label" data-reveal>FAQs</p>
       <h2 id="faq-title" class="h2" data-split>Frequently asked questions</h2>
     </div>
-    <div class="faq__list" data-stagger>
+    <div class="faq__list" data-stagger data-faq>
       {faqs.map((f, i) => (
         <details class="faq__item" open={i === 0} data-stagger-item>
           <summary class="faq__q">
             <h3 class="h3">{f.q}</h3>
             <span class="faq__icon" aria-hidden="true"><span></span><span></span></span>
           </summary>
-          <p class="body faq__a">{f.a}</p>
+          <div class="faq__body" data-faq-body><p class="body faq__a" data-faq-text>{f.a}</p></div>
         </details>
       ))}
     </div>
@@ -33,11 +33,49 @@ import { faqs } from '../data/site';
   .faq__q::-webkit-details-marker { display: none; }
   .faq__q .h3 { color: var(--ink); }
   .faq__a { padding: 0 20px 20px; max-width: 720px; }
-  @media (min-width: 768px) { .faq__q { padding: 24px 32px; } .faq__a { padding: 0 32px 24px; margin-top: -12px; } }
+  @media (min-width: 768px) { .faq__q { padding: 24px 32px; } .faq__a { padding: 0 32px 24px; } .faq__body { margin-top: -12px; } }
+
+  .faq__body { overflow: hidden; }
 
   /* Plus that turns into a minus when the item is open. */
   .faq__icon { position: relative; flex: none; width: 20px; height: 20px; color: var(--ink); }
   .faq__icon span { position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; margin-top: -0.75px; border-radius: 1px; background: currentColor; transition: transform 0.4s var(--ease); }
   .faq__icon span + span { transform: rotate(90deg); }
-  .faq__item[open] .faq__icon span + span { transform: rotate(0deg); }
+  .faq__item[open]:not(.is-closing) .faq__icon span + span { transform: rotate(0deg); }
 </style>
+
+<script>
+  import { gsap } from 'gsap';
+  // Smooth open and close: the answer's height eases open while the text fades up into place,
+  // and on close the text fades first, then the height folds away. Without JS, <details> still works.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const item of document.querySelectorAll<HTMLDetailsElement>('[data-faq] details')) {
+    const summary = item.querySelector('summary')!;
+    const body = item.querySelector<HTMLElement>('[data-faq-body]')!;
+    const text = item.querySelector<HTMLElement>('[data-faq-text]')!;
+    let tl: gsap.core.Timeline | null = null;
+    summary.addEventListener('click', (e) => {
+      if (reduced) return;
+      e.preventDefault();
+      tl?.kill();
+      if (!item.open || item.dataset.closing) {
+        const from = item.dataset.closing ? body.offsetHeight : 0;
+        delete item.dataset.closing;
+        item.classList.remove('is-closing');
+        item.open = true;
+        tl = gsap.timeline()
+          .fromTo(body, { height: from }, { height: 'auto', duration: 0.6, ease: 'power3.inOut' })
+          .fromTo(text, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.15)
+          .add(() => { gsap.set(body, { clearProps: 'height' }); });
+      } else {
+        item.dataset.closing = '1';
+        tl = gsap.timeline()
+          .to(text, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in' })
+          .fromTo(body, { height: body.offsetHeight }, { height: 0, duration: 0.5, ease: 'power3.inOut' }, 0.1);
+        // The icon turns back to a plus as the close starts, not when it ends.
+        item.classList.add('is-closing');
+        tl.eventCallback('onComplete', () => { item.open = false; item.classList.remove('is-closing'); delete item.dataset.closing; gsap.set([body, text], { clearProps: 'all' }); });
+      }
+    });
+  }
+</script>

@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 
 type Scroll = { stop: () => void; start: () => void; to: (t: string | HTMLElement | number) => void };
 
-// The mobile menu: a panel unrolls under the bar and the links rise one by one.
+// The mobile menu: a full-height brand panel wipes down, then each link rises out of its own mask.
 // Focus stays inside while it is open; Escape, the close button, a link or a tap below closes it.
 export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean }) {
   const menuEl = document.querySelector<HTMLElement>('[data-menu]');
@@ -13,7 +13,7 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
 
   const panel = menu.querySelector<HTMLElement>('[data-menu-panel]')!;
   const items = menu.querySelectorAll('.menu__link');
-  const foot = menu.querySelectorAll('.menu__cta');
+  const foot = menu.querySelectorAll('[data-menu-foot], [data-menu-fade]');
   const bars = [...menu.querySelectorAll<HTMLElement>('[data-menu-bar]')];
   const BAR = 3.8; // half the hamburger's bar spacing (6px gap + 1.6px bar)
   let isOpen = false;
@@ -29,12 +29,14 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
     openBtn!.setAttribute('aria-expanded', 'true');
     scroll.stop();
     tl?.kill();
-    if (reduced) { gsap.set(panel, { clipPath: 'none' }); }
+    if (reduced) { gsap.set(panel, { clipPath: 'none' }); gsap.set([items, foot], { clearProps: 'all' }); }
     else {
-      tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .fromTo(panel, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)' }, { clipPath: 'inset(0 0 0% 0 round 0 0 12px 12px)', duration: 0.75, ease: 'power3.inOut' })
-        .fromTo(items, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.07 }, 0.3)
-        .fromTo(foot, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
+        .fromTo(panel, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7, ease: 'expo.inOut' })
+        .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.35)
+        // Links rise from below their masks, with a slight tilt that settles as they land.
+        .fromTo(items, { yPercent: 110, rotate: 3 }, { yPercent: 0, rotate: 0, duration: 1, stagger: 0.07, transformOrigin: '0% 100%' }, 0.4)
+        .fromTo(menu.querySelector('[data-menu-foot]'), { y: 16 }, { y: 0, duration: 0.9 }, 0.6)
         // Hamburger to X: the two bars meet in the middle, then turn.
         .fromTo(bars, { y: (i) => (i ? BAR : -BAR), rotate: 0 }, { y: 0, duration: 0.22, ease: 'power2.in' }, 0)
         .to(bars, { rotate: (i) => (i ? -45 : 45), duration: 0.4, ease: 'back.out(1.7)' }, 0.22);
@@ -59,9 +61,9 @@ export function initMenu({ scroll, reduced }: { scroll: Scroll; reduced: boolean
       // X back to the hamburger: the bars straighten, then part.
       .to(bars, { rotate: 0, duration: 0.25, ease: 'power2.in' }, 0)
       .to(bars, { y: (i) => (i ? BAR : -BAR), duration: 0.3, ease: 'power2.out' }, 0.25)
-      .to(foot, { opacity: 0, y: 8, duration: 0.3, ease: 'power2.in' }, 0)
-      .to([...items].reverse(), { yPercent: 60, opacity: 0, duration: 0.35, stagger: 0.04, ease: 'power2.in' }, 0)
-      .fromTo(panel, { clipPath: 'inset(0 0 0% 0 round 0 0 12px 12px)' }, { clipPath: 'inset(0 0 100% 0 round 0 0 12px 12px)', duration: 0.65, ease: 'power3.inOut', immediateRender: false }, 0.2);
+      .to(foot, { opacity: 0, duration: 0.3, ease: 'power2.in' }, 0)
+      .to([...items].reverse(), { yPercent: -110, duration: 0.45, stagger: 0.04, ease: 'power3.in' }, 0)
+      .fromTo(panel, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'expo.inOut', immediateRender: false }, 0.3);
   }
 
   openBtn.addEventListener('click', open);

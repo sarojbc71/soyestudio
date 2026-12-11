@@ -25,30 +25,41 @@ const link = (href: string) => {
   </div>
 </header>
 
-<!-- Mobile menu, the open state from the design: the bar stays, a panel drops down under it. -->
-<div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
-  <div class="menu__top">
-    <div class="container menu__bar">
-      <a class="wordmark" href={base} tabindex="-1" aria-hidden="true">soyestudio<span>.</span></a>
-      <button class="menu-btn menu-btn--x" type="button" data-menu-close>
-        <span class="sr-only">Close menu</span>
-        <span class="menu-btn__bar" data-menu-bar></span><span class="menu-btn__bar" data-menu-bar></span>
-      </button>
-    </div>
+<!-- Mobile menu (Figma: "Home / Mobile — menu open"): a full-height brand panel. The links rise
+     out of their own masks one after another, then the contact details and button fade in. -->
+<div class="menu on-dark" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
+  <div class="menu__bg" data-menu-panel></div>
+  <div class="container menu__bar">
+    <a class="wordmark menu__mark" href={base} tabindex="-1" aria-hidden="true" data-menu-fade>soyestudio<span>.</span></a>
+    <button class="menu-btn menu-btn--x" type="button" data-menu-close>
+      <span class="sr-only">Close menu</span>
+      <span class="menu-btn__bar" data-menu-bar></span><span class="menu-btn__bar" data-menu-bar></span>
+    </button>
   </div>
-  <div class="menu__panel" data-menu-panel>
+  <div class="container menu__body">
     <nav aria-label="Mobile">
       <ul class="menu__list">
         {mobileNav.map((l) => (
-          <li class="menu__item">{l.href ? <a class="menu__link" {...link(l.href)} data-menu-link>{l.label}</a> : <a class="menu__link">{l.label}</a>}</li>
+          <li class="menu__item"><span class="menu__mask">{l.href ? <a class="menu__link" {...link(l.href)} data-menu-link>{l.label}</a> : <a class="menu__link">{l.label}</a>}</span></li>
         ))}
       </ul>
     </nav>
-    <a class="btn btn--block menu__cta" href={site.booking} target="_blank" rel="noopener">
-      <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
-    </a>
+    <div class="menu__foot" data-menu-foot>
+      <div class="menu__info">
+        <div>
+          <p class="label menu__label">Email</p>
+          <a class="body menu__value" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div>
+          <p class="label menu__label">Follow us</p>
+          <p class="body menu__value">{site.socials.filter((x) => x.url).map((x, i) => <>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noopener">{x.label}</a></>)}</p>
+        </div>
+      </div>
+      <a class="btn btn--light btn--block" href={site.booking} target="_blank" rel="noopener">
+        <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
+      </a>
+    </div>
   </div>
-  <div class="menu__scrim" data-menu-scrim></div>
 </div>
 
 <style>
@@ -90,19 +101,26 @@ const link = (href: string) => {
   .menu-btn--x .menu-btn__bar:first-of-type { transform: rotate(45deg); }
   .menu-btn--x .menu-btn__bar:last-of-type { transform: rotate(-45deg); }
 
-  .menu { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; }
+  .menu { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; color: var(--white); }
   .menu[hidden] { display: none; }
-  .menu__top { position: relative; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .menu__bg { position: absolute; inset: 0; background: var(--brand); }
+  .menu__bar, .menu__body { position: relative; }
   .menu__bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
-  .menu__panel {
-    position: relative; z-index: 1;
-    display: grid; gap: 24px;
-    padding: 24px var(--pad) 32px;
-    background: #dee9f1;
-    border-radius: 0 0 12px 12px;
+  .menu__mark { color: var(--white); }
+  .menu .menu-btn { border-color: rgb(255 255 255 / 0.24); }
+  .menu .menu-btn__bar { background: var(--white); }
+  .menu__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 48px; padding-bottom: 32px; overflow-y: auto; }
+  .menu__list { display: grid; gap: 8px; }
+  /* Each link sits in its own mask so it can rise from below the line. */
+  .menu__mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .menu__link {
+    display: block; font-size: 36px; font-weight: 500; line-height: 1.12; letter-spacing: -0.04em;
+    color: rgb(255 255 255 / 0.72); transition: color 0.3s;
   }
-  .menu__list { display: grid; gap: 24px; }
-  .menu__item { overflow: hidden; }
-  .menu__link { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); }
-  .menu__scrim { flex: 1; }
+  .menu__link[aria-current], .menu__link:active { color: var(--white); }
+  .menu__foot { display: grid; gap: 24px; }
+  .menu__info { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .menu__label { color: rgb(255 255 255 / 0.6); margin-bottom: 6px; }
+  .menu__value { color: var(--white); overflow-wrap: anywhere; }
+  .menu__value a { color: inherit; }
 </style>

@@ -2,6 +2,11 @@
 import { site } from '../data/site';
 import lines from '../data/cta-lines.json';
 
+const {
+  title = 'Got a big idea? Let’s talk it through. No pitch, no pressure. One team for strategy, design and development, from the first “what if” to launch.',
+  button = 'Book a free 30-min call',
+} = Astro.props as { title?: string; button?: string };
+
 // The flow lines from the Figma file double as the static fallback.
 // strings.ts redraws them on a canvas and lets them vibrate like guitar strings.
 // The lines run from x -40 to 1400 in the design's frame; the panel shows them from -25 to 1415.
@@ -19,10 +24,10 @@ const paths = lines.map((l) => ({
       </svg>
       <canvas class="cta__canvas" aria-hidden="true" data-strings></canvas>
       <div class="cta__content">
-        <h2 id="cta-title" class="h2 cta__title" data-split>Got a big idea? Let’s talk it through. No pitch, no pressure. One team for strategy, design and development, from the first “what if” to launch.</h2>
+        <h2 id="cta-title" class="h2 cta__title" data-split>{title}</h2>
         <div class="cta__btn" data-reveal>
           <a class="btn btn--light" href={site.booking} target="_blank" rel="noopener">
-            <span class="btn__label"><span>Book a free 30-min call</span><span aria-hidden="true">Book a free 30-min call</span></span>
+            <span class="btn__label"><span>{button}</span><span aria-hidden="true">{button}</span></span>
           </a>
         </div>
       </div>

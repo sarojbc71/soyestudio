@@ -75,19 +75,19 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     client: 'Fabumin',
-    text: 'Landing page redesign, from a better UI to improved user accessibility.',
+    text: 'Landing page design from Figma to Webflow, for a better UI and improved accessibility.',
     image: caseFabumin,
     alt: 'Fabumin website on three phones: sustainability, product benefits and the menu',
   },
   {
     client: 'The Logan School',
-    text: 'How our redesign improved the user experience by 60%.',
+    text: 'Our full redesign process: a better look and a better user experience.',
     image: caseLogan,
     alt: 'The Logan School for Creative Learning website with a child looking through binoculars',
   },
   {
     client: 'BSY Law',
-    text: 'Brand, website and build under one roof. Follow the full journey from logo to launch.',
+    text: 'Brand, website and build under one roof. See our full journey from logo to launch.',
     image: caseBsy,
     alt: 'BSY Law brand mark in front of a historic building in Frankfurt',
   },
@@ -156,7 +156,7 @@ export const reasons = [
   {
     icon: 'buoy',
     title: 'Support after launch',
-    text: 'Video guides show you how to edit and publish, plus 14 days of free support after launch. We don’t vanish.',
+    text: 'We provide video guides to show you how to edit and publish, plus 14 days of free support after launch.',
     tags: 'Video guides, 14 days of support',
   },
 ];
@@ -217,8 +217,8 @@ export const reviews: Review[] = [
 export const stats = [
   { value: '50+', label: 'Projects delivered' },
   { value: '6+', label: 'Years of experience' },
-  { value: '95%', label: 'Client satisfaction' },
-  { value: '50+', label: 'Clients in 15+ countries' },
+  { value: '99%', label: 'Client satisfaction' },
+  { value: '15+', label: 'Countries served' },
 ];
 
 export type Member = { name: string; role: string; photo: ImageMetadata };
@@ -232,8 +232,8 @@ export const team: Member[] = [
 export const steps = [
   { stage: 'Discovery', title: 'Find the right direction', text: 'We listen, ask questions and agree on what your website needs to do for your business.' },
   { stage: 'Wireframes', title: 'Map the experience', text: 'We test page structure and user journeys in wireframes before any visual design starts.' },
-  { stage: 'Design', title: 'Give your brand a digital home', text: 'We design the details in Figma, then refine them with you for desktop and mobile.' },
-  { stage: 'Development', title: 'Bring every detail to life', text: 'We build the approved design as a fast, responsive Webflow site with considered interactions.' },
+  { stage: 'Design', title: 'Figma', text: 'We design the details in Figma, then refine them for desktop and mobile.' },
+  { stage: 'Development', title: 'Webflow', text: 'We build the approved design as a fast, responsive Webflow site with user-friendly interactions.' },
   { stage: 'Launch and support', title: 'Go live with confidence', text: 'Testing, launch and 14 days of support. Video guides help you take over, and ongoing care is there if you need it.' },
 ];
 
@@ -263,9 +263,11 @@ export const care = {
 };
 
 export const faqs = [
-  { q: 'How do we get started?', a: 'Book a free 30-minute call and tell us about your project. Afterwards we send you a quote and a timeline. If both work for you, we send the agreement and get started.' },
-  { q: 'How long does a website take?', a: 'It depends on the package: about 7 days for a landing page, 21 days for a business website and 45 days for an online store. We confirm the exact timeline in your quote.' },
-  { q: 'How much does a website cost?', a: 'Our packages start at $949 for a landing page, $3,499 for a business website and $6,499 for an online store. Larger or custom projects are quoted after a call.' },
-  { q: 'Do I need to provide the content?', a: 'It helps if you have it, but you don’t have to. Our content writer can write or polish your copy and make it ready for search.' },
-  { q: 'What happens after launch?', a: 'Every project includes free support after launch, plus video guides so your team can edit the site. For ongoing help, Website Care covers monitoring, updates, backups and monthly reports for $125 a month.' },
+  { q: 'How do we get started?', a: 'Book a free 30-minute call and tell us about your project. We then send you a quote and a timeline. If both work for you, we sign the agreement and get started.' },
+  { q: 'Can you redesign or move my current website?', a: 'Yes. We can redesign your current site and move it to Webflow, including your pages and blog posts, while keeping your SEO and features intact.' },
+  { q: 'What can you help with?', a: 'Website design in Figma, Webflow builds, online stores, SEO and speed work, and Website Care. Hire us for the whole project or just one part of it.' },
+  { q: 'How does payment work?', a: 'You pay 40% before we start and the remaining 60% once you approve the design. Then we build the site, set up hosting and your domain, and launch it.' },
+  { q: 'Do I need to provide the content?', a: 'It helps if you have content or ideas, but you don’t need to write it yourself. Our in-house content team can write and review the copy so it’s clear and ready to convert.' },
+  { q: 'What happens after launch?', a: 'You get 14 days of free support, or 30 days with the Ecommerce package, plus video guides that show you how to update your content. After that, you can subscribe to Website Care and we’ll keep your site fast, secure and up to date.' },
+  { q: 'Can I update the website myself?', a: 'Yes. We build in Webflow so you can edit text, images and blog posts without code, and we give you video guides to show you how.' },
 ];
