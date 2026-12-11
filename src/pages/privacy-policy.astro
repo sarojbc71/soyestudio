@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import LegalPage from '../components/LegalPage.astro';
+import Footer from '../components/Footer.astro';
+import { privacy } from '../data/legal';
+---
+<Base title="Privacy policy | Soye Studio" description="How Soye Studio collects, uses and protects your personal data, and the rights you have over it.">
+  <Header />
+  <main id="main">
+    <LegalPage doc={privacy} />
+  </main>
+  <Footer />
+</Base>

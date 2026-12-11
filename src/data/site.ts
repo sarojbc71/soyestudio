@@ -63,7 +63,7 @@ export const footerLinks: { head: string; links: Link[] }[] = [
   { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },
   { head: 'Explore', links: [{ label: 'Case studies' }, { label: 'Blog' }] },
 ];
-export const legalLinks: Link[] = [{ label: 'Terms & Conditions' }, { label: 'Privacy policy' }];
+export const legalLinks: Link[] = [{ label: 'Terms & Conditions', url: '/terms/' }, { label: 'Privacy policy', url: '/privacy-policy/' }];
 
 export type CaseStudy = { client: string; text: string; image: ImageMetadata; alt: string };
 export const caseStudies: CaseStudy[] = [

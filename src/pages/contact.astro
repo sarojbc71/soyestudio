@@ -70,7 +70,7 @@ const socials = site.socials.filter((s) => s.url);
           </div>
           <label class="consent">
             <input class="consent__box" type="checkbox" name="updates" value="yes" />
-            <span class="body">Keep me in the loop with occasional updates, festive wishes, and offers. Opt out anytime. No spam, we promise.</span>
+            <span class="body">Keep me in the loop with occasional updates, festive wishes, and offers. Opt out anytime. No spam, we promise. <a class="consent__link" href={`${import.meta.env.BASE_URL}privacy-policy/`}>Privacy policy</a></span>
           </label>
           <div class="cform__actions">
             <button class="btn" type="submit">
@@ -178,6 +178,7 @@ const socials = site.socials.filter((s) => s.url);
   .field__input--area { min-height: 140px; resize: vertical; }
 
   .consent { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .consent__link { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .consent__box { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--brand); }
   .cform__actions { display: grid; gap: 12px; justify-items: start; }
   .cform__actions .btn { width: 100%; }
