@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Cta from '../../components/Cta.astro';
+import Footer from '../../components/Footer.astro';
+import { posts, formatDate } from '../../data/blog';
+import { site } from '../../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = `${site.url}/blog/`;
+const topics = [...new Set(posts.map((p) => p.topic))];
+const filters = [{ name: 'All', count: posts.length }, ...['Webflow', 'Design', 'Accessibility', 'SEO & speed']
+  .filter((t) => topics.includes(t))
+  .map((t) => ({ name: t, count: posts.filter((p) => p.topic === t).length }))];
+
+const schema = [
+  {
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    url,
+    name: 'Webflow articles from Soye Studio',
+    publisher: { '@id': `${site.url}/#studio` },
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${site.url}/blog/${p.slug}/`, datePublished: p.date })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+    ],
+  },
+];
+---
+<Base
+  instant
+  title="Webflow Design & SEO Articles | Soye Studio"
+  description="Practical guides from Soye Studio on Webflow design and development, SEO, page speed, accessibility and website care."
+  schema={schema}
+>
+  <Header />
+  <main id="main">
+    <div class="blog">
+      <div class="blog__col">
+        <header class="bhead">
+          <h1 class="h2 bhead__title" data-split data-hero-title>Webflow articles from Soye Studio</h1>
+          <p class="body" data-hero-fade>Practical guides on Webflow design, SEO, speed, accessibility and website care.</p>
+        </header>
+
+        <div class="filters" data-filters hidden>
+          <p class="filters__label" id="filter-label">Filter by category</p>
+          <div class="filters__row" role="group" aria-labelledby="filter-label">
+            {filters.map((f, i) => (
+              <button type="button" class="pill" data-filter={f.name} aria-pressed={i === 0 ? 'true' : 'false'}>{f.name} <sup>{f.count}</sup></button>
+            ))}
+          </div>
+          <p class="sr-only" aria-live="polite" data-filter-status></p>
+        </div>
+
+        <ul class="list">
+          {posts.map((p) => (
+            <li class="row" data-topic={p.topic}>
+              <p class="row__meta">
+                <time datetime={p.date}>{formatDate(p.date)}</time>
+                <span>{p.topic} · {p.mins} min read</span>
+              </p>
+              <div class="row__text">
+                <h2 class="h3"><a class="row__link" href={`${base}blog/${p.slug}/`}>{p.title}</a></h2>
+                <p class="body">{p.lead}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <Cta />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Without JavaScript every post simply shows and the filters stay hidden.
+  const box = document.querySelector<HTMLElement>('[data-filters]');
+  if (box) {
+    box.hidden = false;
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-topic]')];
+    const status = box.querySelector('[data-filter-status]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const topic = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      rows.forEach((row) => (row.hidden = topic !== 'All' && row.dataset.topic !== topic));
+      if (status) status.textContent = `${rows.filter((r) => !r.hidden).length} articles shown`;
+    }));
+  }
+</script>
+
+<style>
+  .blog { padding-top: calc(var(--nav-h) + 64px); padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .blog { padding-top: calc(var(--nav-h) + 120px); } }
+  .blog__col { width: 100%; max-width: calc(860px + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); display: grid; gap: 40px; }
+  @media (min-width: 1024px) { .blog__col { gap: 56px; } }
+  .bhead { display: grid; gap: 20px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  @media (min-width: 768px) {
+    .bhead { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: end; gap: 30px; }
+    .bhead__title { max-width: 12em; }
+  }
+  .filters { display: grid; gap: 24px; }
+  .filters[hidden] { display: none; }
+  .filters__label { color: var(--ink-3); font-size: var(--body); }
+  .filters__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { padding: 6px 14px; min-height: 36px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-size: var(--body); font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+  .pill sup { font-size: 10px; opacity: 0.6; }
+  .pill[aria-pressed='true'] { background: var(--brand); color: var(--white); }
+  .list { display: grid; }
+  .row { position: relative; display: grid; gap: 12px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+  .row:first-child { padding-top: 0; }
+  .row[hidden] { display: none; }
+  .row__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; align-content: start; font-size: var(--body); color: var(--ink); }
+  .row__meta span { color: var(--ink-3); }
+  .row__text { display: grid; gap: 12px; }
+  .row__link { transition: color 0.3s; }
+  .row__link::after { content: ''; position: absolute; inset: 0; }
+  .row:hover .row__link { color: var(--brand); }
+  @media (min-width: 768px) {
+    .row { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; padding-block: 40px; }
+    .row__meta { flex-direction: column; flex-wrap: nowrap; }
+  }
+</style>

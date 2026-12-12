@@ -1,0 +1,141 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import ReadMore from '../../components/blog/ReadMore.astro';
+import Cta from '../../components/Cta.astro';
+import Footer from '../../components/Footer.astro';
+import { posts, blogImage, formatDate, type Post } from '../../data/blog';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = `${site.url}/blog/${post.slug}/`;
+const hero = blogImage(post.hero);
+const share = await getImage({ src: hero, width: 1200, format: 'jpg', quality: 82 });
+const shareUrl = new URL(share.src, site.url).href;
+const related = post.related.map((slug) => posts.find((p) => p.slug === slug)!);
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.title,
+    description: post.desc,
+    image: shareUrl,
+    datePublished: post.date,
+    dateModified: post.date,
+    articleSection: post.topic,
+    inLanguage: 'en',
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    author: { '@id': `${site.url}/#studio` },
+    publisher: { '@id': `${site.url}/#studio` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.crumb, item: url },
+    ],
+  },
+];
+---
+<Base
+  instant
+  title={post.seo}
+  description={post.desc}
+  image={share.src}
+  imageAlt={post.alt}
+  imageSize={[Number(share.attributes.width), Number(share.attributes.height)]}
+  type="article"
+  published={post.date}
+  schema={schema}
+>
+  <Header />
+  <main id="main">
+    <article class="post">
+      <div class="post__col">
+        <header class="post__head">
+          <nav aria-label="Breadcrumb" class="crumbs">
+            <ol>
+              <li><a href={base}>Home</a></li>
+              <li><a href={`${base}blog/`}>Blog</a></li>
+              <li aria-current="page">{post.crumb}</li>
+            </ol>
+          </nav>
+          <div class="post__intro">
+            <h1 class="h2" data-split data-hero-title>{post.title}</h1>
+            <p class="large">{post.lead}</p>
+            <p class="post__meta">
+              <span class="tag">{post.topic}</span>
+              <span><time datetime={post.date}>{formatDate(post.date)}</time> · {post.mins} min read</span>
+            </p>
+          </div>
+        </header>
+        <!-- The largest paint on the page: loaded eagerly, never animated in. -->
+        <Image class="post__hero" src={hero} alt={post.alt} widths={[480, 768, 1024, 1280, 1600]} sizes="(min-width: 944px) 864px, calc(100vw - 40px)" format="avif" quality={72} loading="eager" fetchpriority="high" />
+        <hr class="post__rule" />
+        <div class="prose">
+          {post.blocks.map((b) => b.img ? (
+            <figure>
+              <Image src={blogImage(b.img)} alt={b.alt!} widths={[480, 768, 1024, 1280, 1600]} sizes="(min-width: 944px) 864px, calc(100vw - 40px)" format="avif" quality={72} />
+              <figcaption>{b.caption}</figcaption>
+            </figure>
+          ) : (
+            <Fragment set:html={b.html} />
+          ))}
+        </div>
+      </div>
+    </article>
+    <ReadMore items={related} />
+    <Cta />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .post { padding-top: calc(var(--nav-h) + 48px); padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .post { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 64px; } }
+  .post__col { width: 100%; max-width: calc(864px + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  @media (min-width: 1024px) { .post__col { gap: 64px; } }
+  .post__head { display: grid; gap: 32px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--body); color: var(--ink-2); }
+  .crumbs li + li::before { content: '/'; margin-right: 10px; color: var(--ink-3); }
+  .crumbs a:hover { color: var(--ink); }
+  .crumbs [aria-current] { color: var(--ink); }
+  .post__intro { display: grid; gap: 24px; }
+  .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .tag { padding: 4px 8px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-weight: 500; }
+  .post__hero { width: 100%; aspect-ratio: 864 / 475; object-fit: cover; border-radius: 4px; }
+  .post__rule { margin: 0; border: 0; border-top: 1px solid var(--line); }
+
+  .prose { font-size: var(--large); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
+  .prose > :global(* + *) { margin-top: 20px; }
+  /* Body headings: 24px on phones, 26px on tablets, 30px on desktop. */
+  .prose :global(h2) { font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); margin-top: 48px; }
+  .prose :global(h3) { font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); margin-top: 32px; }
+  @media (min-width: 768px) {
+    .prose :global(h2) { font-size: 26px; }
+    .prose :global(h3) { font-size: 22px; }
+  }
+  @media (min-width: 1024px) {
+    .prose :global(h2) { font-size: 30px; margin-top: 64px; }
+    .prose :global(h3) { font-size: 24px; margin-top: 40px; }
+  }
+  .prose > :global(:first-child) { margin-top: 0; }
+  .prose :global(h2 + *), .prose :global(h3 + *) { margin-top: 16px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 24px; display: grid; gap: 8px; }
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(ol) { list-style: decimal; }
+  .prose :global(li::marker) { color: var(--brand); }
+  .prose :global(strong) { color: var(--ink); font-weight: 500; }
+  .prose :global(a) { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose figure { margin-top: 32px; display: grid; gap: 12px; }
+  .prose figure :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .prose figcaption { font-size: var(--body); text-align: center; color: var(--ink-3); }
+</style>

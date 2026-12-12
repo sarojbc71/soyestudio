@@ -86,6 +86,11 @@ function split(el: HTMLElement, animate?: (lines: HTMLElement[]) => gsap.core.An
 }
 
 /* ---------- Loader, then the hero ---------- */
+// Blog pages opened straight from search have no intro panel (see `instant` in Base.astro).
+if (root.classList.contains('no-intro')) {
+  $('[data-loader]')?.remove();
+  try { sessionStorage.setItem('soye-visited', '1'); } catch {}
+}
 const loader = $('[data-loader]');
 
 // Everything the hero entrance moves starts hidden, so nothing shows at full strength

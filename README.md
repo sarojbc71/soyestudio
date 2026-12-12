@@ -20,6 +20,7 @@ Open http://localhost:4321. `npm run build` writes the finished site to `dist/`,
 | --- | --- |
 | `src/data/site.ts` | All copy and facts: contact details, nav, case studies, services, projects, reasons, reviews. Edit text here, not in components. |
 | `src/pages/index.astro` | The home page, assembled from sections. |
+| `src/data/blog.ts` | The blog: every article with its SEO fields and images (`src/assets/blog/`). |
 | `src/components/` | One file per section: `Header` (with the mobile menu), `Hero`, `Services` (with the logo marquee), `Featured`, `Why`, `Reviews`, `Cta`, `Footer`, plus `Loader` and `Icon`. |
 | `src/layouts/Base.astro` | The page shell and SEO: title, description, canonical, Open Graph and Twitter tags, and JSON-LD structured data. |
 | `src/styles/global.css` | Colour and type tokens from the Figma file, buttons, and reveal defaults. |
@@ -63,7 +64,7 @@ Everything respects `prefers-reduced-motion`: the loader is skipped, content sho
 
 ## Still to do
 
-- About, Pricing, Blog, case study, Terms and Privacy pages. Until they exist, About and Case studies point to sections on the home page, Pricing points to the booking panel, and Blog, Terms & Conditions and Privacy policy show as plain text. Add a `url` in `src/data/site.ts` and they become links.
+- Case study pages. Until they exist, Case studies shows as plain text. Add a `url` in `src/data/site.ts` and it becomes a link.
 - A Dribbble profile URL: add it to the Dribbble entry in `socials` in `src/data/site.ts`; until then it shows as plain text.
 - A Work page for “See all projects”. For now it opens the project list on the current live site (`allProjects` in `src/data/site.ts`).
 - Live URLs for BABA SEO, BSY Law and Funkpiloten, so those project cards can link out like the others.
