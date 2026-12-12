@@ -10,11 +10,18 @@ interface Props {
   description?: string;
   image?: string;
   schema?: Record<string, unknown>[];
+  imageAlt?: string;
+  imageSize?: [number, number];
+  type?: 'website' | 'article';
+  published?: string;
+  /** Skip the counting loader when a visit starts here, so readers from search see the page at once. */
+  instant?: boolean;
 }
 
-const { title = site.title, description = site.description, image = 'og.jpg', schema = [] } = Astro.props;
+const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'Soye Studio: Webflow websites designed to outperform your competitors', imageSize = [1440, 824], type = 'website', published, instant = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const canonical = new URL(Astro.url.pathname.replace(base, '/'), site.url).href;
+// One address per page, always with the trailing slash the host serves.
+const canonical = new URL(Astro.url.pathname.replace(base, '/').replace(/\/?$/, '/'), site.url).href;
 const ogImage = new URL(image, site.url).href;
 
 const graph = {
@@ -77,23 +84,24 @@ const graph = {
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
     <link rel="preload" href={onestWoff2} as="font" type="font/woff2" crossorigin />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {published && <meta property="article:published_time" content={published} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1440" />
-    <meta property="og:image:height" content="824" />
-    <meta property="og:image:alt" content="Soye Studio: Webflow websites designed to outperform your competitors" />
+    <meta property="og:image:width" content={imageSize[0]} />
+    <meta property="og:image:height" content={imageSize[1]} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
-    <script is:inline>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('soye-visited')==='1')document.documentElement.classList.add('is-return');}catch(e){}</script>
+    <script is:inline define:vars={{ instant }}>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('soye-visited')==='1')document.documentElement.classList.add('is-return');else if(instant)document.documentElement.classList.add('no-intro');}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

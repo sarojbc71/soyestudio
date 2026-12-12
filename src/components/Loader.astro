@@ -23,6 +23,7 @@
 <style>
   .loader { display: none; position: fixed; inset: 0; z-index: 300; pointer-events: none; }
   :global(.js) .loader { display: block; pointer-events: auto; }
+  :global(.js.no-intro) .loader { display: none; }
   /* Later pages of a visit: the panel already covers the page (no counter) and wipes away. */
   :global(.is-return) .loader__foot { display: none; }
   .loader__panel {

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { blogImage, type Post } from '../../data/blog';
+const { items } = Astro.props as { items: Post[] };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="more" aria-labelledby="more-title">
+  <div class="container more__inner">
+    <h2 id="more-title" class="h2" data-split>Read more blogs</h2>
+    <ul class="more__list">
+      {items.map((p) => (
+        <li class="card" data-reveal>
+          <Image class="card__img" src={blogImage(p.hero)} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, 100vw" format="avif" quality={70} />
+          <div class="card__text">
+            <p class="card__meta">{p.topic} · {p.mins} min read</p>
+            <h3 class="h3"><a class="card__link" href={`${base}blog/${p.slug}/`}>{p.title}</a></h3>
+            <p class="card__desc">{p.card}</p>
+            <span class="card__cta" aria-hidden="true">Read article →</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a class="btn more__btn" href={`${base}blog/`}>
+      <span class="btn__label"><span>View all articles</span><span aria-hidden="true">View all articles</span></span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .more { background: var(--bg-2); padding-block: 56px; }
+  .more__inner { display: grid; gap: 32px; }
+  .more__list { display: grid; gap: 16px; }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--card); border-radius: 20px; overflow: hidden; }
+  .card__img { width: 100%; aspect-ratio: 384 / 211; object-fit: cover; }
+  .card__text { display: flex; flex-direction: column; gap: 12px; padding: 20px; flex: 1; }
+  .card__meta, .card__cta { font-size: var(--label); font-weight: 500; line-height: 1.4; color: var(--brand); }
+  .card__desc { color: var(--ink-2); }
+  .card__cta { margin-top: auto; padding-top: 8px; }
+  /* The whole card is one link; the title carries it for screen readers. */
+  .card__link::after { content: ''; position: absolute; inset: 0; }
+  .card__link:focus-visible { outline: none; }
+  .card:focus-within { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .more__btn { justify-self: center; }
+  @media (min-width: 768px) {
+    .more { padding-block: 72px; }
+    .more__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .more { padding-block: 96px; }
+    .more__inner { gap: 48px; }
+    .more__list { gap: 24px; }
+    .card__text { padding: 24px; }
+  }
+</style>
