@@ -120,11 +120,20 @@ ul, ol { padding: 0; list-style: none; }
 .btn {
   --btn-bg: var(--brand);
   --btn-fg: var(--white);
+  /* Spacing works from these. --inset is the space above and below a line of content,
+     including what min-height adds, so an icon can sit the same distance from the side. */
+  --btn-h: 48px;
+  --py: 12px;
+  --px: 20px;
+  --r: var(--r-ctl);
+  --inset: max(var(--py), (var(--btn-h) - 1lh) / 2);
   position: relative;
   isolation: isolate;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 12px 20px;
-  border-radius: var(--r-ctl);
+  display: inline-flex; align-items: center; justify-content: center;
+  /* Icon to text: the edge space minus the air a line box already leaves beside the icon */
+  gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  min-height: var(--btn-h); padding: var(--py) var(--px);
+  border-radius: var(--r);
   background: var(--btn-bg); color: var(--btn-fg);
   font-size: 15px; font-weight: 500; line-height: 1.4; white-space: nowrap;
   overflow: hidden;
@@ -135,6 +144,11 @@ ul, ol { padding: 0; list-style: none; }
 .btn__label > span { grid-area: 1 / 1; }
 .btn__label > span + span { transform: translateY(110%); }
 .btn__label .btn__char { display: inline-block; will-change: transform; }
+/* Optional icon: <Icon name="check" class="btn__icon" />, before or after the label.
+   One line tall, with the same space beside it as above and below. */
+.btn__icon { flex-shrink: 0; width: 1lh; height: 1lh; }
+.btn__icon:has(+ .btn__label) { margin-inline-start: calc(var(--inset) - var(--px)); }
+.btn__label + .btn__icon { margin-inline-end: calc(var(--inset) - var(--px)); }
 .btn--light { --btn-bg: var(--white); --btn-fg: var(--brand); }
 .btn--block { width: 100%; }
 
