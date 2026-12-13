@@ -65,28 +65,32 @@ export const footerLinks: { head: string; links: Link[] }[] = [
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions', url: '/terms/' }, { label: 'Privacy policy', url: '/privacy-policy/' }];
 
-export type CaseStudy = { client: string; text: string; image: ImageMetadata; alt: string };
+export type CaseStudy = { client: string; slug: string; text: string; image: ImageMetadata; alt: string };
 export const caseStudies: CaseStudy[] = [
   {
     client: 'Funkpiloten',
+    slug: 'die-funkpiloten',
     text: 'A sharper look and a faster site. See how we tuned the whole design and build process.',
     image: caseFunkpiloten,
     alt: 'Funkpiloten courier website on a laptop: “Built in Hamburg. Trusted worldwide.”',
   },
   {
     client: 'Fabumin',
+    slug: 'fabumin',
     text: 'Landing page design from Figma to Webflow, for a better UI and improved accessibility.',
     image: caseFabumin,
     alt: 'Fabumin website on three phones: sustainability, product benefits and the menu',
   },
   {
     client: 'The Logan School',
+    slug: 'the-logan-school',
     text: 'Our full redesign process: a better look and a better user experience.',
     image: caseLogan,
     alt: 'The Logan School for Creative Learning website with a child looking through binoculars',
   },
   {
     client: 'BSY Law',
+    slug: 'bsy',
     text: 'Brand, website and build under one roof. See our full journey from logo to launch.',
     image: caseBsy,
     alt: 'BSY Law brand mark in front of a historic building in Frankfurt',

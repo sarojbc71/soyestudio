@@ -258,7 +258,10 @@ function initCases() {
   window.addEventListener('resize', () => { const k = w ? x / w : -1; w = setWidth(); x = k * w; });
 
   const speed = window.innerWidth < 768 ? 0.5 : 0.7; // px per frame at 60fps
-  let x = 0, v = 0, dragging = false, lastX = 0, lastT = 0, visible = true;
+  let x = 0, v = 0, dragging = false, lastX = 0, lastT = 0, visible = true, hovered = false, moved = 0;
+  // Hovering the cards slows the drift to a quarter, so a case study is easy to read and click.
+  wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovered = true; });
+  wrap.addEventListener('pointerleave', () => { hovered = false; });
   x = -w; // start on the originals, first card at the left edge as in the design
   track.style.transform = `translate3d(${x}px,0,0)`;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(wrap);
@@ -266,18 +269,20 @@ function initCases() {
   track.addEventListener('dragstart', (e) => e.preventDefault());
   track.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
-    dragging = true; lastX = e.clientX; lastT = performance.now(); v = 0;
-    track.setPointerCapture(e.pointerId);
-    root.classList.add('is-dragging-cases');
+    dragging = true; lastX = e.clientX; lastT = performance.now(); v = 0; moved = 0;
   });
   track.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const now = performance.now(), dx = e.clientX - lastX;
-    x += dx;
+    x += dx; moved += Math.abs(dx);
+    // Only a real drag takes the pointer, so a plain click still reaches the case study link.
+    if (moved > 6 && !track.hasPointerCapture(e.pointerId)) { track.setPointerCapture(e.pointerId); root.classList.add('is-dragging-cases'); }
     v = (dx / Math.max(1, now - lastT)) * 16.67; // px per frame
     lastX = e.clientX; lastT = now;
   });
   const end = () => { dragging = false; root.classList.remove('is-dragging-cases'); };
+  // A drag is not a click: after moving the cards, don't open the case study.
+  track.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
   track.addEventListener('pointerup', end);
   track.addEventListener('pointercancel', end);
 
@@ -286,7 +291,7 @@ function initCases() {
     const f = dt / 16.67;
     if (!dragging) {
       // Fling momentum eases back into the steady leftward drift.
-      v += (-speed - v) * Math.min(1, 0.04 * f);
+      v += (-(hovered ? speed * 0.25 : speed) - v) * Math.min(1, 0.04 * f);
       x += v * f;
     }
     if (w > 0) { x = ((x % w) - w) % w - w; } // keep x in (-2w, -w]: the originals' set, with a copy each side
