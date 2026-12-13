@@ -2,7 +2,6 @@
 // Served by the host for any address that doesn't exist (see public/.htaccess).
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 // Open Doodles by Pablo Stanley (CC0), recoloured to the brand ink and teal.
 import doodle from '../assets/404/unboxing.svg';
 import { site } from '../data/site';
@@ -15,13 +14,13 @@ const work = site.allProjects ? base + site.allProjects.replace(/^\//, '') : und
   <Header />
   <main id="main" class="nf">
     <div class="container nf__inner">
-      <div class="nf__art" aria-hidden="true" data-hero-fade>
+      <div class="nf__art" aria-hidden="true">
         <span class="nf__num">404</span>
         <img class="nf__doodle" src={doodle.src} width="360" height="270" alt="" />
       </div>
-      <h1 class="h1" data-split data-hero-title>Nothing in this box.</h1>
-      <p class="large nf__text" data-hero-fade>The page you’re after isn’t here. The good stuff is one click away.</p>
-      <div class="nf__actions" data-hero-fade>
+      <h1 class="h1">Nothing in this box.</h1>
+      <p class="large nf__text">The page you’re after isn’t here. The good stuff is one click away.</p>
+      <div class="nf__actions">
         <a class="btn" href={base}>
           <span class="btn__label"><span>Back to home</span><span aria-hidden="true">Back to home</span></span>
         </a>
@@ -29,12 +28,11 @@ const work = site.allProjects ? base + site.allProjects.replace(/^\//, '') : und
       </div>
     </div>
   </main>
-  <Footer />
 </Base>
 
 <style>
-  .nf { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 96px; }
-  @media (min-width: 1024px) { .nf { padding-top: calc(var(--nav-h) + 32px); padding-bottom: 160px; } }
+  /* No footer: the page fills the screen and the content sits in the middle. */
+  .nf { min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--nav-h) + 24px); }
   .nf__inner { display: grid; gap: 16px; justify-items: center; text-align: center; }
   /* From the design: a 420px "404" with the doodle sitting over its lower half. Sizes are in em so it scales as one piece. */
   .nf__art { position: relative; font-size: clamp(150px, 29vw, 420px); width: 2.1em; height: 1.095em; margin-bottom: 8px; }

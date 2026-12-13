@@ -40,7 +40,7 @@ import { projects, site } from '../data/site';
     </ul>
 
     <div class="featured__more" data-reveal>
-      <a class="btn" {...(site.allProjects ? { href: site.allProjects, target: '_blank', rel: 'noopener' } : {})}>
+      <a class="btn" href={import.meta.env.BASE_URL.replace(/\/?$/, '/') + site.allProjects.replace(/^\//, '')}>
         <span class="btn__label"><span>See all projects</span><span aria-hidden="true">See all projects</span></span>
       </a>
     </div>

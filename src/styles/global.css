@@ -94,8 +94,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 ::selection { background: var(--brand); color: var(--white); }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
-.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--white); }
+/* No outline boxes. Keyboard focus is shown the way hover is: links underline, buttons darken. */
+:focus-visible { outline: none; }
+a:focus-visible:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
+.btn:focus-visible { --btn-bg: var(--brand-2); }
+.btn--light:focus-visible { --btn-bg: var(--bg-2); }
 
 /* ---------- Type ---------- */
 .h1, .h2, .h3 { font-weight: 500; }
@@ -167,3 +170,6 @@ ul, ol { padding: 0; list-style: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
+/* Category and read time, split by a short line instead of a dot. */
+.dash-meta { display: inline-flex; align-items: center; gap: 8px; }
+.dash-meta > i { width: 12px; height: 1px; background: currentColor; opacity: 0.6; }

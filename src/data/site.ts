@@ -42,8 +42,8 @@ export const site = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/soyestudio' },
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
   ] as Link[],
-  // No Work page yet: the button shows but links nowhere until a url is added here.
-  allProjects: undefined as string | undefined,
+  // "See all projects" on the home page.
+  allProjects: '/work/',
 };
 
 export type Link = { label: string; url?: string };
@@ -53,7 +53,7 @@ export type Link = { label: string; url?: string };
 export const nav: { label: string; href?: string }[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
-  { label: 'Work' },
+  { label: 'Work', href: '/work/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Get in touch', href: '/contact/' },
 ];
@@ -61,7 +61,7 @@ export const mobileNav = nav;
 
 export const footerLinks: { head: string; links: Link[] }[] = [
   { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },
-  { head: 'Explore', links: [{ label: 'Case studies' }, { label: 'Blog', url: '/blog/' }] },
+  { head: 'Explore', links: [{ label: 'Case studies', url: '/case-studies/' }, { label: 'Blog', url: '/blog/' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions', url: '/terms/' }, { label: 'Privacy policy', url: '/privacy-policy/' }];
 

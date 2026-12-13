@@ -20,7 +20,9 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'Soye Studio: Webflow websites designed to outperform your competitors', imageSize = [1440, 824], type = 'website', published, instant = false, noindex = false } = Astro.props;
+const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'Soye Studio: Webflow websites designed to outperform your competitors', imageSize = [1440, 824], type = 'website', published, instant = false } = Astro.props;
+// The staging preview must never be indexed, whatever the page says.
+const noindex = Astro.props.noindex || import.meta.env.PUBLIC_STAGING === '1';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // One address per page, always with the trailing slash the host serves.
 const canonical = new URL(Astro.url.pathname.replace(base, '/').replace(/\/?$/, '/'), site.url).href;
