@@ -10,10 +10,11 @@ function done(int $code, array $body): void { http_response_code($code); echo js
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(405, ['ok' => false]);
 
-// Config sits next to the site in public_html/_private (blocked from the web).
-$config = null;
-foreach ([__DIR__ . '/../_private/contact-config.php', __DIR__ . '/../../_private/contact-config.php'] as $path) {
-  if (is_file($path)) { $config = require $path; break; }
+// Config lives outside the website folder, in domains/soyestudio.com/private, so deploys
+// can't remove it and the web can't reach it. The live site and staging share it.
+$config = null; $privateDir = '';
+foreach ([__DIR__ . '/../../private', __DIR__ . '/../../../private'] as $dir) {
+  if (is_file($dir . '/contact-config.php')) { $config = require $dir . '/contact-config.php'; $privateDir = $dir; break; }
 }
 if (!is_array($config)) done(500, ['ok' => false]);
 
@@ -29,7 +30,7 @@ $started = (int) ($_POST['started'] ?? 0);
 if ($started <= 0 || (time() * 1000 - $started) < 3000) done(400, ['ok' => false, 'error' => 'too_fast']);
 
 // At most 5 messages an hour from one visitor. Only a salted hash of the IP is kept, for an hour.
-$dir = $config['rate_dir'] ?? (dirname(__DIR__) . '/_private/rate');
+$dir = $privateDir . '/rate';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
 $key = $dir . '/' . hash('sha256', ($config['sheet_secret'] ?? '') . ($_SERVER['REMOTE_ADDR'] ?? ''));
 $hits = array_filter(is_file($key) ? (array) json_decode((string) file_get_contents($key), true) : [], fn($t) => $t > time() - 3600);
