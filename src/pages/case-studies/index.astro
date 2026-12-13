@@ -94,8 +94,7 @@ const schema = [
   .item__link { transition: color 0.3s; }
   /* The whole card is one link; the title carries it for screen readers. */
   .item__link::after { content: ''; position: absolute; inset: 0; }
-  .item__link:focus-visible { outline: none; }
-  .item:focus-within { outline: 2px solid var(--brand); outline-offset: 6px; }
-  .item:hover .item__link { color: var(--brand); }
-  .item:hover .item__cta :global(svg) { transform: translateX(4px); }
+  /* Keyboard focus looks like hover, without an outline box. */
+  .item:hover .item__link, .item:has(.item__link:focus-visible) .item__link { color: var(--brand); }
+  .item:hover .item__cta :global(svg), .item:has(.item__link:focus-visible) .item__cta :global(svg) { transform: translateX(4px); }
 </style>

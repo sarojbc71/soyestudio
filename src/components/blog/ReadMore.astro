@@ -38,8 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .card__cta { margin-top: auto; padding-top: 8px; }
   /* The whole card is one link; the title carries it for screen readers. */
   .card__link::after { content: ''; position: absolute; inset: 0; }
-  .card__link:focus-visible { outline: none; }
-  .card:focus-within { outline: 2px solid var(--brand); outline-offset: 3px; }
+  /* Keyboard focus underlines the title instead of drawing an outline box. */
   .more__btn { justify-self: center; }
   @media (min-width: 768px) {
     .more { padding-block: 72px; }
