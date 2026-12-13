@@ -129,7 +129,8 @@ const socials = site.socials.filter((s) => s.url);
       if (endpoint) {
         const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
         button.disabled = true;
-        status.textContent = 'Sending…';
+        button.classList.add('is-sending');
+        status.textContent = '';
         try {
           const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           const json = await res.json().catch(() => ({}));
@@ -149,6 +150,7 @@ const socials = site.socials.filter((s) => s.url);
               : `Sorry, that didn’t send. Please email us at ${form.dataset.email}.`;
         } finally {
           button.disabled = false;
+          button.classList.remove('is-sending');
         }
         return;
       }
@@ -223,6 +225,11 @@ const socials = site.socials.filter((s) => s.url);
   .cform__actions .btn { width: 100%; }
   @media (min-width: 768px) { .cform__actions .btn { width: auto; } }
   .cform__status:empty { display: none; }
+  /* While sending, the button itself says so. */
+  .cform__actions .btn { position: relative; }
+  .cform__actions .btn.is-sending { cursor: progress; }
+  .cform__actions .btn.is-sending .btn__label { visibility: hidden; }
+  .cform__actions .btn.is-sending::after { content: 'Sending…'; position: absolute; inset: 0; display: grid; place-items: center; }
   .cform__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .cform[hidden], .csuccess[hidden] { display: none; }
 

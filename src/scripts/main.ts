@@ -308,18 +308,23 @@ function initButtons() {
   for (const btn of $$('.btn')) {
     const [front, back] = $$<HTMLElement>('.btn__label > span', btn);
     if (!front || !back) continue;
-    const a = new SplitText(front, { type: 'chars', charsClass: 'btn__char' }).chars;
-    const b = new SplitText(back, { type: 'chars', charsClass: 'btn__char' }).chars;
-    // The back copy sits in place; its letters start one line below.
-    gsap.set(back, { y: 0 });
-    gsap.set(b, { yPercent: 110 });
-    const tl = gsap.timeline({ paused: true, defaults: { duration: 0.5, ease: 'power3.inOut', stagger: 0.018 } })
-      .to(a, { yPercent: -110 }, 0)
-      .to(b, { yPercent: 0 }, 0);
+    // Split on first hover, not on load: a button that starts hidden (like the contact form's
+    // success screen) has no layout yet, and splitting it then jumbles the spaces.
+    let tl: gsap.core.Timeline | null = null;
+    const build = () => {
+      const a = new SplitText(front, { type: 'chars', charsClass: 'btn__char' }).chars;
+      const b = new SplitText(back, { type: 'chars', charsClass: 'btn__char' }).chars;
+      // The back copy sits in place; its letters start one line below.
+      gsap.set(back, { y: 0 });
+      gsap.set(b, { yPercent: 110 });
+      return gsap.timeline({ paused: true, defaults: { duration: 0.5, ease: 'power3.inOut', stagger: 0.018 } })
+        .to(a, { yPercent: -110 }, 0)
+        .to(b, { yPercent: 0 }, 0);
+    };
     // Every hover rolls the same way (new letters up from below). Leaving resets instantly
     // instead of playing backwards, so the letters never drop back in from the top.
-    btn.addEventListener('pointerenter', () => tl.restart());
-    btn.addEventListener('pointerleave', () => tl.pause(0));
+    btn.addEventListener('pointerenter', () => { tl ??= build(); tl.restart(); });
+    btn.addEventListener('pointerleave', () => tl?.pause(0));
   }
 }
 
