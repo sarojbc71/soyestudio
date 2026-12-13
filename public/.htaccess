@@ -1,0 +1,2 @@
+# Serve the site's own 404 page for addresses that don't exist.
+ErrorDocument 404 /404.html

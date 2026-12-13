@@ -1,0 +1,36 @@
+---
+// Served by the host for any address that doesn't exist (see public/.htaccess).
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base instant noindex title="Page not found | Soye Studio" description="This page doesn’t exist. Head back to the Soye Studio home page or see our case studies.">
+  <Header />
+  <main id="main" class="nf">
+    <div class="container nf__inner">
+      <p class="label" data-hero-fade>Error 404</p>
+      <h1 class="h1" data-split data-hero-title>This page doesn’t exist</h1>
+      <p class="large nf__text" data-hero-fade>The link may be old, or the page may have moved. Head back home, or see the work we’re proud of.</p>
+      <div class="nf__actions" data-hero-fade>
+        <a class="btn" href={base}>
+          <span class="btn__label"><span>Back to home</span><span aria-hidden="true">Back to home</span></span>
+        </a>
+        <a class="label nf__link" href={`${base}case-studies/`}>See case studies</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* From the design: 200px above and below on desktop, content on the 864px column. */
+  .nf { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 96px; }
+  @media (min-width: 1024px) { .nf { padding-top: calc(var(--nav-h) + 200px); padding-bottom: 200px; } }
+  .nf__inner { max-width: calc(864px + var(--pad) * 2); display: grid; gap: 24px; justify-items: start; }
+  .nf__text { max-width: 640px; }
+  .nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 16px; }
+  .nf__link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: transparent; transition: text-decoration-color 0.3s; }
+  .nf__link:hover { text-decoration-color: currentColor; }
+</style>
