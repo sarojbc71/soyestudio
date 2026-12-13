@@ -43,7 +43,7 @@ export const site = {
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
   ] as Link[],
   // "See all projects" on the home page.
-  allProjects: '/case-studies/',
+  allProjects: '/work/',
 };
 
 export type Link = { label: string; url?: string };
@@ -53,7 +53,7 @@ export type Link = { label: string; url?: string };
 export const nav: { label: string; href?: string }[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
-  { label: 'Work', href: '/case-studies/' },
+  { label: 'Work', href: '/work/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Get in touch', href: '/contact/' },
 ];
