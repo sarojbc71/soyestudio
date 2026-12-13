@@ -85,14 +85,14 @@ const socials = site.socials.filter((s) => s.url);
         </form>
 
         <div class="csuccess" data-form-success hidden>
-          <svg class="csuccess__icon" width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-            <path d="M36 6l7.88 5.75 9.75-.02 3 9.28 7.9 5.72L61.5 36l3.03 9.27-7.9 5.72-3 9.28-9.75-.02L36 66l-7.88-5.75-9.75.02-3-9.28-7.9-5.72L10.5 36l-3.03-9.27 7.9-5.72 3-9.28 9.75.02z" fill="#3295FF" stroke="#3295FF" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M25.5 36l7.5 7.5 15-15" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg class="csuccess__icon" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <path d="M28 4.67l6.13 4.47 7.59-.01 2.33 7.22 6.15 4.44L47.83 28l2.36 7.21-6.15 4.45-2.33 7.22-7.59-.01L28 51.34l-6.13-4.47-7.59.01-2.33-7.22-6.15-4.45L8.17 28 5.81 20.79l6.15-4.44 2.33-7.22 7.59.01z" fill="#E4EDEF" stroke="#E4EDEF" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M19.83 28l5.84 5.84 11.66-11.67" stroke="#0F5257" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div class="csuccess__body">
             <div class="csuccess__text">
-              <h2 class="h2" tabindex="-1" data-success-title>Message received. Thank you.</h2>
-              <p class="large">We’ll reply by email within 24 hours. While you wait, you can take a look at our projects.</p>
+              <h2 class="h3" tabindex="-1" data-success-title>Message received. Thank you.</h2>
+              <p class="body">We’ll reply by email within 24 hours. While you wait, you can take a look at our projects.</p>
             </div>
             <a class="btn" href={`${import.meta.env.BASE_URL}work/`}>
               <span class="btn__label"><span>See our work</span><span aria-hidden="true">See our work</span></span>
@@ -239,9 +239,10 @@ const socials = site.socials.filter((s) => s.url);
     min-height: 564px; padding: 40px 24px; border-radius: var(--r-card); background: var(--card);
   }
   @media (min-width: 768px) { .csuccess { padding: 40px; } }
-  .csuccess__icon { display: block; width: 72px; height: 72px; }
-  .csuccess__body { display: grid; justify-items: center; gap: 30px; }
+  .csuccess__icon { display: block; width: 56px; height: 56px; }
+  .csuccess__body { display: grid; justify-items: center; gap: 30px; width: 100%; max-width: 388px; }
+  .csuccess__body .btn { width: 100%; max-width: 210px; }
   .csuccess__text { display: grid; justify-items: center; gap: 20px; }
-  .csuccess__text .h2 { color: #101a4b; outline: none; }
-  .csuccess__text .large { max-width: 524px; color: var(--ink-2); }
+  .csuccess__text .h3 { color: #101a4b; outline: none; }
+  .csuccess__text .body { color: var(--ink-2); }
 </style>
