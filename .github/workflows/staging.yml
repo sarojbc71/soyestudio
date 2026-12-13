@@ -1,6 +1,7 @@
-# Builds the staging branch as a private preview and publishes it to the staging-site branch.
-# GitHub Pages serves that branch at https://sarojbc71.github.io/soyestudio/ (set once in
-# Settings > Pages). The live site is untouched: Hostinger only deploys gh-pages.
+# Builds the staging branch and publishes it to the staging-site branch.
+# A Hostinger cron job pulls that branch into staging.soyestudio.com every 5 minutes
+# (deploy/staging/.deploy.sh). The live site is untouched: it only deploys gh-pages.
+# Staging is never indexed: noindex meta on every page and a noindex header on every file.
 name: Build staging preview
 
 on:
@@ -27,13 +28,13 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          BASE_PATH: /soyestudio/
+          BASE_PATH: /
           PUBLIC_STAGING: '1'
       - name: Publish dist to staging-site
         run: |
           cd dist
-          touch .nojekyll
-          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+          rm -f sitemap*.xml
+          cp ../deploy/staging/.htaccess ../deploy/staging/.deploy.sh ../deploy/staging/robots.txt .
           git init -q -b staging-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
