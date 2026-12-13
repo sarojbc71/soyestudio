@@ -55,7 +55,7 @@ export const posts: Post[] = [
     "topic": "Design",
     "mins": 4,
     "hero": "webflow-design-system",
-    "alt": "A Webflow style guide page with its primary color scale, shown on a laptop",
+    "alt": "A Webflow style guide card with brand colors, typography and button styles",
     "related": [
       "figma-to-webflow-checklist",
       "webflow-page-speed",
