@@ -16,9 +16,11 @@ interface Props {
   published?: string;
   /** Skip the counting loader when a visit starts here, so readers from search see the page at once. */
   instant?: boolean;
+  /** For pages search engines should skip, like the 404 page: no index and no canonical. */
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'Soye Studio: Webflow websites designed to outperform your competitors', imageSize = [1440, 824], type = 'website', published, instant = false } = Astro.props;
+const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'Soye Studio: Webflow websites designed to outperform your competitors', imageSize = [1440, 824], type = 'website', published, instant = false, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // One address per page, always with the trailing slash the host serves.
 const canonical = new URL(Astro.url.pathname.replace(base, '/').replace(/\/?$/, '/'), site.url).href;
@@ -72,8 +74,10 @@ const graph = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {noindex ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonical} />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    </>}
     <meta name="theme-color" content="#c3d7e5" />
     <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no" />
