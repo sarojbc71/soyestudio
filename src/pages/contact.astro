@@ -20,9 +20,8 @@ const socials = site.socials.filter((s) => s.url);
       <div class="container contact__inner">
         <div class="contact__info">
           <div class="contact__intro">
-            <p class="label" data-hero-fade>Get in touch</p>
-            <h1 id="contact-title" class="h1" data-split data-hero-title>Let’s talk about your website.</h1>
-            <p class="large" data-hero-fade>Pick a time for a free 30-minute call and tell us about your project. Prefer to write? Email us and we’ll reply soon.</p>
+            <h1 id="contact-title" class="h1" data-split data-hero-title>Book a discovery call with our team</h1>
+            <p class="large" data-hero-fade>Share what you need and we’ll get back to you within 24 hours. Or contact us right away using the details below.</p>
           </div>
           <div class="contact__links" data-hero-fade>
             <p class="label contact__reach">Reach out to us</p>
@@ -43,7 +42,7 @@ const socials = site.socials.filter((s) => s.url);
         </div>
 
         <div class="cbook" data-hero-fade>
-          <h2 class="h3 cbook__title">Book a free 30-minute call</h2>
+          <h2 class="sr-only">Book a free 30-minute call</h2>
           <div class="cbook__cal" id="my-cal-inline-book-a-call" data-lenis-prevent>
             <p class="body cbook__fallback">The calendar is loading. If it doesn’t appear, <a class="contact__inline" href={site.booking} target="_blank" rel="noopener">book on Cal.com</a>.</p>
           </div>
@@ -66,7 +65,24 @@ const socials = site.socials.filter((s) => s.url);
     config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
     calLink: "soyestudio/book-a-call",
   });
-  Cal.ns["book-a-call"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
+  Cal.ns["book-a-call"]("ui", {
+    hideEventTypeDetails: false,
+    layout: "month_view",
+    theme: "light",
+    // Let the calendar sit straight on the page card: no white box or outline of its own.
+    cssVarsPerTheme: {
+      light: {
+        "cal-bg": "transparent",
+        "cal-bg-muted": "rgba(255,255,255,0.5)",
+        "cal-border": "transparent",
+        "cal-border-subtle": "rgba(17,19,22,0.08)",
+        "cal-border-booker": "transparent",
+        "cal-brand": "#0F5257",
+        "cal-brand-emphasis": "#0B3F43",
+        "cal-brand-text": "#FFFFFF",
+      },
+    },
+  });
 </script>
 
 <style>
@@ -98,11 +114,8 @@ const socials = site.socials.filter((s) => s.url);
   .ccard__link:hover { background: none; text-decoration-color: currentColor; }
 
   /* The booking calendar sits in the same frosted card the form used. */
-  .cbook { display: grid; gap: 24px; padding: 24px 12px 12px; border-radius: var(--r-card); background: var(--frost); min-width: 0; }
-  @media (min-width: 768px) { .cbook { padding: 32px 24px 24px; } }
-  .cbook__title { padding-inline: 12px; color: var(--ink); }
-  @media (min-width: 768px) { .cbook__title { padding-inline: 16px; } }
-  .cbook__cal { width: 100%; min-height: 560px; border-radius: 12px; overflow: hidden; }
+  .cbook { border-radius: var(--r-card); background: var(--frost); min-width: 0; overflow: hidden; }
+  .cbook__cal { width: 100%; min-height: 640px; }
   .cbook__fallback { padding: 12px; color: var(--ink-2); }
   .cbook__cal:has(iframe) .cbook__fallback { display: none; }
 </style>
