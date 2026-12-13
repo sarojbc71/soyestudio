@@ -69,14 +69,19 @@ const socials = site.socials.filter((s) => s.url);
     hideEventTypeDetails: false,
     layout: "month_view",
     theme: "light",
-    // Let the calendar sit straight on the page card: no white box or outline of its own.
+    // Let the calendar blend into the page card: no white box or outline of its own.
     cssVarsPerTheme: {
       light: {
-        "cal-bg": "transparent",
-        "cal-bg-muted": "rgba(255,255,255,0.5)",
-        "cal-border": "transparent",
+        // Solid colours, the same as the frosted card on the page blue (a see-through background
+        // lets the calendar's stacked panels show through each other).
+        "cal-bg": "#DEE9F1",
+        "cal-bg-default": "#DEE9F1",
+        "cal-bg-muted": "#E8F0F5",
+        "cal-bg-subtle": "#E8F0F5",
+        "cal-bg-emphasis": "#D3E1EB",
+        "cal-border": "#DEE9F1",
+        "cal-border-booker": "#DEE9F1",
         "cal-border-subtle": "rgba(17,19,22,0.08)",
-        "cal-border-booker": "transparent",
         "cal-brand": "#0F5257",
         "cal-brand-emphasis": "#0B3F43",
         "cal-brand-text": "#FFFFFF",
@@ -114,7 +119,7 @@ const socials = site.socials.filter((s) => s.url);
   .ccard__link:hover { background: none; text-decoration-color: currentColor; }
 
   /* The booking calendar sits in the same frosted card the form used. */
-  .cbook { border-radius: var(--r-card); background: var(--frost); min-width: 0; overflow: hidden; }
+  .cbook { border-radius: var(--r-card); background: #dee9f1; min-width: 0; overflow: hidden; }
   .cbook__cal { width: 100%; min-height: 640px; }
   .cbook__fallback { padding: 12px; color: var(--ink-2); }
   .cbook__cal:has(iframe) .cbook__fallback { display: none; }
