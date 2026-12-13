@@ -11,7 +11,7 @@ const socials = site.socials.filter((s) => s.url);
 ---
 <Base
   title="Contact Soye Studio | Talk to us about your website"
-  description="Tell us about your website project, or book a free 30-minute call. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu, working with clients in 15+ countries."
+  description="Book a free 30-minute call about your website project. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu, working with clients in 15+ countries."
   schema={[contactPage]}
 >
   <Header />
@@ -22,7 +22,7 @@ const socials = site.socials.filter((s) => s.url);
           <div class="contact__intro">
             <p class="label" data-hero-fade>Get in touch</p>
             <h1 id="contact-title" class="h1" data-split data-hero-title>Let’s talk about your website.</h1>
-            <p class="large" data-hero-fade>Tell us what you need and we’ll get back to you by email. Prefer to talk? <a class="contact__inline" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute call.</a></p>
+            <p class="large" data-hero-fade>Pick a time for a free 30-minute call and tell us about your project. Prefer to write? Email us and we’ll reply soon.</p>
           </div>
           <div class="contact__links" data-hero-fade>
             <p class="label contact__reach">Reach out to us</p>
@@ -42,43 +42,12 @@ const socials = site.socials.filter((s) => s.url);
           </div>
         </div>
 
-        <form class="cform" data-contact-form data-endpoint={site.formEndpoint} data-email={site.email} novalidate={false} data-hero-fade>
-          <h2 class="h3 cform__title">Send us a message</h2>
-          <div class="cform__fields">
-            <div class="cform__row">
-              <div class="field">
-                <label class="label field__label" for="f-first">First name<span aria-hidden="true">*</span></label>
-                <input class="field__input" id="f-first" name="first_name" type="text" autocomplete="given-name" placeholder="Your first name" required />
-              </div>
-              <div class="field">
-                <label class="label field__label" for="f-last">Last name</label>
-                <input class="field__input" id="f-last" name="last_name" type="text" autocomplete="family-name" placeholder="Your last name" />
-              </div>
-            </div>
-            <div class="field">
-              <label class="label field__label" for="f-email">Email<span aria-hidden="true">*</span></label>
-              <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
-            </div>
-            <div class="field">
-              <label class="label field__label" for="f-topic">What can we help with?<span aria-hidden="true">*</span></label>
-              <input class="field__input" id="f-topic" name="topic" type="text" placeholder="Webflow build, redesign, SEO, speed, website care…" required data-topic />
-            </div>
-            <div class="field">
-              <label class="label field__label" for="f-message">Message</label>
-              <textarea class="field__input field__input--area" id="f-message" name="message" rows="5" placeholder="Tell us about your project, goals and timeline"></textarea>
-            </div>
+        <div class="cbook" data-hero-fade>
+          <h2 class="h3 cbook__title">Book a free 30-minute call</h2>
+          <div class="cbook__cal" id="my-cal-inline-book-a-call" data-lenis-prevent>
+            <p class="body cbook__fallback">The calendar is loading. If it doesn’t appear, <a class="contact__inline" href={site.booking} target="_blank" rel="noopener">book on Cal.com</a>.</p>
           </div>
-          <label class="consent">
-            <input class="consent__box" type="checkbox" name="updates" value="yes" />
-            <span class="body">Keep me in the loop with occasional updates, festive wishes, and offers. Opt out anytime. No spam, we promise. <a class="consent__link" href={`${import.meta.env.BASE_URL}privacy-policy/`}>Privacy policy</a></span>
-          </label>
-          <div class="cform__actions">
-            <button class="btn" type="submit">
-              <span class="btn__label"><span>Send message</span><span aria-hidden="true">Send message</span></span>
-            </button>
-            <p class="body cform__status" role="status" aria-live="polite" data-form-status></p>
-          </div>
-        </form>
+        </div>
       </div>
     </section>
     <Faq />
@@ -86,53 +55,23 @@ const socials = site.socials.filter((s) => s.url);
   <Footer />
 </Base>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  if (form) {
-    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
-    const topic = form.querySelector<HTMLInputElement>('[data-topic]');
-    // Links like /contact/?topic=Website%20Care fill in the topic.
-    const asked = new URLSearchParams(location.search).get('topic');
-    if (topic && asked) topic.value = asked.slice(0, 120);
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const endpoint = form.dataset.endpoint;
-      const name = `${data.get('first_name') ?? ''} ${data.get('last_name') ?? ''}`.trim();
-      if (endpoint) {
-        status.textContent = 'Sending…';
-        try {
-          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error(String(res.status));
-          form.reset();
-          status.textContent = 'Thanks, your message is on its way. We’ll reply by email soon.';
-        } catch {
-          status.textContent = `Sorry, that didn’t send. Please email us at ${form.dataset.email}.`;
-        }
-        return;
-      }
-      // No form backend yet: open the visitor's email app with everything filled in.
-      const lines = [
-        `Name: ${name}`,
-        `Email: ${data.get('email')}`,
-        `What can we help with: ${data.get('topic')}`,
-        '',
-        String(data.get('message') ?? ''),
-        '',
-        data.get('updates') ? 'Yes, keep me in the loop with updates.' : '',
-      ];
-      const subject = `Website enquiry from ${name}`;
-      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n').trim())}`;
-      status.textContent = `Your email app should open with the message ready to send. If it doesn’t, email us at ${form.dataset.email}.`;
-    });
-  }
+<!-- Cal.com inline booking calendar -->
+<script is:inline>
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "book-a-call", { origin: "https://app.cal.com" });
+  Cal.config = Cal.config || {};
+  Cal.config.forwardQueryParams = true;
+  Cal.ns["book-a-call"]("inline", {
+    elementOrSelector: "#my-cal-inline-book-a-call",
+    config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+    calLink: "soyestudio/book-a-call",
+  });
+  Cal.ns["book-a-call"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
 </script>
 
 <style>
   /* Desktop from the design: 120px under the nav and above the FAQ, a 560px info column and a
-     680px form card, 120px apart. */
+     680px booking card, 120px apart. */
   .contact { padding-top: calc(var(--nav-h) + 64px); padding-bottom: var(--section); }
   @media (min-width: 768px) { .contact { padding-top: calc(var(--nav-h) + 96px); } }
   @media (min-width: 1024px) { .contact { padding-top: calc(var(--nav-h) + 120px); } }
@@ -158,30 +97,12 @@ const socials = site.socials.filter((s) => s.url);
   .ccard__link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.3s; }
   .ccard__link:hover { background: none; text-decoration-color: currentColor; }
 
-  .cform { display: grid; gap: 32px; padding: 24px; border-radius: var(--r-card); background: var(--frost); }
-  @media (min-width: 768px) { .cform { padding: 40px; } }
-  .cform__title { color: var(--ink); }
-  .cform__fields { display: grid; gap: 20px; }
-  .cform__row { display: grid; gap: 20px; }
-  @media (min-width: 560px) { .cform__row { grid-template-columns: 1fr 1fr; gap: 16px; } }
-  .field { display: grid; gap: 8px; }
-  .field__label { color: var(--ink); }
-  .field__label span { color: var(--brand); margin-left: 2px; }
-  .field__input {
-    width: 100%; min-height: 55px; padding: 14px 16px;
-    border: 1px solid var(--line); border-radius: 8px; background: var(--card);
-    font: inherit; font-size: max(16px, var(--body)); line-height: 1.55; color: var(--ink);
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .field__input::placeholder { color: var(--ink-3); }
-  .field__input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
-  .field__input--area { min-height: 140px; resize: vertical; }
-
-  .consent { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-  .consent__link { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .consent__box { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--brand); }
-  .cform__actions { display: grid; gap: 12px; justify-items: start; }
-  .cform__actions .btn { width: 100%; }
-  @media (min-width: 768px) { .cform__actions .btn { width: auto; } }
-  .cform__status:empty { display: none; }
+  /* The booking calendar sits in the same frosted card the form used. */
+  .cbook { display: grid; gap: 24px; padding: 24px 12px 12px; border-radius: var(--r-card); background: var(--frost); min-width: 0; }
+  @media (min-width: 768px) { .cbook { padding: 32px 24px 24px; } }
+  .cbook__title { padding-inline: 12px; color: var(--ink); }
+  @media (min-width: 768px) { .cbook__title { padding-inline: 16px; } }
+  .cbook__cal { width: 100%; min-height: 560px; border-radius: 12px; overflow: hidden; }
+  .cbook__fallback { padding: 12px; color: var(--ink-2); }
+  .cbook__cal:has(iframe) .cbook__fallback { display: none; }
 </style>
