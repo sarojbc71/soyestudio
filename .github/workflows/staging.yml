@@ -1,0 +1,42 @@
+# Builds the staging branch as a private preview and publishes it to the staging-site branch.
+# GitHub Pages serves that branch at https://sarojbc71.github.io/soyestudio/ (set once in
+# Settings > Pages). The live site is untouched: Hostinger only deploys gh-pages.
+name: Build staging preview
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: staging-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: /soyestudio/
+          PUBLIC_STAGING: '1'
+      - name: Publish dist to staging-site
+        run: |
+          cd dist
+          touch .nojekyll
+          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+          git init -q -b staging-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Preview ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" staging-site
