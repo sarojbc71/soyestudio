@@ -167,3 +167,6 @@ ul, ol { padding: 0; list-style: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
+/* Category and read time, split by a short line instead of a dot. */
+.dash-meta { display: inline-flex; align-items: center; gap: 8px; }
+.dash-meta > i { width: 12px; height: 1px; background: currentColor; opacity: 0.6; }

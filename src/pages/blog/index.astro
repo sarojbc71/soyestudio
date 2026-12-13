@@ -61,7 +61,7 @@ const schema = [
             <li class="row" data-topic={p.topic}>
               <p class="row__meta">
                 <time datetime={p.date}>{formatDate(p.date)}</time>
-                <span>{p.topic} · {p.mins} min read</span>
+                <span class="dash-meta">{p.topic} <i aria-hidden="true"></i> {p.mins} min read</span>
               </p>
               <div class="row__text">
                 <h2 class="h3"><a class="row__link" href={`${base}blog/${p.slug}/`}>{p.title}</a></h2>
