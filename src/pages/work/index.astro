@@ -28,7 +28,7 @@ const schema = [
         '@type': 'ListItem',
         position: i + 1,
         name: p.title,
-        ...(p.caseStudy ? { url: `${site.url}/case-studies/${p.caseStudy}/` } : {}),
+        url: p.url,
       })),
     },
   },
@@ -79,10 +79,9 @@ const schema = [
                     {p.tags.map((t) => <li class="tag">{t}</li>)}
                   </ul>
                   <h2 class="h3 item__title">
-                    {p.caseStudy ? <a class="item__link" href={`${base}case-studies/${p.caseStudy}/`}>{p.title}</a> : p.title}
+                    <a class="item__link" href={p.url} target="_blank" rel="noopener">{p.title}<span class="sr-only"> (opens the live website in a new tab)</span><Icon name="arrow-up-right" size={18} class="item__icon" /></a>
                   </h2>
                   <p class="body item__desc">{p.desc}</p>
-                  {p.caseStudy && <span class="label item__cta" aria-hidden="true">Read case study <Icon name="arrow-right" size={16} /></span>}
                 </div>
               </li>
             ))}
@@ -157,11 +156,11 @@ const schema = [
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tag { padding: 6px 10px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 12px; font-weight: 500; line-height: 1.4; }
   .item__desc { color: var(--ink-2); }
-  .item__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
-  .item__cta :global(svg) { transition: transform 0.3s var(--ease); }
-  .item__link { transition: color 0.3s; }
-  /* Cards with a case study are one link; the title carries it for screen readers. */
+  .item__link { display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s; }
+  /* Each card is one link to the live website; the title carries it for screen readers. */
   .item__link::after { content: ''; position: absolute; inset: 0; }
+  .item__link :global(.item__icon) { flex: none; opacity: 0; transform: translate(-4px, 4px); transition: opacity 0.3s, transform 0.3s var(--ease); }
   .item:hover .item__link, .item:has(.item__link:focus-visible) .item__link { color: var(--brand); }
-  .item:hover .item__cta :global(svg), .item:has(.item__link:focus-visible) .item__cta :global(svg) { transform: translateX(4px); }
+  .item:hover .item__link :global(.item__icon), .item:has(.item__link:focus-visible) .item__link :global(.item__icon) { opacity: 1; transform: none; }
+  @media (hover: none) { .item__link :global(.item__icon) { opacity: 1; transform: none; } }
 </style>
