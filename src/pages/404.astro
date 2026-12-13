@@ -3,21 +3,29 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+// Open Doodles by Pablo Stanley (CC0), recoloured to the brand ink and teal.
+import doodle from '../assets/404/unboxing.svg';
+import { site } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Only link to the work page once the site has one.
+const work = site.allProjects ? base + site.allProjects.replace(/^\//, '') : undefined;
 ---
 <Base instant noindex title="Page not found | Soye Studio" description="This page doesn’t exist. Head back to the Soye Studio home page or see our case studies.">
   <Header />
   <main id="main" class="nf">
     <div class="container nf__inner">
-      <p class="label" data-hero-fade>Error 404</p>
-      <h1 class="h1" data-split data-hero-title>This page doesn’t exist</h1>
-      <p class="large nf__text" data-hero-fade>The link may be old, or the page may have moved. Head back home, or see the work we’re proud of.</p>
+      <div class="nf__art" aria-hidden="true" data-hero-fade>
+        <span class="nf__num">404</span>
+        <img class="nf__doodle" src={doodle.src} width="360" height="270" alt="" />
+      </div>
+      <h1 class="h1" data-split data-hero-title>Nothing in this box.</h1>
+      <p class="large nf__text" data-hero-fade>The page you’re after isn’t here. The good stuff is one click away.</p>
       <div class="nf__actions" data-hero-fade>
         <a class="btn" href={base}>
           <span class="btn__label"><span>Back to home</span><span aria-hidden="true">Back to home</span></span>
         </a>
-        <a class="label nf__link" href={`${base}case-studies/`}>See case studies</a>
+        {work && <a class="label nf__link" href={work}>See case studies</a>}
       </div>
     </div>
   </main>
@@ -25,12 +33,15 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 </Base>
 
 <style>
-  /* From the design: 200px above and below on desktop, content on the 864px column. */
-  .nf { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 96px; }
-  @media (min-width: 1024px) { .nf { padding-top: calc(var(--nav-h) + 200px); padding-bottom: 200px; } }
-  .nf__inner { max-width: calc(864px + var(--pad) * 2); display: grid; gap: 24px; justify-items: start; }
-  .nf__text { max-width: 640px; }
-  .nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 16px; }
+  .nf { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 96px; }
+  @media (min-width: 1024px) { .nf { padding-top: calc(var(--nav-h) + 32px); padding-bottom: 160px; } }
+  .nf__inner { display: grid; gap: 16px; justify-items: center; text-align: center; }
+  /* From the design: a 420px "404" with the doodle sitting over its lower half. Sizes are in em so it scales as one piece. */
+  .nf__art { position: relative; font-size: clamp(150px, 29vw, 420px); width: 2.1em; height: 1.095em; margin-bottom: 8px; }
+  .nf__num { display: block; font-weight: 500; line-height: 1; letter-spacing: -0.06em; color: rgb(255 255 255 / 0.6); }
+  .nf__doodle { position: absolute; left: 50%; top: 0.452em; width: 0.857em; height: auto; transform: translateX(-47%); }
+  .nf__text { max-width: 640px; color: var(--ink-2); }
+  .nf__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 24px; margin-top: 16px; }
   .nf__link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: transparent; transition: text-decoration-color 0.3s; }
   .nf__link:hover { text-decoration-color: currentColor; }
 </style>
