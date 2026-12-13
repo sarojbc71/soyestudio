@@ -96,7 +96,6 @@ const socials = site.socials.filter((s) => s.url);
             <a class="btn" href={`${import.meta.env.BASE_URL}work/`}>
               <span class="btn__label"><span>See our work</span><span aria-hidden="true">See our work</span></span>
             </a>
-            <button class="body csuccess__again" type="button" data-form-again>Send another message</button>
           </div>
         </div>
       </div>
@@ -117,11 +116,6 @@ const socials = site.socials.filter((s) => s.url);
 
     const success = document.querySelector<HTMLElement>('[data-form-success]')!;
     const started = Date.now();
-    document.querySelector('[data-form-again]')?.addEventListener('click', () => {
-      success.hidden = true;
-      form.hidden = false;
-      form.querySelector<HTMLInputElement>('#f-first')?.focus();
-    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -242,6 +236,5 @@ const socials = site.socials.filter((s) => s.url);
   .csuccess__text .h3 { color: var(--ink); outline: none; }
   .csuccess__text .large { color: var(--ink-2); }
   .csuccess__actions { display: grid; justify-items: center; gap: 20px; }
-  .csuccess__again { background: none; border: 0; padding: 0; font: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .csuccess__again:hover { color: var(--ink); }
+
 </style>
