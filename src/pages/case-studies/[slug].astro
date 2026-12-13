@@ -1,0 +1,169 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Cta from '../../components/Cta.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { cases, caseImage, type Case } from '../../data/caseStudies';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { study: c } }));
+}
+
+const { study: c } = Astro.props as { study: Case };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = `${site.url}/case-studies/${c.slug}/`;
+const hero = caseImage(c.hero);
+const share = await getImage({ src: hero, width: 1200, format: 'jpg', quality: 82 });
+
+// Previous and next follow a fixed loop through all the case studies.
+const loop = ['the-logan-school', 'die-funkpiloten', 'fabumin', 'bsy'];
+const at = loop.indexOf(c.slug);
+const find = (slug: string) => cases.find((x) => x.slug === slug)!;
+const prev = find(loop[(at + loop.length - 1) % loop.length]);
+const next = find(loop[(at + 1) % loop.length]);
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: c.title,
+    description: c.desc,
+    image: new URL(share.src, site.url).href,
+    inLanguage: 'en',
+    about: { '@type': 'Organization', name: c.client },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    author: { '@id': `${site.url}/#studio` },
+    publisher: { '@id': `${site.url}/#studio` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Case studies', item: `${site.url}/case-studies/` },
+      { '@type': 'ListItem', position: 3, name: c.client, item: url },
+    ],
+  },
+];
+const sizes = '(min-width: 944px) 864px, calc(100vw - 40px)';
+---
+<Base
+  instant
+  title={c.seo}
+  description={c.desc}
+  image={share.src}
+  imageAlt={c.heroAlt}
+  imageSize={[Number(share.attributes.width), Number(share.attributes.height)]}
+  type="article"
+  schema={schema}
+>
+  <Header />
+  <main id="main">
+    <article class="study">
+      <div class="study__col">
+        <header class="study__head">
+          <nav aria-label="Breadcrumb" class="crumbs">
+            <ol>
+              <li><a href={base}>Home</a></li>
+              <li><a href={`${base}case-studies/`}>Case studies</a></li>
+              <li aria-current="page">{c.client}</li>
+            </ol>
+          </nav>
+          <div class="study__intro">
+            <h1 class="h2" data-split data-hero-title>{c.title}</h1>
+            <p class="large">{c.lead}</p>
+            <ul class="tags" aria-label="Services">
+              {c.tags.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+          </div>
+        </header>
+        <!-- The largest paint on the page: loaded eagerly, never animated in. -->
+        <Image class="study__hero" src={hero} alt={c.heroAlt} widths={[480, 768, 1024, 1280, 1728]} sizes={sizes} format="avif" quality={72} loading="eager" fetchpriority="high" />
+        <hr class="rule" />
+        <div class="prose">
+          {c.blocks.map((b) =>
+            b.h2 ? <h2>{b.h2}</h2> :
+            b.p ? <p>{b.p}</p> : (
+              <figure>
+                <Image src={caseImage(b.img!)} alt={b.alt!} widths={[480, 768, 1024, 1280, 1728]} sizes={sizes} format="avif" quality={72} />
+                {b.caption && <figcaption>{b.caption}</figcaption>}
+              </figure>
+            )
+          )}
+        </div>
+
+        <figure class="quote" data-reveal>
+          <Icon name="quote" size={28} class="quote__icon" />
+          <blockquote class="quote__text"><p>“{c.quote.text}”</p></blockquote>
+          <figcaption class="quote__by">
+            <Image class="quote__avatar" src={caseImage(c.quote.avatar)} alt="" width={48} height={48} densities={[1, 2]} format="avif" />
+            <span><span class="quote__name">{c.quote.name}</span><span class="quote__role">{c.quote.role}</span></span>
+          </figcaption>
+        </figure>
+
+        <hr class="rule" />
+        <nav class="pn" aria-label="More case studies">
+          <a class="pn__card" href={`${base}case-studies/${prev.slug}/`} rel="prev">
+            <span class="label pn__label">Previous project</span>
+            <span class="h3">{prev.title}</span>
+          </a>
+          <a class="pn__card pn__card--next" href={`${base}case-studies/${next.slug}/`} rel="next">
+            <span class="label pn__label">Next project</span>
+            <span class="h3">{next.title}</span>
+          </a>
+        </nav>
+      </div>
+    </article>
+    <Cta />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .study { padding-top: calc(var(--nav-h) + 48px); padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .study { padding-top: calc(var(--nav-h) + 72px); } }
+  .study__col { width: 100%; max-width: calc(864px + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  @media (min-width: 1024px) { .study__col { gap: 64px; } }
+  .study__head { display: grid; gap: 32px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--body); color: var(--ink-2); }
+  .crumbs li + li::before { content: '/'; margin-right: 10px; color: var(--ink-3); }
+  .crumbs a:hover { color: var(--ink); }
+  .crumbs [aria-current] { color: var(--ink); }
+  .study__intro { display: grid; gap: 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 4px 8px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 12px; font-weight: 500; }
+  .study__hero { width: 100%; height: auto; aspect-ratio: 864 / 522; object-fit: cover; }
+  .rule { margin: 0; border: 0; border-top: 1px solid var(--line); }
+
+  .prose { font-size: var(--large); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
+  .prose > * + * { margin-top: 20px; }
+  .prose > :first-child { margin-top: 0; }
+  /* Body headings: 24px on phones, 26px on tablets, 30px on desktop. */
+  .prose h2 { font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); margin-top: 48px; }
+  @media (min-width: 768px) { .prose h2 { font-size: 26px; } }
+  @media (min-width: 1024px) { .prose h2 { font-size: 30px; margin-top: 64px; } }
+  .prose h2 + * { margin-top: 16px; }
+  .prose figure { margin-top: 40px; margin-bottom: 20px; display: grid; gap: 12px; }
+  .prose figure :global(img) { width: 100%; height: auto; }
+  .prose figcaption { font-size: var(--body); text-align: center; color: var(--ink-3); }
+
+  .quote { display: grid; gap: 32px; padding: 28px 24px; border-radius: var(--r-card); background: var(--frost); }
+  @media (min-width: 768px) { .quote { padding: 40px; } }
+  .quote :global(.quote__icon) { color: var(--brand); opacity: 0.22; }
+  .quote__text { font-size: var(--h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); }
+  .quote__by { display: flex; align-items: center; gap: 16px; font-size: var(--body); line-height: 1.55; }
+  .quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .quote__name, .quote__role { display: block; }
+  .quote__name { color: var(--ink); }
+  .quote__role { color: var(--ink-3); }
+
+  .pn { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .pn { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+  .pn__card { display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--r-card); background: var(--frost); transition: background-color 0.3s; }
+  @media (min-width: 1024px) { .pn__card { padding: 32px; } }
+  .pn__card:hover { background: var(--card); }
+  .pn__label { color: var(--ink-3); }
+  @media (min-width: 768px) { .pn__card--next { text-align: right; } }
+</style>
