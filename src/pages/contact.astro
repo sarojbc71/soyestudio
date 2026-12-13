@@ -95,6 +95,6 @@ const socials = site.socials.filter((s) => s.url);
   .ccard__link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.3s; }
   .ccard__link:hover { background: none; text-decoration-color: currentColor; }
 
-  /* The Cal.com calendar sits straight on the page, with no card or outline around it. */
-  .cbook { min-width: 0; }
+  /* The Cal.com calendar, with the same corner radius as the contact cards. */
+  .cbook { min-width: 0; border-radius: var(--r-card); overflow: hidden; }
 </style>
