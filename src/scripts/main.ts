@@ -62,6 +62,7 @@ if (header) {
   });
 }
 
+initNewTabLinks();
 initMenu({ scroll, reduced });
 initScrollbar({ jump: (y) => (lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y)) });
 
@@ -359,6 +360,19 @@ function initPageTransitions() {
     wrap.classList.remove('is-active');
     scroll.start();
   });
+}
+
+/* ---------- Links: other websites and email open in a new tab ---------- */
+function initNewTabLinks() {
+  for (const a of $$<HTMLAnchorElement>('a[href]')) {
+    const url = new URL(a.href, location.href);
+    const external = /^https?:$/.test(url.protocol) && url.origin !== location.origin;
+    if (!external && url.protocol !== 'mailto:') continue;
+    a.target = '_blank';
+    const rel = new Set(a.rel.split(/\s+/).filter(Boolean));
+    rel.add('noopener');
+    a.rel = [...rel].join(' ');
+  }
 }
 
 /* ---------- Boot ---------- */
