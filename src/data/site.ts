@@ -61,7 +61,7 @@ export const mobileNav = nav;
 
 export const footerLinks: { head: string; links: Link[] }[] = [
   { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },
-  { head: 'Explore', links: [{ label: 'Case studies', url: '/case-studies/' }, { label: 'Blog', url: '/blog/' }] },
+  { head: 'Explore', links: [{ label: 'Work', url: '/work/' }, { label: 'Case studies', url: '/case-studies/' }, { label: 'Blog', url: '/blog/' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions', url: '/terms/' }, { label: 'Privacy policy', url: '/privacy-policy/' }];
 
