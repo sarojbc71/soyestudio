@@ -11,7 +11,7 @@ const socials = site.socials.filter((s) => s.url);
 ---
 <Base
   title="Contact Soye Studio | Talk to us about your website"
-  description="Tell us about your website project, or book a free 30-minute call. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu, working with clients in 15+ countries."
+  description="Tell us about your website project or book a free 30-minute call. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu."
   schema={[contactPage]}
 >
   <Header />
@@ -27,7 +27,7 @@ const socials = site.socials.filter((s) => s.url);
           <div class="contact__links" data-hero-fade>
             <p class="label contact__reach">Reach out to us</p>
             <ul class="contact__cards">
-              <li><a class="ccard" href={`mailto:${site.email}`}><span class="label">Email</span><span class="body ccard__value">{site.email}</span></a></li>
+              <li><a class="ccard" href={`mailto:${site.email}?subject=${encodeURIComponent('Website project enquiry')}`}><span class="label">Email</span><span class="body ccard__value">{site.email}</span></a></li>
               <li><a class="ccard" href={`tel:${site.phone}`}><span class="label">Call us</span><span class="body ccard__value">{site.phoneLabel}</span></a></li>
               <li>
                 <div class="ccard">

@@ -27,7 +27,7 @@ export const site = {
   url: 'https://soyestudio.com',
   title: 'Soye Studio · Webflow design and development studio',
   description:
-    'Soye Studio plans, designs and builds Webflow websites that load fast, are easy to find on Google and simple for your team to edit. 50+ projects for clients in 15+ countries.',
+    'Soye Studio designs and builds Webflow websites that load fast, are easy to find on Google and simple to edit. 50+ projects in 15+ countries.',
   email: 'info@soyestudio.com',
   phone: '+9779846447070',
   phoneLabel: '+977 984 644 7070',
