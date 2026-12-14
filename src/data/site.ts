@@ -39,7 +39,7 @@ export const site = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/soyestudio' },
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
   ] as Link[],
-  // "View all projects" buttons.
+  // "View all work" buttons.
   allProjects: '/work/',
   // Website Care buttons open an email with the subject filled in.
   careMail: `mailto:info@soyestudio.com?subject=${encodeURIComponent('Website Care plan enquiry')}`,
@@ -59,7 +59,7 @@ export const nav: { label: string; href?: string }[] = [
 export const mobileNav = nav;
 
 export const footerLinks: { head: string; links: Link[] }[] = [
-  { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },
+  { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Get in touch', url: '/contact/' }] },
   { head: 'Resources', links: [{ label: 'Work', url: '/work/' }, { label: 'Case studies', url: '/case-studies/' }, { label: 'Blog', url: '/blog/' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions', url: '/terms/' }, { label: 'Privacy policy', url: '/privacy-policy/' }];
