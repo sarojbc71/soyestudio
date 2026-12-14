@@ -1,0 +1,4 @@
+# Staging for internal review. Every page also sends a noindex header, which is what keeps it
+# out of search results; crawling is left open so search engines can read that header.
+User-agent: *
+Allow: /
