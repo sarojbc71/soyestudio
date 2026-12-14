@@ -63,6 +63,7 @@ if (header) {
 }
 
 initNewTabLinks();
+initBookingSource();
 initMenu({ scroll, reduced });
 initScrollbar({ jump: (y) => (lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y)) });
 
@@ -365,6 +366,23 @@ function initPageTransitions() {
     wrap.classList.remove('is-active');
     scroll.start();
   });
+}
+
+/* ---------- Booking links: tell Cal.com which button a booking came from ----------
+   Fills a hidden Cal.com booking question with the button and page, e.g.
+   "Pricing card: Business website | /pricing/". Visitors never see the field. */
+function initBookingSource() {
+  const { bookingUrl, bookingField } = document.documentElement.dataset;
+  if (!bookingUrl || !bookingField) return;
+  const heading = (a: Element) =>
+    a.closest('section')?.querySelector('h1, h2')?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+  for (const a of $$<HTMLAnchorElement>(`a[href^="${bookingUrl}"]`)) {
+    const source = a.dataset.booking
+      || (a.closest('.prose') ? 'Link in article text' : heading(a) ? `Link in "${heading(a)}"` : 'Link');
+    const url = new URL(a.href);
+    url.searchParams.set(bookingField, `${source} | ${location.pathname}`);
+    a.href = url.toString();
+  }
 }
 
 /* ---------- Links: other websites and email open in a new tab ---------- */

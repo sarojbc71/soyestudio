@@ -30,6 +30,9 @@ export const site = {
   // visitor's email app with the message filled in.
   formEndpoint: undefined as string | undefined,
   booking: 'https://cal.com/soyestudio/book-a-call',
+  // Hidden Cal.com booking question that records which button a booking came from.
+  // Must match the question's Identifier in Cal.com (event type > Advanced > Booking questions).
+  bookingSourceField: 'button-meta-description',
   country: 'NP',
   // Items without a url show as plain text until the page or profile exists.
   socials: [
