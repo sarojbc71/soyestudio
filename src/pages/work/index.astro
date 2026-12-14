@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Cta from '../../components/Cta.astro';
 import Footer from '../../components/Footer.astro';
-import Icon from '../../components/Icon.astro';
 import { projects, projectTags, projectImage, tagSlug } from '../../data/projects';
 import { site } from '../../data/site';
 
@@ -78,7 +77,7 @@ const schema = [
                     {p.tags.map((t) => <li class="tag">{t}</li>)}
                   </ul>
                   <h2 class="h3 item__title">
-                    <a class="item__link" href={p.url} target="_blank" rel="noopener">{p.title}<span class="sr-only"> (opens the live website in a new tab)</span><Icon name="arrow-up-right" size={18} class="item__icon" /></a>
+                    <a class="item__link" href={p.url} target="_blank" rel="noopener">{p.title}<span class="sr-only"> (opens the live website in a new tab)</span></a>
                   </h2>
                   <p class="body item__desc">{p.desc}</p>
                 </div>
@@ -158,8 +157,5 @@ const schema = [
   .item__link { display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s; }
   /* Each card is one link to the live website; the title carries it for screen readers. */
   .item__link::after { content: ''; position: absolute; inset: 0; }
-  .item__link :global(.item__icon) { flex: none; opacity: 0; transform: translate(-4px, 4px); transition: opacity 0.3s, transform 0.3s var(--ease); }
   .item:hover .item__link, .item:has(.item__link:focus-visible) .item__link { color: var(--brand); }
-  .item:hover .item__link :global(.item__icon), .item:has(.item__link:focus-visible) .item__link :global(.item__icon) { opacity: 1; transform: none; }
-  @media (hover: none) { .item__link :global(.item__icon) { opacity: 1; transform: none; } }
 </style>
