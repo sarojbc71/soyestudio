@@ -2,7 +2,7 @@
 // Tags: a card has one or two, and each tag is also a filter on the page.
 import type { ImageMetadata } from 'astro';
 
-export const projectTags = ['Website design', 'Figma to Webflow', 'Landing page', 'Website care', 'Branding'] as const;
+export const projectTags = ['Website design', 'Figma to Webflow', 'Landing page', 'Website care'] as const;
 export type ProjectTag = (typeof projectTags)[number];
 
 export type Project = {
@@ -18,7 +18,7 @@ export const projects: Project[] = [
   { slug: 'the-logan-school', title: 'The Logan School', url: 'https://www.theloganschool.org/', tags: ['Website design', 'Website care'],
     desc: 'A playful Webflow redesign for a school for gifted children, with simple navigation and gentle animations.',
     alt: 'The Logan School home page: a child looking through binoculars next to the headline Cultivating the Curiosities of Gifted Children' },
-  { slug: 'bsy', title: 'BSY Rechtsanwälte PartG mbB', url: 'https://www.bsy-law.de/', tags: ['Website design', 'Branding'],
+  { slug: 'bsy', title: 'BSY Rechtsanwälte PartG mbB', url: 'https://www.bsy-law.de/', tags: ['Website design'],
     desc: 'Brand identity, website design and Webflow development for a German law firm, in one process.',
     alt: 'BSY brand mark in front of a historic building in Frankfurt' },
   { slug: 'die-funkpiloten', title: 'Die Funkpiloten', url: 'https://die-funkpiloten.webflow.io/', tags: ['Website design'],

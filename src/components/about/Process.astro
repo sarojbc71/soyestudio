@@ -1,5 +1,5 @@
 ---
-import { steps } from '../../data/site';
+import { site, steps } from '../../data/site';
 const base = import.meta.env.BASE_URL;
 ---
 <section class="process section" aria-labelledby="process-title">
@@ -29,8 +29,8 @@ const base = import.meta.env.BASE_URL;
           <p class="body">We make sure your website is up to date, secure and running smoothly after launch.</p>
         </div>
         <div>
-          <a class="btn btn--light" href={`${base}#services`}>
-            <span class="btn__label"><span>Explore Website Care</span><span aria-hidden="true">Explore Website Care</span></span>
+          <a class="btn btn--light" href={site.careMail}>
+            <span class="btn__label"><span>Subscribe to Website Care</span><span aria-hidden="true">Subscribe to Website Care</span></span>
           </a>
         </div>
       </li>

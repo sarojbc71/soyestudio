@@ -20,9 +20,8 @@ const socials = site.socials.filter((s) => s.url);
       <div class="container contact__inner">
         <div class="contact__info">
           <div class="contact__intro">
-            <p class="label" data-hero-fade>Get in touch</p>
-            <h1 id="contact-title" class="h1" data-split data-hero-title>Let’s talk about your website.</h1>
-            <p class="large" data-hero-fade>Tell us what you need and we’ll get back to you by email. Prefer to talk? <a class="contact__inline" data-booking="Contact page intro link" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute call.</a></p>
+            <h1 id="contact-title" class="h1" data-split data-hero-title>Schedule a discovery call with our team</h1>
+            <p class="large" data-hero-fade>Tell us what you need and we’ll get back to you by email. Prefer to talk? <a class="contact__inline" data-booking="Contact page intro link" href={site.booking} target="_blank" rel="noopener">Book a discovery call.</a></p>
           </div>
           <div class="contact__links" data-hero-fade>
             <p class="label contact__reach">Reach out to us</p>
@@ -95,7 +94,7 @@ const socials = site.socials.filter((s) => s.url);
               <p class="body">We’ll reply by email within 24 hours. While you wait, you can take a look at our projects.</p>
             </div>
             <a class="btn" href={`${import.meta.env.BASE_URL}work/`}>
-              <span class="btn__label"><span>See our work</span><span aria-hidden="true">See our work</span></span>
+              <span class="btn__label"><span>View all projects</span><span aria-hidden="true">View all projects</span></span>
             </a>
           </div>
         </div>
@@ -207,7 +206,7 @@ const socials = site.socials.filter((s) => s.url);
   @media (min-width: 560px) { .cform__row { grid-template-columns: 1fr 1fr; gap: 16px; } }
   .field { display: grid; gap: 8px; }
   .field__label { color: var(--ink); }
-  .field__label span { color: var(--brand); margin-left: 2px; }
+  .field__label span { color: #d42828; margin-left: 2px; }
   .field__input {
     width: 100%; min-height: 55px; padding: 14px 16px;
     border: 1px solid var(--line); border-radius: 8px; background: var(--card);

@@ -44,7 +44,7 @@ const schema = [
     <div class="cs">
       <div class="container cs__inner">
         <header class="cshead">
-          <h1 class="h1 cshead__title" data-split data-hero-title>Explore our case studies</h1>
+          <h1 class="h2 cshead__title" data-split data-hero-title>Read our case studies</h1>
           <p class="large" data-hero-fade>The full story behind selected projects: the problem we were asked to solve, how we worked and the decisions in between.</p>
         </header>
 
@@ -58,7 +58,7 @@ const schema = [
                 </ul>
                 <h2 class="h3"><a class="item__link" href={`${base}case-studies/${c.slug}/`}>{c.title}</a></h2>
                 <p class="body item__desc">{c.card}</p>
-                <span class="label item__cta" aria-hidden="true">Read case study <Icon name="arrow-right" size={16} /></span>
+                <span class="label item__cta" aria-hidden="true">Read case study <Icon name="arrow" size={20} /></span>
               </div>
             </li>
           ))}
@@ -78,7 +78,6 @@ const schema = [
   .cshead { display: grid; gap: 20px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
   @media (min-width: 768px) {
     .cshead { grid-template-columns: minmax(0, 1fr) minmax(0, 490px); align-items: end; gap: 30px; }
-    .cshead__title { max-width: 9em; }
   }
   .grid { display: grid; gap: 48px; }
   @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; } }

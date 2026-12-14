@@ -73,7 +73,7 @@ const schema = [
             <p class="large">{post.lead}</p>
             <p class="post__meta">
               <span class="tag">{post.topic}</span>
-              <span><time datetime={post.date}>{formatDate(post.date)}</time> · {post.mins} min read</span>
+              <span class="dash-meta"><time datetime={post.date}>{formatDate(post.date)}</time> <i aria-hidden="true"></i> {post.mins} min read</span>
             </p>
           </div>
         </header>
