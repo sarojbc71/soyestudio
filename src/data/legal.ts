@@ -9,7 +9,11 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-const email = '<a href="mailto:info@soyestudio.com">info@soyestudio.com</a>';
+// Email links open with a subject that says what the message is about.
+const mail = (subject: string) =>
+  `<a href="mailto:info@soyestudio.com?subject=${encodeURIComponent(subject)}">info@soyestudio.com</a>`;
+const email = mail('Question about my data');
+const termsEmail = mail('Question about your terms');
 
 export const privacy: LegalDoc = {
   title: 'Privacy policy',
@@ -242,7 +246,7 @@ export const terms: LegalDoc = {
       title: 'Law, changes and contact',
       short: 'These terms follow the laws of Nepal. If something goes wrong, we talk it through first.',
       body: `<p>These terms are governed by the laws of Nepal. If a disagreement comes up, we will always try to resolve it together first, before any formal process.</p>
-<p>We may update these terms, including at a client’s request. The “Last updated” date at the top shows when they last changed. Questions? Email ${email}.</p>`,
+<p>We may update these terms, including at a client’s request. The “Last updated” date at the top shows when they last changed. Questions? Email ${termsEmail}.</p>`,
     },
   ],
 };
