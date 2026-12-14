@@ -5,12 +5,6 @@ import caseFunkpiloten from '../assets/work/case-funkpiloten.jpg';
 import caseFabumin from '../assets/work/case-fabumin.jpg';
 import caseLogan from '../assets/work/case-logan-school.jpg';
 import caseBsy from '../assets/work/case-bsy-law.jpg';
-import imgLogan from '../assets/work/the-logan-school.jpg';
-import imgBaba from '../assets/work/baba-seo.jpg';
-import imgBsy from '../assets/work/bsy-law.jpg';
-import imgZynetic from '../assets/work/zynetic.jpg';
-import imgFunk from '../assets/work/funkpiloten.jpg';
-import imgTemo from '../assets/work/temo-portfolio.jpg';
 import avSandrod from '../assets/avatars/sandrod-zot.jpg';
 import avKiki from '../assets/avatars/akhieli-kiki.jpg';
 import avBobby from '../assets/avatars/bobby-sng.jpg';
@@ -128,14 +122,16 @@ export const logos = [
   { name: 'BSY Law', file: 'bsy.svg', w: 87, h: 39 },
 ];
 
-export type Project = { title: string; tags: string; image: ImageMetadata; alt: string; url?: string };
-export const projects: Project[] = [
-  { title: 'The Logan School', tags: 'Web redesign', image: imgLogan, alt: 'The Logan School home page: Cultivating the curiosities of gifted children', url: 'https://www.theloganschool.org/' },
-  { title: 'BABA SEO', tags: 'Figma to Webflow', image: imgBaba, alt: 'BABA SEO website hero: Transform your SEO into a revenue engine', url: 'https://www.baba-seo.com/' },
-  { title: 'BSY Law', tags: 'Branding, web design', image: imgBsy, alt: 'BSY Law diamond logo over a Frankfurt building', url: 'https://www.bsy-law.de/' },
-  { title: 'Zynetic', tags: 'Figma to Webflow', image: imgZynetic, alt: 'Zynetic EV charging website on a tablet', url: 'https://www.zynetic.co/' },
-  { title: 'Funkpiloten', tags: 'Web design', image: imgFunk, alt: 'Funkpiloten courier website on a laptop', url: 'https://die-funkpiloten.webflow.io/' },
-  { title: 'Temo portfolio', tags: 'Webflow template', image: imgTemo, alt: 'Portfolio home page for Temo, a product designer', url: 'https://mosulaa.com/' },
+// Home page "Featured work": which projects to show, in order. Images, alt text and links come
+// from src/data/projects.ts; title and tags here are as written in the Figma section.
+export type FeaturedProject = { slug: string; title: string; tags: string };
+export const featuredProjects: FeaturedProject[] = [
+  { slug: 'the-logan-school', title: 'The Logan School', tags: 'Website design' },
+  { slug: 'amadeus', title: 'Amadeus.ch', tags: 'Webflow migration, Website care' },
+  { slug: 'baba-seo', title: 'BABA SEO', tags: 'Figma to Webflow' },
+  { slug: 'zynetic', title: 'Zynetic', tags: 'Figma to Webflow' },
+  { slug: 'drovers-vet-hospital', title: 'Drovers Vet Hospital', tags: 'Figma to Webflow' },
+  { slug: 'die-funkpiloten', title: 'Funkpiloten', tags: 'Website design' },
 ];
 
 export const reasons = [
