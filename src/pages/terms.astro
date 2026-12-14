@@ -4,8 +4,9 @@ import Header from '../components/Header.astro';
 import LegalPage from '../components/LegalPage.astro';
 import Footer from '../components/Footer.astro';
 import { terms } from '../data/legal';
+import { breadcrumb } from '../data/site';
 ---
-<Base title="Terms & Conditions | Soye Studio" description="The terms for working with Soye Studio: payments, timelines, revisions, ownership, support, cancellations and more.">
+<Base title="Terms & Conditions | Soye Studio" description="The terms for working with Soye Studio: payments, timelines, revisions, ownership, support, cancellations and more." schema={[breadcrumb('Terms & Conditions', '/terms/')]}>
   <Header />
   <main id="main">
     <LegalPage doc={terms} />

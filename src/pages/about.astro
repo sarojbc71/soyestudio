@@ -8,7 +8,7 @@ import Process from '../components/about/Process.astro';
 import Reviews from '../components/Reviews.astro';
 import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
-import { site, team } from '../data/site';
+import { site, team, breadcrumb } from '../data/site';
 
 const url = `${site.url}/about/`;
 const aboutPage = {
@@ -26,7 +26,7 @@ const aboutPage = {
 <Base
   title="About Soye Studio | Webflow design and development team"
   description="Soye Studio is a small Webflow team in Nepal. 6+ years of designing, building and caring for fast, accessible websites for businesses in 15+ countries."
-  schema={[aboutPage]}
+  schema={[aboutPage, breadcrumb('About', '/about/')]}
 >
   <Header />
   <main id="main">

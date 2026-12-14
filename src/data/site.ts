@@ -45,6 +45,15 @@ export const site = {
   careMail: `mailto:info@soyestudio.com?subject=${encodeURIComponent('Website Care plan enquiry')}`,
 };
 
+/** BreadcrumbList schema for a page one level below Home. */
+export const breadcrumb = (name: string, path: string) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name, item: `${site.url}${path}` },
+  ],
+});
+
 export type Link = { label: string; url?: string };
 
 // Paths starting with / are pages (Header adds the base path); # links glide to a section on

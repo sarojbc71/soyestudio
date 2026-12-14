@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, breadcrumb } from '../data/site';
 
 const url = `${site.url}/contact/`;
 const contactPage = { '@type': 'ContactPage', '@id': `${url}#page`, url, name: 'Contact Soye Studio', about: { '@id': `${site.url}/#studio` } };
@@ -11,8 +11,8 @@ const socials = site.socials.filter((s) => s.url);
 ---
 <Base
   title="Contact Soye Studio | Talk to us about your website"
-  description="Tell us about your website project or book a free 30-minute call. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu."
-  schema={[contactPage]}
+  description="Tell us about your website project or book a discovery call. Email info@soyestudio.com or call +977 984 644 7070. Based in Kathmandu."
+  schema={[contactPage, breadcrumb('Get in touch', '/contact/')]}
 >
   <Header />
   <main id="main">

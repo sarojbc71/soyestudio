@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
-import { site, plans, care, faqs } from '../data/site';
+import { site, plans, care, faqs, breadcrumb } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
 const url = `${site.url}/pricing/`;
@@ -28,7 +28,7 @@ const faqPage = {
 <Base
   title="Pricing | Webflow website packages from $949 · Soye Studio"
   description="Fixed prices for Webflow websites: landing pages from $949, business websites from $3,499 and online stores from $6,499. Website Care from $125 a month."
-  schema={[offers, faqPage]}
+  schema={[offers, faqPage, breadcrumb('Pricing', '/pricing/')]}
 >
   <Header />
   <main id="main">
