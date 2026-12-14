@@ -4,13 +4,10 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 // Open Doodles by Pablo Stanley (CC0), recoloured to the brand ink and teal.
 import doodle from '../assets/404/unboxing.svg';
-import { site } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// Only link to the work page once the site has one.
-const work = site.allProjects ? base + site.allProjects.replace(/^\//, '') : undefined;
 ---
-<Base instant noindex title="Page not found | Soye Studio" description="This page doesn’t exist. Head back to the Soye Studio home page or see our work.">
+<Base instant noindex title="Page not found | Soye Studio" description="This page doesn’t exist. Head back to the Soye Studio home page or read our case studies.">
   <Header />
   <main id="main" class="nf">
     <div class="container nf__inner">
@@ -24,7 +21,7 @@ const work = site.allProjects ? base + site.allProjects.replace(/^\//, '') : und
         <a class="btn" href={base}>
           <span class="btn__label"><span>Back to home</span><span aria-hidden="true">Back to home</span></span>
         </a>
-        {work && <a class="label nf__link" href={work}>View all work</a>}
+        <a class="label nf__link" href={`${base}case-studies/`}>View all case studies</a>
       </div>
     </div>
   </main>
