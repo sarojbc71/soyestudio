@@ -243,22 +243,22 @@ export const steps = [
 ];
 
 /* ---------- Pricing and contact ---------- */
-export type Plan = { tier: string; name: string; text: string; price: string; time: string; features: string[]; featured?: boolean };
+export type Plan = { name: string; text: string; price: string; time: string; features: string[]; featured?: boolean };
 export const plans: Plan[] = [
   {
-    tier: 'Starter', name: 'Landing page', price: '$949', time: 'Ready in 7 days',
+    name: 'Landing page', price: '$949', time: 'Ready in 7 days',
     text: 'One focused page to launch a product, test an idea or start collecting leads.',
     features: ['1 custom page, designed in Figma', 'Responsive on every device', 'Contact form for leads capture', 'Accessibility checked against WCAG', 'Hosting and domain set up', 'Video guide to edit your page', '14 days free post launch support'],
   },
   {
-    tier: 'Business', name: 'Business website', price: '$3,499', time: 'Ready in 21 days', featured: true,
+    name: 'Business website', price: '$3,499', time: 'Ready in 21 days', featured: true,
     text: 'A complete website your team can update, built to be found on Google.',
-    features: ['Everything in Starter', 'Up to 7 custom pages', 'CMS for your blog, projects or news', 'SEO and speed optimization', 'GSAP and Webflow interactions', 'Clean Client-First build that’s easy to edit'],
+    features: ['Everything in Landing page', 'Up to 7 custom pages', 'CMS for your blog, projects or news', 'SEO and speed optimization', 'GSAP and Webflow interactions', 'Clean Client-First build that’s easy to edit'],
   },
   {
-    tier: 'Premium', name: 'Ecommerce', price: '$6,499', time: 'Ready in 45 days',
+    name: 'Ecommerce', price: '$6,499', time: 'Ready in 45 days',
     text: 'An online store that’s easy to shop and easy to run.',
-    features: ['Everything in Business', 'Webflow Ecommerce store setup', 'Custom product, cart and checkout pages', 'Payments, checkout and mailing integration', 'Inventory setup and product filtering', 'Store management training', '30 days free post launch support'],
+    features: ['Everything in Business website', 'Webflow Ecommerce store setup', 'Custom product, cart and checkout pages', 'Payments, checkout and mailing integration', 'Inventory setup and product filtering', 'Store management training', '30 days free post launch support'],
   },
 ];
 

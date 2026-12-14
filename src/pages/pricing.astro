@@ -45,7 +45,6 @@ const faqPage = {
           {plans.map((p) => (
             <li class:list={['plan', { 'plan--featured on-dark': p.featured }]}>
               <div class="plan__top">
-                <p class="label plan__tier">{p.tier}</p>
                 <h2 class="h3 plan__name">{p.name}</h2>
                 <p class="body plan__text">{p.text}</p>
               </div>
@@ -67,7 +66,6 @@ const faqPage = {
 
         <div class="care" data-reveal>
           <div class="care__text">
-            <p class="label">Website Care</p>
             <h2 class="h2">Keep your site fast, safe and up to date</h2>
           </div>
           <ul class="checks care__list">
@@ -126,7 +124,7 @@ const faqPage = {
 
   /* The featured plan sits on the brand colour. */
   .plan--featured { background: var(--brand); color: var(--white); }
-  .plan--featured .plan__tier, .plan--featured .plan__label { color: var(--white); }
+  .plan--featured .plan__label { color: var(--white); }
   .plan--featured .plan__name, .plan--featured .plan__price .h2, .plan--featured .checks li { color: var(--white); }
   .plan--featured .plan__text, .plan--featured .plan__time { color: rgb(255 255 255 / 0.85); }
   .plan--featured .plan__included { border-top-color: rgb(255 255 255 / 0.25); }
