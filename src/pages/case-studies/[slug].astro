@@ -95,8 +95,10 @@ const sizes = '(min-width: 944px) 864px, calc(100vw - 40px)';
         </div>
 
         <figure class="quote" data-reveal>
-          <Icon name="quote" size={28} class="quote__icon" />
-          <blockquote class="quote__text"><p>“{c.quote.text}”</p></blockquote>
+          <div class="quote__body">
+            <Icon name="quote" size={30} class="quote__icon" />
+            <blockquote class="quote__text"><p>“{c.quote.text}”</p></blockquote>
+          </div>
           <figcaption class="quote__by">
             <Image class="quote__avatar" src={caseImage(c.quote.avatar)} alt="" width={48} height={48} densities={[1, 2]} format="avif" />
             <span><span class="quote__name">{c.quote.name}</span><span class="quote__role">{c.quote.role}</span></span>
@@ -148,15 +150,20 @@ const sizes = '(min-width: 944px) 864px, calc(100vw - 40px)';
   .prose figure :global(img) { width: 100%; height: auto; }
   .prose figcaption { font-size: var(--body); text-align: center; color: var(--ink-3); }
 
-  .quote { display: grid; gap: 32px; padding: 28px 24px; border-radius: var(--r-card); background: var(--frost); }
-  @media (min-width: 768px) { .quote { padding: 40px; } }
-  .quote :global(.quote__icon) { color: var(--brand); opacity: 0.22; }
-  .quote__text { font-size: var(--h3); font-weight: 500; line-height: 1.25; letter-spacing: var(--tracking); color: var(--ink); }
-  .quote__by { display: flex; align-items: center; gap: 16px; font-size: var(--body); line-height: 1.55; }
-  .quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  /* Testimonial card from the design: Mobile / Tablet / Desktop. */
+  .quote { display: grid; gap: 30px; padding: 28px 24px; border-radius: var(--r-card); background: var(--card); }
+  .quote__body { display: grid; gap: 8px; justify-items: start; }
+  @media (min-width: 768px) { .quote { padding: 40px; } .quote__body { gap: 12px; } }
+  @media (min-width: 1024px) { .quote { gap: 32px; } .quote__body { gap: 16px; } }
+  .quote :global(.quote__icon) { width: 30px; height: 30px; color: var(--brand); opacity: 0.2; }
+  .quote__text { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: var(--tracking); color: var(--ink); }
+  @media (min-width: 768px) { .quote__text { font-size: var(--h3); } }
+  .quote__by { display: flex; align-items: center; gap: 16px; }
+  .quote__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  @media (min-width: 1024px) { .quote__avatar { width: 48px; height: 48px; } }
   .quote__name, .quote__role { display: block; }
-  .quote__name { color: var(--ink); }
-  .quote__role { color: var(--ink-3); }
+  .quote__name { font-size: var(--label); font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .quote__role { margin-top: 2px; font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: var(--ink-3); }
 
   .pn { display: grid; gap: 16px; }
   @media (min-width: 768px) { .pn { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
