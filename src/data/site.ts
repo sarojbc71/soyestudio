@@ -127,7 +127,7 @@ export const logos = [
 export type FeaturedProject = { slug: string; title: string; tags: string };
 export const featuredProjects: FeaturedProject[] = [
   { slug: 'the-logan-school', title: 'The Logan School', tags: 'Website design' },
-  { slug: 'amadeus', title: 'Amadeus.ch', tags: 'Webflow migration, Website care' },
+  { slug: 'amadeus', title: 'Amadeus.ch', tags: 'Website design, Website care' },
   { slug: 'baba-seo', title: 'BABA SEO', tags: 'Figma to Webflow' },
   { slug: 'zynetic', title: 'Zynetic', tags: 'Figma to Webflow' },
   { slug: 'drovers-vet-hospital', title: 'Drovers Vet Hospital', tags: 'Figma to Webflow' },
