@@ -105,8 +105,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
   @media (min-width: 768px) { .case__media :global(img) { aspect-ratio: 720 / 437; } }
   @media (min-width: 1024px) { .case__media :global(img) { aspect-ratio: 1100 / 664; } }
-  .case__caption { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--ink); }
-  @media (min-width: 768px) { .case__caption { font-size: 18px; line-height: 1.5; letter-spacing: -0.01em; } }
-  @media (min-width: 1024px) { .case__caption { margin-top: 24px; max-width: 800px; font-size: 20px; line-height: 1.5; letter-spacing: -0.01em; color: #231f20; } }
+  .case__caption { margin-top: 14px; font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: var(--ink); }
+  @media (min-width: 768px) { .case__caption { font-size: var(--large); line-height: 1.5; } }
+  @media (min-width: 1024px) { .case__caption { margin-top: 24px; max-width: 800px; color: #231f20; } }
 
 </style>

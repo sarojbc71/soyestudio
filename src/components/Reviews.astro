@@ -122,7 +122,7 @@ import { reviews } from '../data/site';
   .review:not(:first-of-type) { visibility: hidden; }
   .review__body { display: grid; gap: 8px; align-content: start; flex: 1; }
   .review :global(.review__quote-icon) { color: var(--brand); opacity: 0.22; }
-  .review__quote { font-size: var(--large); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+  .review__quote { font-size: var(--large); line-height: 1.5; letter-spacing: var(--tracking); color: var(--ink); }
   .review__person { display: flex; align-items: center; gap: 12px; }
   .review__person :global(.review__avatar) { flex: none; width: 44px; height: 44px; border-radius: 22px; object-fit: cover; }
   .review__initials { display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: var(--label); font-weight: 500; line-height: 1.4; }

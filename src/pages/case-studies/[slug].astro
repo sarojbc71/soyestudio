@@ -137,13 +137,12 @@ const sizes = '(min-width: 944px) 864px, calc(100vw - 40px)';
   .study__hero { width: 100%; height: auto; aspect-ratio: 864 / 522; object-fit: cover; }
   .rule { margin: 0; border: 0; border-top: 1px solid var(--line); }
 
-  .prose { font-size: var(--large); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
+  .prose { font-size: var(--large); line-height: 1.5; letter-spacing: var(--tracking); color: var(--ink-2); }
   .prose > * + * { margin-top: 20px; }
   .prose > :first-child { margin-top: 0; }
-  /* Body headings: 24px on phones, 26px on tablets, 30px on desktop. */
-  .prose h2 { font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); margin-top: 48px; }
-  @media (min-width: 768px) { .prose h2 { font-size: 26px; } }
-  @media (min-width: 1024px) { .prose h2 { font-size: 30px; margin-top: 64px; } }
+  /* Article headings use the Blog heading style: 26px on phones, 28px on tablets, 30px on desktop. */
+  .prose h2 { font-size: var(--blog-h); font-weight: 500; line-height: 1.2; letter-spacing: var(--tracking); color: var(--ink); margin-top: 48px; }
+  @media (min-width: 1024px) { .prose h2 { margin-top: 64px; } }
   .prose h2 + * { margin-top: 16px; }
   .prose figure { margin-top: 40px; margin-bottom: 20px; display: grid; gap: 12px; }
   .prose figure :global(img) { width: 100%; height: auto; }
@@ -152,7 +151,7 @@ const sizes = '(min-width: 944px) 864px, calc(100vw - 40px)';
   .quote { display: grid; gap: 32px; padding: 28px 24px; border-radius: var(--r-card); background: var(--frost); }
   @media (min-width: 768px) { .quote { padding: 40px; } }
   .quote :global(.quote__icon) { color: var(--brand); opacity: 0.22; }
-  .quote__text { font-size: var(--h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); }
+  .quote__text { font-size: var(--h3); font-weight: 500; line-height: 1.25; letter-spacing: var(--tracking); color: var(--ink); }
   .quote__by { display: flex; align-items: center; gap: 16px; font-size: var(--body); line-height: 1.55; }
   .quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
   .quote__name, .quote__role { display: block; }
