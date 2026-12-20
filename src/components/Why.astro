@@ -43,7 +43,8 @@ import { reasons } from '../data/site';
     position: relative;
     display: flex; flex-direction: column;
     padding: 24px; border-radius: var(--r-card);
-    background: var(--card);
+    background: var(--frost);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
   @media (min-width: 1024px) { .reason { min-height: 356px; } }
   .reason__icon {
