@@ -170,7 +170,7 @@ export const reasons = [
   {
     icon: 'buoy',
     title: 'Support after launch',
-    text: 'We provide video guides to show you how to edit and publish, plus 14 days of free support after launch.',
+    text: 'We provide video guides to show you how to edit and publish, plus 14 days of free support even after launch.',
     tags: 'Video guides, 14 days of support',
   },
 ];

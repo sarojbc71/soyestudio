@@ -32,7 +32,7 @@ import { reasons } from '../data/site';
   /* Spacing from the design. Cards: 1 column on phones, 2 on tablets, 4 on desktop. */
   .why__head { display: grid; gap: 16px; }
   @media (min-width: 1024px) {
-    .why__head { grid-template-columns: minmax(0, 620px) minmax(0, 411px); justify-content: space-between; align-items: end; gap: 40px; }
+    .why__head { grid-template-columns: minmax(0, 416px) minmax(0, 400px); justify-content: space-between; align-items: start; gap: 40px; }
   }
 
   .why__grid { display: grid; gap: 16px; margin-top: 32px; }
@@ -43,8 +43,7 @@ import { reasons } from '../data/site';
     position: relative;
     display: flex; flex-direction: column;
     padding: 24px; border-radius: var(--r-card);
-    background: var(--frost);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: var(--card);
   }
   @media (min-width: 1024px) { .reason { min-height: 356px; } }
   .reason__icon {
