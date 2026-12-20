@@ -21,7 +21,7 @@ export const projects: Project[] = [
   { slug: 'bsy', title: 'BSY Rechtsanwälte PartG mbB', url: 'https://www.bsy-law.de/', tags: ['Website design'],
     desc: 'Brand identity, website design and Webflow development for a German law firm, in one process.',
     alt: 'BSY brand mark in front of a historic building in Frankfurt' },
-  { slug: 'die-funkpiloten', title: 'Die Funkpiloten', url: 'https://die-funkpiloten.webflow.io/', tags: ['Website design'],
+  { slug: 'die-funkpiloten', title: 'Die Funkpiloten', url: 'https://funkpiloten.de/', tags: ['Website design'],
     desc: 'An outdated courier website rebuilt in Webflow to be modern, accessible and easy to use.',
     alt: 'Die Funkpiloten website on a laptop: Built in Hamburg. Trusted worldwide.' },
   { slug: 'fabumin', title: 'Fabumin', url: 'https://www.fabumin.com/', tags: ['Landing page'],
