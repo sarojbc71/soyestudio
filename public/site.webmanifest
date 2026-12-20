@@ -2,8 +2,9 @@
   "name": "Soye Studio",
   "short_name": "Soye Studio",
   "icons": [
-    { "src": "webclip.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+    { "src": "favicon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "favicon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "webclip.svg", "type": "image/svg+xml", "sizes": "any" }
   ],
   "theme_color": "#0f5257",
   "background_color": "#c3d7e5",
