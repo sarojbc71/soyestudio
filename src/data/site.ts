@@ -19,9 +19,9 @@ import teamSunil from '../assets/about/sunil-pandey.jpg';
 export const site = {
   name: 'Soye Studio',
   url: 'https://soyestudio.com',
-  title: 'Soye Studio · Webflow design and development studio',
+  title: 'Webflow Design and Development Studio | Soye Studio',
   description:
-    'Soye Studio designs and builds Webflow websites that load fast, are easy to find on Google and simple to edit. 50+ projects in 15+ countries.',
+    'Soye Studio is a Webflow design and development studio. We build fast, SEO-ready Webflow websites that are easy to edit. 50+ projects in 15+ countries.',
   email: 'info@soyestudio.com',
   phone: '+9779846447070',
   phoneLabel: '+977 984 644 7070',
