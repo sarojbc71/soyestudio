@@ -9,7 +9,7 @@ import { site } from '../../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = `${site.url}/blog/`;
 const topics = [...new Set(posts.map((p) => p.topic))];
-const filters = [{ name: 'All', count: posts.length }, ...['Webflow', 'Design', 'Accessibility', 'SEO & speed']
+const filters = [{ name: 'All', count: posts.length }, ...['Webflow', 'Design', 'Accessibility', 'SEO']
   .filter((t) => topics.includes(t))
   .map((t) => ({ name: t, count: posts.filter((p) => p.topic === t).length }))];
 
