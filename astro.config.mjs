@@ -10,7 +10,8 @@ export default defineConfig({
   site: 'https://soyestudio.com',
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // Legal pages stay out of search results and the sitemap.
+  integrations: [sitemap({ filter: (page) => !/\/(terms|privacy-policy)\/$/.test(page) })],
   build: { inlineStylesheets: 'auto' },
   image: { responsiveStyles: true },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
