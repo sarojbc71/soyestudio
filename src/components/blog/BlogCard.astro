@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .card__img { width: 100%; aspect-ratio: 437 / 240; object-fit: cover; }
   .card__text { display: grid; gap: 12px; align-content: start; padding: 24px; }
   .card__meta { font-size: var(--label); font-weight: 500; line-height: 1.4; color: var(--brand); }
-  .card__tag { position: absolute; top: 16px; right: 16px; }
+  .card__tag { position: absolute; top: 16px; right: 16px; padding: 5px 10px; background: var(--card); font-size: 12px; line-height: 1.2; }
   /* The whole card is one link; the title carries it for screen readers. */
   .card__link { transition: color 0.3s; }
   .card__link::after { content: ''; position: absolute; inset: 0; }
