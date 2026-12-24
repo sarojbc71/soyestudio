@@ -13,7 +13,7 @@ import avFelix from '../assets/avatars/felix-meier.jpg';
 import avJFloyd from '../assets/avatars/janelle-floyd.jpg';
 import teamSaroj from '../assets/about/saroj-budhathoki.jpg';
 import teamPrakash from '../assets/about/prakash-timilshina.jpg';
-import teamAunupama from '../assets/about/aunupama-maharjan.jpg';
+import teamAnupama from '../assets/about/anupama-maharjan.jpg';
 import teamSunil from '../assets/about/sunil-pandey.jpg';
 
 export const site = {
@@ -239,7 +239,7 @@ export type Member = { name: string; role: string; photo: ImageMetadata };
 export const team: Member[] = [
   { name: 'Saroj Budhathoki', role: 'UX Design & Webflow developer', photo: teamSaroj },
   { name: 'Prakash Timilshina', role: 'Backend Developer, Devops', photo: teamPrakash },
-  { name: 'Aunupama Maharjan', role: 'Content writer and SEO', photo: teamAunupama },
+  { name: 'Anupama Maharjan', role: 'Content writer and SEO', photo: teamAnupama },
   { name: 'Sunil Pandey', role: 'Frontend Development, Devops', photo: teamSunil },
 ];
 
