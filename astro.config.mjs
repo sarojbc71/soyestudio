@@ -12,7 +12,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // Legal pages stay out of search results and the sitemap.
   integrations: [sitemap({ filter: (page) => !/\/(terms|privacy-policy)\/$/.test(page) })],
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
   image: { responsiveStyles: true },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
 });

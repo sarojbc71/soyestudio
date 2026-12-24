@@ -80,14 +80,14 @@ const sizes = '(min-width: 944px) 864px, calc(100vw - 40px)';
           </div>
         </header>
         <!-- The largest paint on the page: loaded eagerly, never animated in. -->
-        <Image class="study__hero" src={hero} alt={c.heroAlt} widths={[480, 768, 1024, 1280, 1728]} sizes={sizes} format="avif" quality={72} loading="eager" fetchpriority="high" />
+        <Image class="study__hero" src={hero} alt={c.heroAlt} widths={[480, 660, 768, 1024, 1280, 1728]} sizes={sizes} format="avif" quality={72} loading="eager" fetchpriority="high" />
         <hr class="rule" />
         <div class="prose">
           {c.blocks.map((b) =>
             b.h2 ? <h2>{b.h2}</h2> :
             b.p ? <p>{b.p}</p> : (
               <figure>
-                <Image src={caseImage(b.img!)} alt={b.alt!} widths={[480, 768, 1024, 1280, 1728]} sizes={sizes} format="avif" quality={72} />
+                <Image src={caseImage(b.img!)} alt={b.alt!} widths={[480, 660, 768, 1024, 1280, 1728]} sizes={sizes} format="avif" quality={72} />
                 {b.caption && <figcaption>{b.caption}</figcaption>}
               </figure>
             )

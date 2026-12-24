@@ -13,7 +13,7 @@
   --line: var(--border-subtle);
   --ink: #111316;
   --ink-2: rgb(17 19 22 / 0.65);
-  --ink-3: rgb(17 19 22 / 0.55); /* muted, kept at 4.5:1 on the page blue */
+  --ink-3: rgb(17 19 22 / 0.64); /* muted, at least 4.5:1 on the page blue */
   --white: #fff;
   --brand: #0f5257;
   --brand-2: #0b3f43;

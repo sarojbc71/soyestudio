@@ -12,7 +12,7 @@ const link = (href: string) => {
 ---
 <header class="header" data-header>
   <div class="header__bar container">
-    <a class="wordmark" href={base} aria-label="Soye Studio, home">soyestudio<span>.</span></a>
+    <a class="wordmark" href={base}>soyestudio<span>.</span><span class="sr-only"> home</span></a>
     <nav class="header__nav" aria-label="Main">
       <ul>
         {nav.map((l) => <li>{l.href ? <a class="nav-link" {...link(l.href)}>{l.label}</a> : <a class="nav-link">{l.label}</a>}</li>)}

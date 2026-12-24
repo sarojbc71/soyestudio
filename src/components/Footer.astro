@@ -17,7 +17,7 @@ const attrs = (l: Link) => {
 <footer class="footer on-dark" id="get-in-touch" aria-labelledby="footer-title">
   <div class="container footer__inner">
     <div class="footer__top">
-      <p id="footer-title" class="h2 footer__statement" data-split>Fast, accessible websites, made for real people.</p>
+      <h2 id="footer-title" class="h2 footer__statement" data-split>Fast, accessible websites, made for real people.</h2>
       <nav class="footer__cols" aria-label="Footer">
         {cols.map((c) => (
           <div class="footer__col">
@@ -68,7 +68,7 @@ const attrs = (l: Link) => {
   .footer__top { display: grid; gap: 40px; }
   .footer__statement { color: var(--white); }
   .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .footer__head { font-size: var(--label); font-weight: 500; line-height: 1.4; color: rgb(255 255 255 / 0.6); margin-bottom: 12px; }
+  .footer__head { font-size: var(--label); font-weight: 500; line-height: 1.4; color: rgb(255 255 255 / 0.66); margin-bottom: 12px; }
   .footer__col ul { display: grid; gap: 12px; }
   .footer__col li { font-size: var(--body); line-height: 1.55; }
   .footer__col a { position: relative; }
@@ -91,7 +91,7 @@ const attrs = (l: Link) => {
   @media (min-width: 1024px) {
     .footer__inner { gap: 80px; padding: 80px 67px 48px; }
     .footer__top { grid-template-columns: minmax(0, 515px) auto; justify-content: space-between; }
-    .footer__head { color: rgb(255 255 255 / 0.45); margin-bottom: 16px; }
+    .footer__head { margin-bottom: 16px; }
     .footer__cols { gap: 107px; }
     .footer__bottom { gap: 0; }
     .footer__legal { margin-top: 0; padding-top: 21px; color: rgb(255 255 255 / 0.55); }

@@ -71,7 +71,7 @@ const schema = [
           <ul class="grid">
             {projects.map((p, i) => (
               <li class="item" data-tags={p.tags.map(tagSlug).join(' ')}>
-                <Image class="item__img" src={projectImage(p.slug)} alt={p.alt} widths={[440, 660, 880]} sizes="(min-width: 1024px) calc((100vw - 120px) / 3), (min-width: 768px) calc(50vw - 36px), 100vw" format="avif" quality={70} loading={i < 3 ? 'eager' : 'lazy'} />
+                <Image class="item__img" src={projectImage(p.slug)} alt={p.alt} widths={[440, 660, 760, 880]} sizes="(min-width: 1024px) calc((100vw - 120px) / 3), (min-width: 768px) calc(50vw - 36px), 100vw" format="avif" quality={70} loading={i < 3 ? 'eager' : 'lazy'} />
                 <div class="item__text">
                   <ul class="tags" aria-label="Services">
                     {p.tags.map((t) => <li class="tag">{t}</li>)}
@@ -136,7 +136,7 @@ const schema = [
     background: var(--brand-soft); color: var(--brand); font: inherit; font-size: 14px; line-height: 1.3; cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
   }
-  .chip__count { font-size: 10px; line-height: 1; color: var(--ink-3); transition: color 0.3s; }
+  .chip__count { font-size: 10px; line-height: 1; color: var(--ink-2); transition: color 0.3s; }
   .chip:hover { background: rgb(15 82 87 / 0.14); }
   .chip[aria-pressed='true'] { background: var(--brand); color: var(--white); }
   .chip[aria-pressed='true'] .chip__count { color: rgb(255 255 255 / 0.75); }
