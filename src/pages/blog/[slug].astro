@@ -78,12 +78,12 @@ const schema = [
           </div>
         </header>
         <!-- The largest paint on the page: loaded eagerly, never animated in. -->
-        <Image class="post__hero" src={hero} alt={post.alt} widths={[480, 768, 1024, 1280, 1600]} sizes="(min-width: 944px) 864px, calc(100vw - 40px)" format="avif" quality={72} loading="eager" fetchpriority="high" />
+        <Image class="post__hero" src={hero} alt={post.alt} widths={[480, 768, 1024, 1280, 1728]} sizes="(min-width: 944px) 864px, calc(100vw - 40px)" format="avif" quality={72} loading="eager" fetchpriority="high" />
         <hr class="post__rule" />
         <div class="prose">
           {post.blocks.map((b) => b.img ? (
             <figure>
-              <Image src={blogImage(b.img)} alt={b.alt!} widths={[480, 768, 1024, 1280, 1600]} sizes="(min-width: 944px) 864px, calc(100vw - 40px)" format="avif" quality={72} />
+              <Image src={blogImage(b.img)} alt={b.alt!} widths={[480, 768, 1024, 1280, 1728, 2592]} sizes="(min-width: 944px) 864px, calc(100vw - 40px)" format="avif" quality={78} />
               <figcaption>{b.caption}</figcaption>
             </figure>
           ) : (
@@ -109,10 +109,13 @@ const schema = [
   .crumbs a:hover { color: var(--ink); }
   .crumbs [aria-current] { color: var(--ink); }
   .post__intro { display: grid; gap: 24px; }
-  .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-2); }
-  .tag { padding: 4px 8px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-weight: 500; }
+  .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 14px; color: var(--ink-3); }
   .post__hero { width: 100%; aspect-ratio: 864 / 475; object-fit: cover; border-radius: 4px; }
   .prose :global(.post__cta) { margin-top: 32px; }
+  .prose :global(.post__box) { margin-top: 32px; padding: 24px; display: grid; gap: 20px; justify-items: start; border-radius: 8px; background: var(--card); }
+  .prose :global(.post__box > div) { display: grid; gap: 6px; }
+  .prose :global(.post__box-title) { font-size: var(--h3); font-weight: 500; line-height: 1.25; color: var(--ink); }
+  @media (min-width: 768px) { .prose :global(.post__box) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 28px 32px; } }
   .post__rule { margin: 0; border: 0; border-top: 1px solid var(--line); }
 
   .prose { font-size: var(--large); line-height: 1.5; letter-spacing: var(--tracking); color: var(--ink-2); }

@@ -1,13 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Cta from '../../components/Cta.astro';
 import Footer from '../../components/Footer.astro';
-import { posts, formatDate } from '../../data/blog';
+import BlogCard from '../../components/blog/BlogCard.astro';
+import { posts, featured, blogImage, formatDate } from '../../data/blog';
 import { site } from '../../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = `${site.url}/blog/`;
+const top = posts.find((p) => p.slug === featured.slug)!;
 const topics = [...new Set(posts.map((p) => p.topic))];
 const filters = [{ name: 'All', count: posts.length }, ...['Webflow', 'Design', 'Accessibility', 'SEO']
   .filter((t) => topics.includes(t))
@@ -39,38 +42,57 @@ const schema = [
 >
   <Header />
   <main id="main">
-    <div class="blog">
-      <div class="blog__col">
-        <header class="bhead">
-          <h1 class="h2 bhead__title" data-split data-hero-title>Explore our blogs</h1>
-          <p class="body" data-hero-fade>Practical guides on Webflow design, SEO, speed, accessibility and website care.</p>
-        </header>
+    <div class="blog container">
+      <header class="bhead">
+        <h1 class="h1 bhead__title" data-split data-hero-title>Explore our blogs</h1>
+        <p class="body" data-hero-fade>Practical guides on Webflow design, SEO, speed, accessibility and website care.</p>
+      </header>
 
-        <div class="filters" data-filters hidden>
-          <p class="filters__label" id="filter-label">Filter by category</p>
-          <div class="filters__row" role="group" aria-labelledby="filter-label">
-            {filters.map((f, i) => (
-              <button type="button" class="pill" data-filter={f.name} aria-pressed={i === 0 ? 'true' : 'false'}>{f.name} <sup>{f.count}</sup></button>
-            ))}
+      <!-- The largest paint on the page: loaded eagerly, never animated in. -->
+      <article class="feat">
+        <Image class="feat__img" src={blogImage(top.hero)} alt="" widths={[480, 768, 1024, 1360, 1600]} sizes="(min-width: 1440px) 1360px, calc(100vw - 40px)" format="avif" quality={72} loading="eager" fetchpriority="high" />
+        <div class="feat__text">
+          <div class="feat__main">
+            <p class="feat__meta">
+              <span class="tag tag--light">{top.topic}</span>
+              <span class="dash-meta"><time datetime={top.date}>{formatDate(top.date)}</time> <i aria-hidden="true"></i> {top.mins} min read</span>
+            </p>
+            <h2 class="feat__title"><a class="feat__link" href={`${base}blog/${top.slug}/`}>{top.title}</a></h2>
           </div>
-          <p class="sr-only" aria-live="polite" data-filter-status></p>
+          <p class="feat__desc">{featured.text}</p>
         </div>
+      </article>
 
-        <ul class="list">
+      <section class="posts" aria-label="All blogs">
+        <div class="tools" data-tools hidden>
+          <div class="tools__group">
+            <p class="tools__label" id="filter-label">Filter by category</p>
+            <div class="chips" role="group" aria-labelledby="filter-label">
+              {filters.map((f, i) => (
+                <button type="button" class="chip" data-filter={f.name} aria-pressed={i === 0 ? 'true' : 'false'}>{f.name} <sup>{f.count}</sup></button>
+              ))}
+            </div>
+          </div>
+          <div class="tools__group tools__sort">
+            <label class="tools__label" for="sort">Sort by</label>
+            <select id="sort" class="sort" data-sort autocomplete="off">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="az">Name A–Z</option>
+              <option value="za">Name Z–A</option>
+            </select>
+          </div>
+          <p class="sr-only" aria-live="polite" data-status></p>
+        </div>
+        <!-- The featured post joins the grid only when a category is picked, so each filter shows every post it counts. -->
+        <ul class="grid" data-grid>
           {posts.map((p) => (
-            <li class="row" data-topic={p.topic}>
-              <p class="row__meta">
-                <time datetime={p.date}>{formatDate(p.date)}</time>
-                <span class="dash-meta">{p.topic} <i aria-hidden="true"></i> {p.mins} min read</span>
-              </p>
-              <div class="row__text">
-                <h2 class="h3"><a class="row__link" href={`${base}blog/${p.slug}/`}>{p.title}</a></h2>
-                <p class="body">{p.lead}</p>
-              </div>
+            <li data-topic={p.topic} data-date={p.date} data-title={p.title} data-featured={p.slug === featured.slug ? '' : undefined} hidden={p.slug === featured.slug}>
+              <BlogCard post={p} as="h2" />
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     </div>
     <Cta />
   </main>
@@ -78,51 +100,109 @@ const schema = [
 </Base>
 
 <script>
-  // Without JavaScript every post simply shows and the filters stay hidden.
-  const box = document.querySelector<HTMLElement>('[data-filters]');
-  if (box) {
-    box.hidden = false;
-    const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-    const rows = [...document.querySelectorAll<HTMLElement>('[data-topic]')];
-    const status = box.querySelector('[data-filter-status]');
+  // Without JavaScript every post simply shows, newest first, and the controls stay hidden.
+  const tools = document.querySelector<HTMLElement>('[data-tools]');
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  if (tools && grid) {
+    tools.hidden = false;
+    const buttons = [...tools.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const sort = tools.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const status = tools.querySelector('[data-status]')!;
+    const items = [...grid.children] as HTMLElement[];
+    const title = (el: HTMLElement) => el.dataset.title!;
+    const date = (el: HTMLElement) => el.dataset.date!;
+    const order: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      new: (a, b) => date(b).localeCompare(date(a)),
+      old: (a, b) => date(a).localeCompare(date(b)),
+      az: (a, b) => title(a).localeCompare(title(b)),
+      za: (a, b) => title(b).localeCompare(title(a)),
+    };
     buttons.forEach((button) => button.addEventListener('click', () => {
       const topic = button.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      rows.forEach((row) => (row.hidden = topic !== 'All' && row.dataset.topic !== topic));
-      if (status) status.textContent = `${rows.filter((r) => !r.hidden).length} articles shown`;
+      items.forEach((el) => (el.hidden = topic === 'All' ? 'featured' in el.dataset : el.dataset.topic !== topic));
+      status.textContent = `${items.filter((el) => !el.hidden).length} articles shown`;
     }));
+    sort.addEventListener('change', () => {
+      grid.append(...items.sort(order[sort.value]));
+      status.textContent = `Sorted by ${sort.selectedOptions[0].text}`;
+    });
   }
 </script>
 
 <style>
-  .blog { padding-top: calc(var(--nav-h) + 64px); padding-bottom: var(--section); }
-  @media (min-width: 1024px) { .blog { padding-top: calc(var(--nav-h) + 120px); } }
-  .blog__col { width: 100%; max-width: calc(860px + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); display: grid; gap: 40px; }
-  @media (min-width: 1024px) { .blog__col { gap: 56px; } }
-  .bhead { display: grid; gap: 20px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .blog { padding-top: calc(var(--nav-h) + 64px); padding-bottom: 72px; }
+  .bhead { display: grid; gap: 16px; }
+  .feat { position: relative; margin-top: 32px; min-height: 400px; display: flex; align-items: flex-end; border-radius: 16px; overflow: hidden; background: #0b0d12; }
+  .feat__img { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 720 / 379; object-fit: cover; }
+  .feat__text { position: relative; width: 100%; padding: 20px; display: grid; gap: 16px; color: var(--white); }
+  /* The image fades into the card so the text stays readable. */
+  .feat::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(11 13 18 / 0) 21%, #0b0d12 40%); }
+  .feat__text { z-index: 2; }
+  .feat__main { display: grid; gap: 16px; }
+  .feat__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: var(--label); line-height: 1.4; color: rgb(255 255 255 / 0.8); }
+  .feat__title { font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: var(--tracking); }
+  .feat__link::after { content: ''; position: absolute; inset: -400px 0 0; }
+  .feat__desc { font-size: 16px; line-height: 1.55; letter-spacing: -0.01em; color: rgb(255 255 255 / 0.8); }
+
+  .posts { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .tools { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .tools[hidden], .grid > [hidden] { display: none; }
+  .tools__group { display: grid; gap: 16px; min-width: 0; }
+  .tools__label { font-size: var(--label); font-weight: 500; line-height: 1.4; color: var(--ink-3); }
+  .chips { display: flex; gap: 8px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; min-height: 34px; padding: 0 14px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 14px; line-height: 1; transition: background-color 0.3s, color 0.3s; }
+  .chip sup { font-size: 10px; opacity: 0.6; }
+  .chip:hover, .sort:hover { background-color: rgb(15 82 87 / 0.14); }
+  .chip[aria-pressed='true'] { background: var(--brand); color: var(--white); }
+  .chip:focus-visible, .sort:focus-visible { box-shadow: 0 0 0 2px var(--brand); }
+  .tools__sort { display: none; justify-items: end; }
+  .grid { display: grid; gap: 20px; }
+
   @media (min-width: 768px) {
-    .bhead { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: end; gap: 30px; }
-    .bhead__title { max-width: 12em; }
+    .blog { padding-top: calc(var(--nav-h) + 80px); padding-bottom: 96px; }
+    .feat { margin-top: 40px; min-height: 0; aspect-ratio: 720 / 563; }
+    .feat::before { background: linear-gradient(rgb(11 13 18 / 0) 34%, #0b0d12 63%); }
+    .feat__text { padding: 32px; }
+    .feat__meta { gap: 24px; }
+    .feat__title { font-size: 36px; }
+    .feat__desc { font-size: 17px; }
+    .posts { margin-top: 100px; gap: 40px; }
+    .tools__group { gap: 20px; }
+    .chips { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .filters { display: grid; gap: 24px; }
-  .filters[hidden] { display: none; }
-  .filters__label { color: var(--ink-3); font-size: var(--body); }
-  .filters__row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { padding: 6px 14px; min-height: 36px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-size: var(--body); font-weight: 500; transition: background-color 0.3s, color 0.3s; }
-  .pill sup { font-size: 10px; opacity: 0.6; }
-  .pill[aria-pressed='true'] { background: var(--brand); color: var(--white); }
-  .list { display: grid; }
-  .row { position: relative; display: grid; gap: 12px; padding-block: 28px; border-bottom: 1px solid var(--line); }
-  .row:first-child { padding-top: 0; }
-  .row[hidden] { display: none; }
-  .row__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; align-content: start; font-size: var(--body); color: var(--ink); }
-  .row__meta span { color: var(--ink-3); }
-  .row__text { display: grid; gap: 12px; }
-  .row__link { transition: color 0.3s; }
-  .row__link::after { content: ''; position: absolute; inset: 0; }
-  .row:hover .row__link { color: var(--brand); }
-  @media (min-width: 768px) {
-    .row { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; padding-block: 40px; }
-    .row__meta { flex-direction: column; flex-wrap: nowrap; }
+  @media (min-width: 1024px) {
+    .blog { padding-top: calc(var(--nav-h) + 100px); padding-bottom: 120px; }
+    .bhead { grid-template-columns: minmax(0, 1fr) minmax(0, 343px); align-items: end; gap: 30px; }
+    .feat { margin-top: 48px; aspect-ratio: 1360 / 716; }
+    .feat__img { height: 100%; aspect-ratio: auto; }
+    .feat::before { background: linear-gradient(rgb(11 13 18 / 0) 25%, rgb(11 13 18 / 0.9) 65%); }
+    .feat__text { padding: 40px; grid-template-columns: minmax(0, 598px) minmax(0, 424px); justify-content: space-between; align-items: end; }
+    .feat__title { font-size: 44px; }
+    .feat__desc { font-size: 18px; }
+    .posts { margin-top: 120px; }
+    .tools__group { gap: 24px; }
+    .tools__sort { display: grid; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  }
+
+  .sort {
+    width: 200px; height: 34px; padding: 0 32px 0 12px; border: 0; border-radius: 6px; cursor: pointer; appearance: none;
+    font: 500 14px/1.4 var(--font); letter-spacing: -0.01em; color: var(--brand);
+    background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none' stroke='%230f5257' stroke-width='1.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4.500 4.500L10 1'/%3E%3C/svg%3E") no-repeat right 11px center;
+    transition: background-color 0.3s;
+  }
+  /* Browsers that can style the open list show the menu from the design; the rest use their own. */
+  @supports (appearance: base-select) {
+    .sort, .sort::picker(select) { appearance: base-select; }
+    .sort { display: flex; align-items: center; }
+    .sort::picker-icon { display: none; }
+    .sort::picker(select) { margin-top: 6px; padding: 6px; border: 0; border-radius: 8px; background: var(--white); box-shadow: 0 8px 24px rgb(10 26 31 / 0.14); }
+    .sort option { min-height: 36px; padding: 8px 10px; border-radius: 6px; color: rgb(17 19 22 / 0.8); justify-content: space-between; }
+    .sort option:hover, .sort option:focus-visible, .sort option:checked { background: var(--brand-soft); outline: none; }
+    .sort option:checked { color: var(--brand); }
+    .sort option::checkmark { order: 1; margin-left: auto; }
   }
 </style>
