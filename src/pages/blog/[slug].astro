@@ -112,6 +112,7 @@ const schema = [
   .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-2); }
   .tag { padding: 4px 8px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-weight: 500; }
   .post__hero { width: 100%; aspect-ratio: 864 / 475; object-fit: cover; border-radius: 4px; }
+  .prose :global(.post__cta) { margin-top: 32px; }
   .post__rule { margin: 0; border: 0; border-top: 1px solid var(--line); }
 
   .prose { font-size: var(--large); line-height: 1.5; letter-spacing: var(--tracking); color: var(--ink-2); }
@@ -130,7 +131,7 @@ const schema = [
   .prose :global(ol) { list-style: decimal; }
   .prose :global(li::marker) { color: var(--brand); }
   .prose :global(strong) { color: var(--ink); font-weight: 500; }
-  .prose :global(a) { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose :global(a:not(.btn)) { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .prose figure { margin-top: 32px; display: grid; gap: 12px; }
   .prose figure :global(img) { width: 100%; height: auto; border-radius: 4px; }
   .prose figcaption { font-size: var(--body); text-align: center; color: var(--ink-3); }

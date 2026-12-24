@@ -21,6 +21,30 @@ export const formatDate = (iso: string) =>
 
 export const posts: Post[] = [
   {
+    "slug": "seo-care-plan",
+    "crumb": "SEO care plan",
+    "title": "SEO care plan: what we check every month",
+    "seo": "SEO Care Plan: What's Included | Soye Studio",
+    "desc": "What an SEO care plan includes: schema, Search Console, content, page speed and monthly checks for rankings, broken links, indexing and Core Web Vitals.",
+    "lead": "Ranking once isn’t enough. Here’s what we set up, what we check every month and what you get in your monthly SEO report.",
+    "card": "What we set up, what we check every month and what goes in your monthly SEO report.",
+    "topic": "SEO",
+    "mins": 3,
+    "hero": "seo-care-plan",
+    "alt": "SEO care plan: a monthly report showing clicks, rankings and leads going up",
+    "related": [
+      "website-care-plan",
+      "webflow-seo-checklist",
+      "webflow-page-speed"
+    ],
+    "blocks": [
+      {
+        "html": "<p>Getting your site to rank is only the start. Rankings shift, links break, pages slow down and content goes out of date. An SEO care plan is the regular work that keeps your site easy to find, month after month.</p><p>It sits alongside a <a href=\"/blog/website-care-plan/\">website care plan</a>, which keeps your site running. SEO care is about being found and turning those visits into leads.</p><h2 id=\"what-we-set-up\">What we set up</h2><ul><li><strong>Schema markup:</strong> structured data that helps search engines understand your business, services and posts.</li><li><strong>Google Search Console:</strong> connected and verified, with your sitemap submitted.</li><li><strong>Blog and content setup:</strong> a CMS structure, page templates and SEO fields, so every new post is ready to rank.</li><li><strong>Structure and accessibility:</strong> clear headings, landmarks, alt text and ARIA labels, so people and search engines can read every page.</li><li><strong>Page speed:</strong> lighter images, fewer scripts and faster pages.</li><li><strong>Conversion tracking:</strong> form submissions and calls tracked in Google Analytics 4, so you can see leads, not just traffic.</li></ul><h2 id=\"what-we-check-every-month\">What we check every month</h2><ul><li><strong>Rankings and traffic:</strong> track your target keywords and review Google Analytics 4 for any drops.</li><li><strong>Broken links and redirects:</strong> find 404 errors and fix them with the right redirects.</li><li><strong>Indexing:</strong> watch Search Console for errors and check your sitemap and robots.txt.</li><li><strong>Core Web Vitals:</strong> keep loading, responsiveness and layout stability in the green as your site grows.</li><li><strong>Content refresh:</strong> update posts that are losing traffic, rewrite weak meta titles and descriptions, and make sure no two pages compete for the same keyword.</li><li><strong>Internal linking:</strong> link new and existing pages, so visitors and search engines find your most important content.</li></ul><h2 id=\"for-local-businesses\">For local businesses</h2><p>If customers find you nearby, we keep your Google Business Profile up to date with your hours, services, photos and posts.</p><h2 id=\"your-monthly-report\">Your monthly report</h2><p>Every month you get a short report: clicks, rankings and leads compared with last month and last year, what we fixed, and what we’ll work on next month.</p><h2 id=\"is-an-seo-care-plan-worth-it\">Is an SEO care plan worth it?</h2><p>Yes if search brings you leads or sales, or if you publish new content often. If your site is small and rarely changes, a one-time SEO setup and an occasional check may be enough.</p><h2 id=\"talk-to-us\">Want us to look after your SEO?</h2><p>Send us your website and what you need help with, and we’ll reply with what we’d focus on first.</p><p class=\"post__cta\"><a class=\"btn\" href=\"mailto:info@soyestudio.com?subject=SEO%20care%20plan%20enquiry&amp;body=Hi%20Soye%20Studio%2C%0A%0AI%27d%20like%20to%20know%20more%20about%20your%20SEO%20care%20plan.%0A%0AWebsite%3A%0AWhat%20I%20need%20help%20with%3A%0A\" data-cta=\"SEO care plan email\"><span class=\"btn__label\"><span>Ask about SEO care</span><span aria-hidden=\"true\">Ask about SEO care</span></span></a></p>"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
     "slug": "webflow-vs-wordpress",
     "crumb": "Webflow vs WordPress",
     "title": "Webflow vs WordPress: which fits your business?",
