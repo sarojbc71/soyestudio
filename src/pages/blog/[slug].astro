@@ -116,6 +116,16 @@ const schema = [
   .prose :global(.post__box > div) { display: grid; gap: 6px; }
   .prose :global(.post__box-title) { font-size: var(--h3); font-weight: 500; line-height: 1.25; color: var(--ink); }
   @media (min-width: 768px) { .prose :global(.post__box) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 28px 32px; } }
+  /* Two plans side by side, stacked on phones. The buttons line up at the bottom. */
+  .prose :global(.plans) { margin-top: 32px; display: grid; gap: 20px; }
+  .prose :global(.plan) { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border-radius: 8px; background: var(--card); font-size: var(--body); }
+  .prose :global(.plan h3) { margin-top: 0; }
+  .prose :global(.plan > p) { margin-top: 12px; }
+  .prose :global(.plan .plan__price) { margin-top: 8px; }
+  .prose :global(.plan__price strong) { font-size: 40px; line-height: 1.2; }
+  .prose :global(.plan ul) { margin: 24px 0 32px; }
+  .prose :global(.plan .btn) { margin-top: auto; }
+  @media (min-width: 768px) { .prose :global(.plans) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .prose :global(.plan) { padding: 32px; } }
   .post__rule { margin: 0; border: 0; border-top: 1px solid var(--line); }
 
   .prose { font-size: var(--large); line-height: 1.5; letter-spacing: var(--tracking); color: var(--ink-2); }

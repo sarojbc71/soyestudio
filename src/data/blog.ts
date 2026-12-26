@@ -28,6 +28,46 @@ export const featured = {
 
 export const posts: Post[] = [
   {
+    "slug": "webflow-website-care-plan",
+    "crumb": "Webflow care plan",
+    "title": "Webflow website care plan: what you get and who needs one",
+    "seo": "Webflow Website Care Plan & Pricing | Soye Studio",
+    "desc": "See what a Webflow website care plan includes, who needs one and what it costs: $125 a month for business websites, $300 for online stores.",
+    "lead": "Webflow keeps your site online. A care plan keeps everything on it working, from forms and products to speed and SEO.",
+    "card": "Who needs a care plan, what gets checked every month and what it costs.",
+    "topic": "Webflow",
+    "mins": 3,
+    "hero": "webflow-care-plan",
+    "alt": "Webflow care plan: the Webflow logo inside a glowing blue heart, with labels for speed, CMS, forms, SEO, checkout and bugs",
+    "related": [
+      "website-care-plan",
+      "webflow-seo-checklist",
+      "webflow-page-speed"
+    ],
+    "blocks": [
+      {
+        "html": "<p>Your Webflow site worked perfectly on launch day. Since then you’ve added pages, changed products and connected a tool or two. Then a form stops sending, and you only find out when a customer asks why you never replied.</p><p>A Webflow website care plan is a monthly service. We check your site, fix what breaks and tell you what to improve next. It costs $125 a month for a business website and $300 for an online store.</p><p>New to care plans? Start with <a href=\"/blog/website-care-plan/\">what should happen after launch</a>.</p><h2 id=\"who-is-a-webflow-care-plan-for\">Who is a Webflow care plan for?</h2><p>It’s for business and e-commerce websites with a lot going on. You’ll get the most from it if:</p><ul><li>You have a lot of pages, products or CMS items.</li><li>You publish or change something every month.</li><li>Your enquiries and sales depend on forms, filters, checkout or connected tools.</li><li>Nobody on your team has time to check it all.</li></ul><h3 id=\"only-have-a-landing-page\">Only have a landing page? You don’t need one</h3><p>A landing page is one or two pages made for marketing, so there’s very little to look after. We build every element so it’s easy to update, send you video guides after launch and include 14 days of free support. You can make the small changes yourself.</p><h2 id=\"what-webflow-doesnt-check-for-you\">What Webflow doesn’t check for you</h2><p>Webflow takes care of hosting, SSL and backups, and there are no plugins to update. It won’t check that your site still works for your customers. These are the problems that get missed:</p><ul><li>A contact form stops reaching your inbox.</li><li>A link leads to a page that no longer exists.</li><li>A product or blog post goes live without an image, price or SEO title.</li><li>Large images slow down a page that used to be quick.</li></ul><p>Want to check your own site first? Use our <a href=\"/blog/webflow-seo-checklist/\">Webflow SEO checklist</a> and <a href=\"/blog/webflow-page-speed/\">page speed guide</a>.</p>"
+      },
+      {
+        "img": "care-404-form-error",
+        "alt": "Example online store showing a 404 page not found error, next to a phone with a contact form that failed to send",
+        "caption": "Your customers see these errors before you do"
+      },
+      {
+        "html": "<h2 id=\"see-what-your-website-brings-in\">See what your website brings in</h2><p>We set up tracking across every page, so you can look at your own numbers whenever you like:</p><ul><li><strong>Google Analytics 4:</strong> how many people visit, where they come from and what they do.</li><li><strong>Google Tag Manager:</strong> which buttons people click and which forms they send.</li><li><strong>Google Search Console:</strong> what people searched for before they found you.</li><li><strong>Ads pixels and tags:</strong> added when you ask, so you can see which ads bring in enquiries.</li></ul><p>It’s your data. If you’ve never used these tools, we’ll walk you through them.</p>"
+      },
+      {
+        "img": "care-search-console",
+        "alt": "Example Google Search Console performance report with clicks, impressions and top search queries",
+        "caption": "Google Search Console shows what people searched for before they found you"
+      },
+      {
+        "html": "<h2 id=\"webflow-care-plan-pricing\">Webflow care plan pricing</h2><p>Both plans are paid monthly, and you can cancel with 14 days’ notice.</p><div class=\"plans\"><section class=\"plan\"><h3>Business</h3><p class=\"plan__price\"><strong>$125</strong> a month</p><p>For company websites with a blog, CMS and lead forms.</p><ul><li>Monthly checks of forms and links</li><li>Content updates and CMS fixes</li><li>Small design edits</li><li>Page speed and SEO checks</li><li>Analytics and ad tracking</li><li>Monthly report with new ideas</li></ul><a class=\"btn\" href=\"mailto:info@soyestudio.com?subject=Business%20website%20care%20plan%20enquiry&amp;body=Hi%20Soye%20Studio%2C%0A%0AI%27d%20like%20to%20know%20more%20about%20the%20Business%20website%20care%20plan.%0A%0AWebsite%3A%0AWhat%20I%20need%20help%20with%3A%0A\" data-cta=\"Business care plan email\"><span class=\"btn__label\"><span>Ask about Business</span><span aria-hidden=\"true\">Ask about Business</span></span></a></section><section class=\"plan\"><h3>E-commerce</h3><p class=\"plan__price\"><strong>$300</strong> a month</p><p>For online stores with products, collections and checkout.</p><ul><li>Everything in Business</li><li>Product and collection checks</li><li>Checkout and order tests</li><li>Which best sellers to feature, and where</li><li>Ideas for seasonal offers and promotions</li></ul><a class=\"btn\" href=\"mailto:info@soyestudio.com?subject=E-commerce%20website%20care%20plan%20enquiry&amp;body=Hi%20Soye%20Studio%2C%0A%0AI%27d%20like%20to%20know%20more%20about%20the%20E-commerce%20website%20care%20plan.%0A%0AWebsite%3A%0AWhat%20I%20need%20help%20with%3A%0A\" data-cta=\"E-commerce care plan email\"><span class=\"btn__label\"><span>Ask about E-commerce</span><span aria-hidden=\"true\">Ask about E-commerce</span></span></a></section></div><p>Each button opens an email to <a href=\"mailto:info@soyestudio.com\">info@soyestudio.com</a>. Add your website address and we’ll reply with the next step. Redesigns, new features and site migrations are quoted separately.</p>"
+      }
+    ],
+    "date": "2026-12-26"
+  },
+  {
     "slug": "seo-care-plan",
     "crumb": "SEO care plan",
     "title": "SEO care plan: a practical checklist to improve your rankings",
