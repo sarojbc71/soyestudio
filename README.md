@@ -1,4 +1,4 @@
-# Soye Studio website
+# SoyeStudio website
 
 The redesign of [soyestudio.com](https://soyestudio.com), built with [Astro](https://astro.build), GSAP and Lenis from the home page design in Figma. Astro renders every page to static HTML with no JavaScript by default, so the site needs no server and runs free on Cloudflare Pages or GitHub Pages.
 

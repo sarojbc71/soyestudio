@@ -1,7 +1,7 @@
 {
   "name": "soyestudio",
   "version": "1.0.0",
-  "description": "Soye Studio website, built with Astro, GSAP and Lenis",
+  "description": "SoyeStudio website, built with Astro, GSAP and Lenis",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

@@ -21,11 +21,13 @@ import { team } from '../../data/site';
 
 <style>
   .team { background: var(--bg-2); }
+  .team .h3 { font-size: 24px; }
+  @media (min-width: 1024px) { .team { padding-bottom: 80px; } }
   /* One column on phones, two on tablets, four on desktop. */
   .team__grid { display: grid; gap: 32px; margin-top: 32px; }
   @media (min-width: 768px) { .team__grid { grid-template-columns: repeat(2, 1fr); gap: 32px 12px; margin-top: 40px; } }
-  @media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 64px; } }
+  @media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
   .member :global(picture) { display: block; }
-  .member :global(.member__photo) { display: block; width: 100%; height: auto; aspect-ratio: 325 / 320; object-fit: cover; background: var(--bg); }
+  .member :global(.member__photo) { display: block; width: 100%; height: 320px; object-fit: cover; background: var(--bg); }
   .member__text { display: grid; gap: 4px; padding-top: 20px; }
 </style>

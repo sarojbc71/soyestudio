@@ -15,7 +15,7 @@ const aboutPage = {
   '@type': 'AboutPage',
   '@id': `${url}#page`,
   url,
-  name: 'About Soye Studio',
+  name: 'About SoyeStudio',
   about: { '@id': `${site.url}/#studio` },
   mainEntity: {
     '@id': `${site.url}/#studio`,
@@ -24,8 +24,8 @@ const aboutPage = {
 };
 ---
 <Base
-  title="About Us | Webflow Design & Development Team | Soye Studio"
-  description="Soye Studio is a website design and development team in Nepal, focused on Webflow. 6+ years building fast, accessible websites in 15+ countries."
+  title="About Us | Webflow Studio in Nepal | SoyeStudio"
+  description="SoyeStudio is a UX design and Webflow development studio based in Nepal. We build modern, high-converting websites for businesses around the world."
   schema={[aboutPage, breadcrumb('About', '/about/')]}
 >
   <Header />
@@ -33,16 +33,9 @@ const aboutPage = {
     <AboutHero />
     <Philosophy />
     <Team />
-    <div class="sky">
-      <Process />
-      <Reviews />
-      <Cta />
-    </div>
+    <Process />
+    <Reviews />
+    <Cta />
   </main>
   <Footer />
 </Base>
-
-<style>
-  /* The page blue fades to white under the reviews, as on the home page. */
-  .sky { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 42%, #fff 100%); }
-</style>

@@ -29,8 +29,8 @@ export const privacy: LegalDoc = {
     {
       id: 'who-we-are',
       title: 'Who we are',
-      short: 'Soye Studio is a website design and Webflow development studio in Kathmandu, Nepal.',
-      body: `<p>This policy covers soyestudio.com and the services we provide. We are Soye Studio, Kathmandu, Nepal 44600. For anything about your data, email us at ${email}.</p>`,
+      short: 'SoyeStudio is a website design and Webflow development studio in Kathmandu, Nepal.',
+      body: `<p>This policy covers soyestudio.com and the services we provide. We are SoyeStudio, Kathmandu, Nepal 44600. For anything about your data, email us at ${email}.</p>`,
     },
     {
       id: 'what-we-collect',
@@ -123,7 +123,7 @@ export const privacy: LegalDoc = {
       id: 'changes',
       title: 'Changes and contact',
       short: 'If this policy changes, we update the date at the top of this page.',
-      body: `<p>We may update this policy from time to time. The “Last updated” date at the top shows when it last changed. Questions about your privacy? Email ${email} or write to us at Soye Studio, Kathmandu, Nepal 44600.</p>`,
+      body: `<p>We may update this policy from time to time. The “Last updated” date at the top shows when it last changed. Questions about your privacy? Email ${email} or write to us at SoyeStudio, Kathmandu, Nepal 44600.</p>`,
     },
   ],
 };
@@ -131,11 +131,11 @@ export const privacy: LegalDoc = {
 export const terms: LegalDoc = {
   title: 'Terms & Conditions',
   lead: 'How we work together, from the first call to launch and beyond. Plain words, no surprises.',
-  updated: '11 December 2026',
+  updated: '27 December 2026',
   summary: [
     'You pay 40% before we start and 60% once you approve the design.',
     'The delivery date is set in your contract, and revisions are unlimited within the agreed scope.',
-    'Every project includes 14 days of free support, or 30 days with Ecommerce.',
+    'Every project includes 14 days of free support after launch.',
     'You own the final design and website once it is fully paid.',
   ],
   sections: [
@@ -143,7 +143,7 @@ export const terms: LegalDoc = {
       id: 'about',
       title: 'About these terms',
       short: 'These terms apply to every project. If your signed contract says something different, the contract wins.',
-      body: `<p>These terms apply to everyone who hires Soye Studio. Each project also has its own signed contract with the scope, price and delivery date. If the two ever disagree, your contract takes priority.</p>`,
+      body: `<p>These terms apply to everyone who hires SoyeStudio. Each project also has its own signed contract with the scope, price and delivery date. If the two ever disagree, your contract takes priority.</p>`,
     },
     {
       id: 'services',
@@ -204,10 +204,10 @@ export const terms: LegalDoc = {
     {
       id: 'support',
       title: 'Support and Website Care',
-      short: '14 days of free support after launch, or 30 days with Ecommerce. Website Care is $125 a month.',
+      short: '14 days of free support after launch. Website Care is $200 a month.',
       body: `<ul>
-<li>Every project includes 14 days of free support after launch, or 30 days with the Ecommerce package. It covers fixing bugs, not building new features.</li>
-<li>Website Care costs $125 a month, billed on the 15th of each month for that month.</li>
+<li>Every project includes 14 days of free support after launch. It covers fixing bugs, not building new features.</li>
+<li>Website Care costs $200 a month, billed on the 15th of each month for that month.</li>
 <li>To cancel Website Care, give us 14 days’ notice.</li>
 </ul>`,
     },

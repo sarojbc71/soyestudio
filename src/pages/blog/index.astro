@@ -21,7 +21,7 @@ const schema = [
     '@type': 'Blog',
     '@id': `${url}#blog`,
     url,
-    name: 'Webflow articles from Soye Studio',
+    name: 'Webflow articles from SoyeStudio',
     publisher: { '@id': `${site.url}/#studio` },
     blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${site.url}/blog/${p.slug}/`, datePublished: p.date })),
   },
@@ -36,8 +36,8 @@ const schema = [
 ---
 <Base
   instant
-  title="Blogs | Webflow Design and Development Guides | Soye Studio"
-  description="Practical guides on Webflow design and development, website SEO, page speed, accessibility and website care from the Soye Studio team."
+  title="Blogs | Webflow Design and Development Guides | SoyeStudio"
+  description="Practical guides on Webflow design and development, website SEO, page speed, accessibility and website care from the SoyeStudio team."
   schema={schema}
 >
   <Header />

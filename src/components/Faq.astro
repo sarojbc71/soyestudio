@@ -22,12 +22,13 @@ import { faqs } from '../data/site';
 
 <style>
   /* Design: 864px column, 48px under the heading, 12px between items, items padded 24 / 32. */
-  .faq { background: var(--bg-2); }
-  .faq__inner { display: grid; gap: 32px; max-width: calc(864px + 2 * var(--pad)); }
+    .faq__inner { display: grid; gap: 32px; max-width: calc(864px + 2 * var(--pad)); }
   @media (min-width: 1024px) { .faq__inner { gap: 48px; } }
   .faq__head { display: grid; gap: 12px; justify-items: center; text-align: center; }
   .faq__list { display: grid; gap: 12px; }
-  .faq__item { border-radius: var(--r-card); background: var(--frost); }
+  /* The open question sits on solid white, the rest on frosted glass. */
+  .faq__item { border-radius: var(--r-card); background: var(--frost); transition: background-color 0.4s; }
+  .faq__item[open]:not(.is-closing) { background: var(--white); }
   .faq__q { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px; cursor: pointer; list-style: none; border-radius: var(--r-card); }
   .faq__q::-webkit-details-marker { display: none; }
   .faq__q .h3 { color: var(--ink); }

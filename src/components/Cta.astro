@@ -3,8 +3,8 @@ import { site } from '../data/site';
 import lines from '../data/cta-lines.json';
 
 const {
-  title = 'Bring us your big question. No pitch, just a real conversation. We’ll guide you through strategy, design and development, from the first “what if” to launch day.',
-  button = 'Book a discovery call',
+  title = 'Bring us your big questions. No pitch, just a real conversation. Let’s talk about your ideas, your goals and how we can make them happen.',
+  button = 'Book 15min discovery call',
 } = Astro.props as { title?: string; button?: string };
 
 // The flow lines from the Figma file double as the static fallback.
@@ -36,17 +36,18 @@ const paths = lines.map((l) => ({
 </section>
 
 <style>
-  .cta { padding-block: 0 72px; }
-  @media (min-width: 768px) { .cta { padding-bottom: 96px; } }
+  /* Spacing from the design: 24 / 48 on phones, 36 / 60 on tablets, 64 / 64 on desktop. */
+  .cta { padding-block: 24px 48px; }
+  @media (min-width: 768px) { .cta { padding-block: 36px 60px; } }
   @media (min-width: 1024px) { .cta { padding-block: 64px; } }
   .cta__panel {
     position: relative; overflow: hidden; isolation: isolate;
     border-radius: 20px;
     background: var(--brand); color: var(--white);
-    padding: 64px 24px;
+    padding: 44px 24px;
     text-align: center;
   }
-  @media (min-width: 768px) { .cta__panel { padding: 80px 48px; border-radius: 24px; } }
+  @media (min-width: 768px) { .cta__panel { padding: 64px 48px; border-radius: 24px; } }
   @media (min-width: 1024px) { .cta__panel { padding: 100px 48px 80px; border-radius: var(--r-panel); } }
 
   /* The flow lines fill the lower part of the panel and run off the bottom, at 75% (from the design:
@@ -70,13 +71,13 @@ const paths = lines.map((l) => ({
     background: rgb(95 163 163 / 0.135); filter: blur(60px);
   }
 
-  .cta__content { display: grid; justify-items: center; gap: 32px; }
+  .cta__content { display: grid; justify-items: center; gap: 28px; }
   /* No forced breaks: the heading wraps on its own, balanced so the lines come out even. */
-  .cta__title { max-width: 30ch; margin-inline: auto; color: var(--white); text-wrap: balance; }
+  .cta__title { max-width: 30ch; margin-inline: auto; font-size: 28px; line-height: 34px; color: var(--white); text-wrap: balance; }
   .cta__btn, .cta__btn .btn { width: 100%; }
-  @media (min-width: 768px) { .cta__btn, .cta__btn .btn { width: auto; } .cta__title { max-width: 640px; } }
+  @media (min-width: 768px) { .cta__btn, .cta__btn .btn { width: auto; } .cta__content { gap: 32px; } .cta__title { text-wrap: wrap; font-size: 36px; line-height: 43px; } }
   @media (min-width: 1024px) {
-    .cta__title { max-width: 1006px; }
+    .cta__title { max-width: 1006px; text-wrap: balance; font-size: var(--h2); line-height: 1.2; }
     .cta__content { gap: 48px; }
   }
 </style>

@@ -3,9 +3,8 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
-import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
-import { site, plans, care, faqs, breadcrumb } from '../data/site';
+import { site, plans, faqs, breadcrumb } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
 const url = `${site.url}/pricing/`;
@@ -13,11 +12,17 @@ const number = (p: string) => p.replace(/[^0-9.]/g, '');
 const offers = {
   '@type': 'OfferCatalog',
   '@id': `${url}#packages`,
-  name: 'Soye Studio website packages',
-  itemListElement: [
-    ...plans.map((p) => ({ '@type': 'Offer', name: p.name, description: p.text, price: number(p.price), priceCurrency: 'USD', seller: { '@id': `${site.url}/#studio` } })),
-    { '@type': 'Offer', name: 'Website Care', price: number(care.price), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: number(care.price), priceCurrency: 'USD', unitText: 'MONTH' }, seller: { '@id': `${site.url}/#studio` } },
-  ],
+  name: 'SoyeStudio website packages',
+  itemListElement: plans.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    description: p.text,
+    price: number(p.price),
+    priceCurrency: 'USD',
+    // The care plan is billed every month.
+    ...(p.monthly && { priceSpecification: { '@type': 'UnitPriceSpecification', price: number(p.price), priceCurrency: 'USD', unitText: 'MONTH' } }),
+    seller: { '@id': `${site.url}/#studio` },
+  })),
 };
 const faqPage = {
   '@type': 'FAQPage',
@@ -26,123 +31,96 @@ const faqPage = {
 };
 ---
 <Base
-  title="Pricing | Webflow Website Packages | Soye Studio"
-  description="Fixed prices for Webflow website design and development: landing pages from $949, business websites from $3,499, online stores from $6,499."
+  title="Pricing | Webflow Website Packages | SoyeStudio"
+  description="See fixed prices for Webflow landing pages and business websites, plus monthly website care. Have a custom project? Ask us for a quote."
   schema={[offers, faqPage, breadcrumb('Pricing', '/pricing/')]}
 >
   <Header />
   <main id="main">
-    <section class="phead" aria-labelledby="pricing-title">
-      <div class="container phead__inner">
-        <h1 id="pricing-title" class="h1 phead__title" data-split data-hero-title>Simple pricing, no surprises.</h1>
-        <p class="large phead__lead" data-hero-fade>Fixed prices and timelines for the websites we build most. If your project needs something different, book a free call and we’ll quote it.</p>
-      </div>
-    </section>
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="container pricing__inner">
+        <h1 id="pricing-title" class="h1 pricing__title" data-split data-hero-title>Explore our pricing</h1>
 
-    <section class="plans" aria-label="Packages">
-      <div class="container">
-        <ul class="plans__grid" data-hero-fade>
-          {plans.map((p) => (
-            <li class:list={['plan', { 'plan--featured on-dark': p.featured }]}>
-              <div class="plan__top">
-                <h2 class="h3 plan__name">{p.name}</h2>
-                <p class="body plan__text">{p.text}</p>
-              </div>
-              <p class="plan__price"><span class="h2">{p.price}</span><span class="body plan__time">{p.time}</span></p>
-              <div class="plan__included">
-                <p class="label plan__label">What’s included</p>
-                <ul class="checks">
-                  {p.features.map((f) => <li><Icon name="check" size={16} class="checks__icon" /><span>{f}</span></li>)}
-                </ul>
-              </div>
-              <div class="plan__btn">
-                <a class:list={['btn', { 'btn--light': p.featured }]} href={site.booking} target="_blank" rel="noopener" data-booking={`Pricing card: ${p.name}`} aria-label={`Book a discovery call about the ${p.name} package`}>
-                  <span class="btn__label"><span>Book a discovery call</span><span aria-hidden="true">Book a discovery call</span></span>
-                </a>
-              </div>
-            </li>
-          ))}
+        <ul class="plans" data-hero-fade>
+          {plans.map((p) => {
+            const label = p.monthly ? 'Subscribe to Website Care' : 'Book 15min discovery call';
+            const link = p.monthly
+              ? { href: site.careMail }
+              : { href: site.booking, target: '_blank', rel: 'noopener', 'data-booking': `Pricing card: ${p.name}`, 'aria-label': `${label} about the ${p.name} package` };
+            return (
+              <li class:list={['plan', { 'plan--featured on-dark': p.featured }]}>
+                <div class="plan__top">
+                  <h2 class="plan__name">{p.name}</h2>
+                  <p class="body plan__text">{p.text}</p>
+                </div>
+                <div class="plan__buy">
+                  <p class="plan__price"><span class="plan__amount">{p.price}</span><span class="body plan__time">{p.time}</span></p>
+                  <a class="btn btn--block" {...link}>
+                    <span class="btn__label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+                  </a>
+                </div>
+                <div class="plan__included">
+                  <p class="label plan__label">What’s included</p>
+                  <ul class="checks">
+                    {p.features.map((f) => <li><Icon name="check" size={16} class="checks__icon" /><span>{f}</span></li>)}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
         </ul>
 
-        <div class="care" data-reveal>
-          <div class="care__text">
-            <p class="label">Website Care</p>
-            <h2 class="h2">Keep your site fast, safe and up to date</h2>
-          </div>
-          <ul class="checks care__list">
-            {care.features.map((f) => <li><Icon name="check" size={16} class="checks__icon" /><span>{f}</span></li>)}
-          </ul>
-          <div class="care__buy">
-            <p class="plan__price"><span class="h2">{care.price}</span><span class="body plan__time">/ month</span></p>
-            <a class="btn" href={site.careMail}>
-              <span class="btn__label"><span>Subscribe to Website Care</span><span aria-hidden="true">Subscribe to Website Care</span></span>
-            </a>
-          </div>
-        </div>
+        <p class="large custom" data-reveal>Have a custom project that doesn’t fit these packages? <a class="label custom__link" href={`${base}contact/?topic=${encodeURIComponent('Custom project quote')}`}>Request a quote</a></p>
       </div>
     </section>
 
     <Faq />
-    <Cta />
   </main>
   <Footer />
 </Base>
 
 <style>
-  /* Desktop spacing from the design: 120px under the nav, 64px to the cards, cards 20px apart,
-     100px to the care card, 120px under it. */
-  .phead { padding-top: calc(var(--nav-h) + 64px); padding-bottom: 40px; }
-  @media (min-width: 768px) { .phead { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 48px; } }
-  @media (min-width: 1024px) { .phead { padding-top: calc(var(--nav-h) + 120px); padding-bottom: 64px; } }
-  .phead__inner { display: grid; gap: 20px; }
-  @media (min-width: 768px) { .phead__inner { gap: 24px; } .phead__lead { max-width: 560px; } }
-  @media (min-width: 1024px) {
-    .phead__inner { grid-template-columns: minmax(0, 640px) minmax(0, 500px); justify-content: space-between; align-items: end; column-gap: 40px; }
-    .phead__lead { max-width: none; }
-  }
+  /* From the design: 100px above and below, 48px from the title to the cards and from the cards to
+     the last line, cards 20px apart. One column until desktop. */
+  .pricing { padding-block: calc(var(--nav-h) + 64px) 64px; }
+  @media (min-width: 768px) { .pricing { padding-block: calc(var(--nav-h) + 80px) 80px; } }
+  @media (min-width: 1024px) { .pricing { padding-block: calc(var(--nav-h) + 100px) 100px; } }
+  .pricing__inner { display: grid; gap: 32px; }
+  @media (min-width: 768px) { .pricing__inner { gap: 40px; } }
+  @media (min-width: 1024px) { .pricing__inner { gap: 48px; } }
+  .pricing__title { text-align: center; }
 
-  .plans { padding-bottom: var(--section); }
-  .plans__grid { display: grid; gap: 12px; }
-  @media (min-width: 768px) { .plans__grid { gap: 20px; } }
-  @media (min-width: 1024px) { .plans__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .plans { display: grid; gap: 12px; }
+  @media (min-width: 768px) { .plans { gap: 20px; } }
+  @media (min-width: 1024px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; } }
 
-  .plan { display: flex; flex-direction: column; gap: 32px; padding: 24px; border-radius: var(--r-card); background: var(--frost); }
+  .plan { display: grid; align-content: start; gap: 28px; padding: 24px; border-radius: var(--r-card); background: var(--frost); }
   @media (min-width: 768px) { .plan { padding: 32px; } }
-  .plan__top { display: grid; gap: 8px; }
-  .plan__name { color: var(--ink); }
-  .plan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
-  .plan__price .h2 { color: var(--ink); }
-  .plan__time { color: var(--ink-3); }
-  .plan__included { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .plan__label { color: var(--ink-3); }
-  .plan__btn { margin-top: auto; padding-top: 20px; }
-  .plan__btn .btn { width: 100%; }
-  @media (min-width: 768px) { .plan__btn .btn { width: auto; } }
+  /* On desktop the three cards share their rows, so prices, buttons and lists line up. */
+  @media (min-width: 1024px) { .plan { grid-row: span 3; grid-template-rows: subgrid; } }
+  .plan__top { display: grid; align-content: start; gap: 8px; }
+  .plan__name { font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: var(--tracking); color: var(--ink); }
+  .plan__buy { display: grid; align-content: start; gap: 20px; }
+  .plan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
+  .plan__amount { font-size: 44px; font-weight: 500; line-height: 1.2; letter-spacing: var(--tracking); color: var(--ink); }
+  @media (min-width: 768px) { .plan__name { font-size: 32px; } .plan__amount { font-size: 48px; } }
+  .plan__included { display: grid; align-content: start; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .plan__label { color: var(--ink-2); }
 
   .checks { display: grid; gap: 12px; }
-  .checks li { display: flex; align-items: flex-start; gap: 10px; font-size: var(--body); line-height: 1.55; color: var(--ink); }
+  .checks li { display: flex; align-items: flex-start; gap: 10px; font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: var(--ink); }
   .checks :global(.checks__icon) { flex: none; margin-top: calc((1.55em - 16px) / 2); color: var(--brand); }
 
-  /* The featured plan sits on the brand colour. */
+  /* The featured plan sits on the brand colour, with a light blue button. */
   .plan--featured { background: var(--brand); color: var(--white); }
-  .plan--featured .plan__label { color: var(--white); }
-  .plan--featured .plan__name, .plan--featured .plan__price .h2, .plan--featured .checks li { color: var(--white); }
-  .plan--featured .plan__text, .plan--featured .plan__time { color: rgb(255 255 255 / 0.85); }
-  .plan--featured .plan__included { border-top-color: rgb(255 255 255 / 0.25); }
+  .plan--featured .btn { --btn-bg: var(--bg); --btn-fg: var(--brand); }
+  .plan--featured .btn:focus-visible { --btn-bg: var(--bg-2); }
+  .plan--featured .plan__name, .plan--featured .plan__amount, .plan--featured .checks li { color: var(--white); }
+  .plan--featured .plan__text, .plan--featured .plan__time, .plan--featured .plan__label { color: rgb(255 255 255 / 0.8); }
+  .plan--featured .plan__included { border-top-color: rgb(255 255 255 / 0.15); }
   .plan--featured :global(.checks__icon) { color: var(--white); }
 
-  .care { display: grid; gap: 32px; margin-top: 40px; padding: 24px; border-radius: var(--r-card); background: var(--frost); }
-  .care__text { display: grid; gap: 12px; }
-  .care__text .h2 { color: var(--ink); max-width: 520px; }
-  .care__buy { display: grid; gap: 20px; justify-items: start; }
-  .care__buy .btn { width: 100%; }
-  @media (min-width: 768px) {
-    .care { grid-template-columns: 1fr 1fr; padding: 40px; margin-top: 64px; }
-    .care__text { grid-column: 1 / -1; }
-    .care__buy .btn { width: auto; }
-  }
-  @media (min-width: 1024px) {
-    .care { grid-template-columns: minmax(0, 520px) auto auto; justify-content: space-between; align-items: center; gap: 40px; padding: 48px; margin-top: 100px; }
-    .care__text { grid-column: auto; }
-  }
+  .custom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; text-align: center; color: var(--ink); }
+  .custom__link { text-decoration: underline; text-underline-offset: 4px; transition: opacity 0.3s; }
+  .custom__link:hover { opacity: 0.7; }
 </style>

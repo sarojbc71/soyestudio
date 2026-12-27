@@ -5,12 +5,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__intro container">
-    <h1 id="hero-title" class="h1 hero__title" data-split data-hero-title>Webflow websites that make your competitors a little nervous.</h1>
+    <h1 id="hero-title" class="h1 hero__title" data-split data-hero-title>We design and develop <span class="nobr">high-converting</span> Webflow business websites.</h1>
     <div class="hero__side">
-      <p class="large hero__lead" data-hero-fade>Speed, SEO and scalability — 3 yes behind every site we build. From planning and design to Webflow build and support, we help you grow as fast as your vision.</p>
+      <p class="large hero__lead" data-hero-fade>SoyeStudio is a creative design agency helping businesses grow online with beautiful, lightning-fast websites built around their content and customers.</p>
       <div class="hero__btn" data-hero-fade>
         <a class="btn" href={site.booking} target="_blank" rel="noopener" data-booking="Hero button">
-          <span class="btn__label"><span>Book a discovery call</span><span aria-hidden="true">Book a discovery call</span></span>
+          <span class="btn__label"><span>Book 15min discovery call</span><span aria-hidden="true">Book 15min discovery call</span></span>
         </a>
       </div>
     </div>
@@ -29,14 +29,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
                 alt={c.alt}
                 formats={['avif', 'webp']}
                 widths={[600, 900, 1200, 1600, 2200]}
-                sizes="(min-width: 1024px) 1100px, calc(100vw - 48px)"
+                sizes="(min-width: 1024px) 1100px, (min-width: 768px) 86vw, calc(100vw - 60px)"
                 loading={i < 2 ? 'eager' : 'lazy'}
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 class="case__img"
                 data-case-img
               />
             </div>
-            <figcaption class="case__caption">{c.client}: {c.text}</figcaption>
+            <figcaption class="case__caption"><strong>{c.client}:</strong> {c.text}</figcaption>
           </figure>
           </a>
         </li>
@@ -46,44 +46,42 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 </section>
 
 <style>
-  /* Spacing from the design: mobile 80 / 40 / 72, tablet 132 / 56 / 96, desktop 200 / 100 / 80. */
-  .hero { padding-top: calc(var(--nav-h) + 80px); padding-bottom: 72px; overflow: clip; }
-  @media (min-width: 768px) { .hero { padding-top: calc(var(--nav-h) + 132px); padding-bottom: 96px; } }
-  @media (min-width: 1024px) { .hero { padding-top: calc(var(--nav-h) + 200px); padding-bottom: 80px; } }
+  /* Spacing from the design: 64 / 40 on phones, 80 / 56 on tablets, 100 / 80 on desktop.
+     The space under the case studies belongs to the next section. */
+  .hero { padding-top: calc(var(--nav-h) + 64px); overflow: clip; }
+  @media (min-width: 768px) { .hero { padding-top: calc(var(--nav-h) + 80px); } }
+  @media (min-width: 1024px) { .hero { padding-top: calc(var(--nav-h) + 100px); } }
 
   .hero__intro { display: grid; gap: 20px; }
-  .hero__side { display: grid; gap: 20px; }
-  .hero__btn { padding-top: 8px; }
+  .hero__title { font-size: 38px; }
+  .hero__side { display: grid; gap: 28px; }
   .hero__btn .btn { width: 100%; }
   @media (min-width: 768px) {
-    .hero__intro, .hero__side { gap: 24px; }
-    .hero__lead { max-width: 560px; }
+    .hero__title { font-size: var(--h1); text-wrap: balance; }
+    .hero__side { gap: 32px; }
     .hero__btn .btn { width: auto; }
   }
   @media (min-width: 1024px) {
-    .hero__intro { grid-template-columns: minmax(0, 600px) minmax(0, 500px); justify-content: space-between; column-gap: 40px; align-items: end; }
-    .hero__title { text-wrap: wrap; }
+    .hero__intro { grid-template-columns: minmax(0, 660px) minmax(0, 464px); justify-content: space-between; column-gap: 38px; align-items: end; }
     .hero__side { gap: 30px; }
-    .hero__lead { max-width: none; }
-    .hero__btn { padding-top: 0; }
   }
 
   .hero__cases { margin-top: 40px; }
   @media (min-width: 768px) { .hero__cases { margin-top: 56px; } }
-  @media (min-width: 1024px) { .hero__cases { margin-top: 100px; } }
+  @media (min-width: 1024px) { .hero__cases { margin-top: 80px; } }
 
-  /* Card width follows the page width (full content width on phones and tablets, 1100px on desktop);
-     the image height comes from its aspect ratio. */
+  /* Card width follows the page width, with the next card peeking in on phones and tablets;
+     1100px on desktop. The image height comes from its aspect ratio. */
   .cases__track {
-    --card-w: calc(100vw - 2 * var(--pad));
-    display: flex; gap: 6px;
+    --card-w: calc(100vw - 60px);
+    display: flex; gap: 8px;
     padding-inline: var(--pad);
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
     scrollbar-width: none; overscroll-behavior-x: contain;
   }
   .cases__track::-webkit-scrollbar { display: none; }
   .case { flex: 0 0 var(--card-w); scroll-snap-align: start; }
-  @media (min-width: 768px) { .cases__track { gap: 12px; } }
+  @media (min-width: 768px) { .cases__track { --card-w: calc(100vw - 108px); gap: 12px; } }
   @media (min-width: 1024px) { .cases__track { --card-w: min(1100px, calc(100vw - 2 * var(--pad))); gap: 16px; } }
 
   /* With JavaScript the track becomes an endless, draggable marquee. */
@@ -100,13 +98,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .case__media { position: relative; overflow: hidden; background: var(--bg-2); }
   .case__media :global(picture) { display: block; width: 100%; }
   .case__media :global(img) {
-    display: block; width: 100%; height: auto; aspect-ratio: 350 / 213;
+    display: block; width: 100%; height: auto; aspect-ratio: 330 / 199;
     object-fit: cover;
   }
-  @media (min-width: 768px) { .case__media :global(img) { aspect-ratio: 720 / 437; } }
   @media (min-width: 1024px) { .case__media :global(img) { aspect-ratio: 1100 / 664; } }
   .case__caption { margin-top: 14px; font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: var(--ink); }
   @media (min-width: 768px) { .case__caption { font-size: var(--large); line-height: 1.5; } }
   @media (min-width: 1024px) { .case__caption { margin-top: 24px; max-width: 800px; color: #231f20; } }
-
+  .case__caption strong { font-weight: 600; color: var(--ink); }
 </style>

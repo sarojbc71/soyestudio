@@ -17,7 +17,7 @@ const attrs = (l: Link) => {
 <footer class="footer on-dark" id="get-in-touch" aria-labelledby="footer-title">
   <div class="container footer__inner">
     <div class="footer__top">
-      <h2 id="footer-title" class="h2 footer__statement" data-split>Fast, accessible websites, made for real people.</h2>
+      <h2 id="footer-title" class="h2 footer__statement" data-split>Building accessible visuals, designed for real-world use.</h2>
       <nav class="footer__cols" aria-label="Footer">
         {cols.map((c) => (
           <div class="footer__col">
@@ -49,7 +49,7 @@ const attrs = (l: Link) => {
         </svg>
       </div>
       <div class="footer__legal">
-        <p>©{year} Soye Studio</p>
+        <p>© Copyright {year}, SoyeStudio</p>
         <ul class="footer__legal-links">
           {legalLinks.map((l) => {
             const a = attrs(l);
@@ -67,34 +67,35 @@ const attrs = (l: Link) => {
   .footer__inner { display: grid; gap: 40px; padding-top: 56px; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   .footer__top { display: grid; gap: 40px; }
   .footer__statement { color: var(--white); }
-  .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .footer__cols { display: grid; gap: 40px; }
   .footer__head { font-size: var(--label); font-weight: 500; line-height: 1.4; color: rgb(255 255 255 / 0.66); margin-bottom: 12px; }
-  .footer__col ul { display: grid; gap: 12px; }
-  .footer__col li { font-size: var(--body); line-height: 1.55; }
+  .footer__col ul { display: grid; gap: 8px; }
+  .footer__col li { font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); }
   .footer__col a { position: relative; }
   .footer__col a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }
   @media (hover: hover) { .footer__col a:hover::after { transform: scaleX(1); transform-origin: left; } }
 
   .footer__bottom { display: grid; gap: 20px; }
   .footer__mark svg { width: 100%; height: auto; }
-  .footer__legal { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: var(--body); line-height: 1.55; color: rgb(255 255 255 / 0.7); }
-  .footer__legal-links { display: flex; gap: 24px; }
+  .footer__legal { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: rgb(255 255 255 / 0.7); }
+  .footer__legal-links { display: flex; justify-content: space-between; max-width: 282px; }
   .footer__legal a { transition: color 0.3s; }
   .footer__legal a:hover { color: var(--white); }
 
   @media (min-width: 768px) {
     .footer__inner { gap: 56px; padding-top: 72px; }
     .footer__top { gap: 56px; }
-    .footer__cols { display: flex; gap: 48px; }
+    .footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .footer__col ul { gap: 12px; }
+    .footer__legal-links { max-width: none; justify-content: flex-start; gap: 24px; }
     .footer__legal { display: flex; justify-content: space-between; }
   }
   @media (min-width: 1024px) {
     .footer__inner { gap: 80px; padding: 80px 67px 48px; }
-    .footer__top { grid-template-columns: minmax(0, 515px) auto; justify-content: space-between; }
+    .footer__top { grid-template-columns: minmax(0, 524px) auto; justify-content: space-between; }
     .footer__head { margin-bottom: 16px; }
-    .footer__cols { gap: 107px; }
+    .footer__cols { display: flex; gap: 107px; }
     .footer__bottom { gap: 0; }
     .footer__legal { margin-top: 0; padding-top: 21px; color: rgb(255 255 255 / 0.55); }
-    .footer__legal-links { gap: 16px; }
   }
 </style>

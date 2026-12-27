@@ -18,7 +18,7 @@ const schema = [
     '@type': 'CollectionPage',
     '@id': `${url}#webpage`,
     url,
-    name: 'Webflow projects by Soye Studio',
+    name: 'Webflow projects by SoyeStudio',
     isPartOf: { '@id': `${site.url}/#website` },
     mainEntity: {
       '@type': 'ItemList',
@@ -34,15 +34,15 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: url },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: url },
     ],
   },
 ];
 ---
 <Base
   instant
-  title="Work | Webflow Website Design Projects | Soye Studio"
-  description="Browse Webflow websites by Soye Studio: website design, Figma to Webflow development, landing pages and website care. 50+ projects in 15+ countries."
+  title="Projects | Webflow Website Design | SoyeStudio"
+  description="Explore Webflow projects by SoyeStudio for clients in 15+ countries: website design, Figma to Webflow builds, landing pages and website care."
   schema={schema}
 >
   <Header />
@@ -50,7 +50,7 @@ const schema = [
     <div class="work">
       <div class="container work__inner">
         <header class="whead">
-          <h1 class="h1 whead__title" data-split data-hero-title>Soye Studio projects</h1>
+          <h1 class="h1 whead__title" data-split data-hero-title>SoyeStudio projects</h1>
           <p class="large" data-hero-fade>50+ projects for clients in 15+ countries: website design, Figma to Webflow builds, landing pages and website care. Filter by the kind of work you need.</p>
         </header>
 
@@ -121,7 +121,7 @@ const schema = [
   @media (min-width: 1024px) { .work__inner { gap: 64px; } }
   .whead { display: grid; gap: 20px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
   @media (min-width: 768px) {
-    .whead { grid-template-columns: minmax(0, 1fr) minmax(0, 490px); align-items: end; gap: 30px; }
+    .whead { grid-template-columns: minmax(0, 1fr) minmax(0, 490px); align-items: start; gap: 30px; }
     .whead__title { max-width: 10em; }
   }
   .work__body { display: grid; gap: 40px; }

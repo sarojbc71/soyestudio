@@ -17,11 +17,13 @@ import teamAnupama from '../assets/about/anupama-maharjan.jpg';
 import teamSunil from '../assets/about/sunil-pandey.jpg';
 
 export const site = {
-  name: 'Soye Studio',
+  name: 'SoyeStudio',
+  // The spelling used before; schema lists it so search engines treat both as one studio.
+  otherName: 'Soye Studio',
   url: 'https://soyestudio.com',
-  title: 'Webflow Design and Development Studio | Soye Studio',
+  title: 'SoyeStudio | Webflow Design & Development Studio',
   description:
-    'Soye Studio is a Webflow design and development studio. We build fast, SEO-ready Webflow websites that are easy to edit. 50+ projects in 15+ countries.',
+    'SoyeStudio designs and develops high-converting Webflow websites that help businesses grow online. 50+ projects in 15+ countries, with support after launch.',
   email: 'info@soyestudio.com',
   phone: '+9779846447070',
   phoneLabel: '+977 984 644 7070',
@@ -39,7 +41,7 @@ export const site = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/soyestudio' },
     { label: 'Instagram', url: 'https://www.instagram.com/soye.studio/' },
   ] as Link[],
-  // "View all work" buttons.
+  // "View all projects" buttons.
   allProjects: '/work/',
   // Website Care buttons open an email with the subject filled in.
   careMail: `mailto:info@soyestudio.com?subject=${encodeURIComponent('Website Care plan enquiry')}`,
@@ -59,17 +61,16 @@ export type Link = { label: string; url?: string };
 // Paths starting with / are pages (Header adds the base path); # links glide to a section on
 // the same page. Items without an href have no page yet and show as plain text.
 export const nav: { label: string; href?: string }[] = [
-  { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
-  { label: 'Work', href: '/work/' },
+  { label: 'Case Studies', href: '/case-studies/' },
+  { label: 'Projects', href: '/work/' },
   { label: 'Pricing', href: '/pricing/' },
-  { label: 'Get in touch', href: '/contact/' },
+  { label: 'Contact', href: '/contact/' },
 ];
-export const mobileNav = nav;
 
 export const footerLinks: { head: string; links: Link[] }[] = [
-  { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Get in touch', url: '/contact/' }] },
-  { head: 'Resources', links: [{ label: 'Work', url: '/work/' }, { label: 'Case studies', url: '/case-studies/' }, { label: 'Blog', url: '/blog/' }] },
+  { head: 'Quick links', links: [{ label: 'Home', url: '/' }, { label: 'About', url: '/about/' }, { label: 'Pricing', url: '/pricing/' }, { label: 'Contact', url: '/contact/' }] },
+  { head: 'Resources', links: [{ label: 'Projects', url: '/work/' }, { label: 'Case studies', url: '/case-studies/' }, { label: 'Blogs', url: '/blog/' }] },
 ];
 export const legalLinks: Link[] = [{ label: 'Terms & Conditions', url: '/terms/' }, { label: 'Privacy policy', url: '/privacy-policy/' }];
 
@@ -109,7 +110,7 @@ export const services = [
   {
     icon: 'pen',
     title: 'Website design',
-    text: 'Design that makes your brand clear at a glance and makes it easy for visitors to take the next step.',
+    text: 'We design websites that reflect your brand identity and help you connect with your audience.',
   },
   {
     icon: 'browser',
@@ -123,29 +124,16 @@ export const services = [
   },
 ];
 
-export const logos = [
-  { name: 'Tesseract', file: 'tesseract.svg', w: 95, h: 20 },
-  { name: 'ROAS', file: 'roas.svg', w: 66, h: 26 },
-  { name: 'Alkhieli & Associates', file: 'alkhieli.svg', w: 119, h: 30 },
-  { name: 'Hexcon Design', file: 'hexcon.svg', w: 78, h: 27 },
-  { name: 'BioFi Project', file: 'biofi.svg', w: 101, h: 29 },
-  { name: 'Zynetic', file: 'zynetic.svg', w: 83, h: 22 },
-  { name: 'Foodsteps', file: 'foodsteps.svg', w: 106, h: 29 },
-  { name: 'Phoenix Security', file: 'phoenix.svg', w: 51, h: 49 },
-  { name: 'The Logan School', file: 'logan.svg', w: 43, h: 40 },
-  { name: 'BSY Law', file: 'bsy.svg', w: 87, h: 39 },
-];
-
-// Home page "Featured work": which projects to show, in order. Images, alt text and links come
+// Home page "Featured projects": which projects to show, in order. Images, alt text and links come
 // from src/data/projects.ts; title and tags here are as written in the Figma section.
 export type FeaturedProject = { slug: string; title: string; tags: string };
 export const featuredProjects: FeaturedProject[] = [
-  { slug: 'the-logan-school', title: 'The Logan School', tags: 'Website design' },
-  { slug: 'amadeus', title: 'Amadeus.ch', tags: 'Website design, Website care' },
-  { slug: 'baba-seo', title: 'BABA SEO', tags: 'Figma to Webflow' },
-  { slug: 'zynetic', title: 'Zynetic', tags: 'Figma to Webflow' },
-  { slug: 'drovers-vet-hospital', title: 'Drovers Vet Hospital', tags: 'Figma to Webflow' },
   { slug: 'die-funkpiloten', title: 'Funkpiloten', tags: 'Website design' },
+  { slug: 'the-logan-school', title: 'The Logan School', tags: 'Website design' },
+  { slug: 'amadeus', title: 'Amadeus.ch', tags: 'Webflow design' },
+  { slug: 'drovers-vet-hospital', title: 'Drovers Vet Hospital', tags: 'Figma to Webflow' },
+  { slug: 'bobby-sng-advisory', title: 'Bobby Sng Advisory', tags: 'Figma to Webflow' },
+  { slug: 'baba-seo', title: 'BABA SEO', tags: 'Figma to Webflow' },
 ];
 
 export const reasons = [
@@ -175,7 +163,7 @@ export const reasons = [
   },
 ];
 
-export type Review = { quote: string; name: string; role: string; avatar?: ImageMetadata; initials: string };
+export type Review = { quote: string; name: string; role: string; avatar: ImageMetadata };
 export const reviews: Review[] = [
   {
     quote:
@@ -183,23 +171,20 @@ export const reviews: Review[] = [
     name: 'Sandrod Zot',
     role: 'UX Designer, Georgia',
     avatar: avSandrod,
-    initials: 'SZ',
   },
   {
     quote:
       'Working with Soye Studio was an absolute pleasure. They went above and beyond to design a website that’s not only beautiful but also user-focused, offering creative ideas that really elevated the experience. Truly experts — not just copy-paste designers. Thank you, Soye Studio!',
     name: 'Akhieli Kiki',
-    role: 'USA',
+    role: 'The Peri Nation, USA',
     avatar: avKiki,
-    initials: 'AK',
   },
   {
     quote:
       'I’m truly grateful for the exceptional service provided by Soye Studio. Despite my last-minute requests, they remained patient, professional, and genuinely attentive to my needs. They worked efficiently and delivered outstanding results. I highly recommend their website development services!',
     name: 'Bobby Sng',
-    role: 'Singapore',
+    role: 'BSA, Singapore',
     avatar: avBobby,
-    initials: 'BS',
   },
   {
     quote:
@@ -207,7 +192,6 @@ export const reviews: Review[] = [
     name: 'Cam Strobz',
     role: 'Canada',
     avatar: avCam,
-    initials: 'CS',
   },
   {
     quote:
@@ -215,7 +199,6 @@ export const reviews: Review[] = [
     name: 'Felix Meier',
     role: 'Germany',
     avatar: avFelix,
-    initials: 'FM',
   },
   {
     quote:
@@ -223,7 +206,6 @@ export const reviews: Review[] = [
     name: 'J Floyd',
     role: 'USA',
     avatar: avJFloyd,
-    initials: 'JF',
   },
 ];
 
@@ -244,44 +226,48 @@ export const team: Member[] = [
 ];
 
 export const steps = [
-  { stage: 'Discovery', title: 'Find the right direction', text: 'We listen, ask questions and agree on what your website needs to do for your business.' },
-  { stage: 'Wireframes', title: 'Map the experience', text: 'We test page structure and user journeys in wireframes before any visual design starts.' },
-  { stage: 'Design', title: 'Figma', text: 'We design the details in Figma, then refine them for desktop and mobile.' },
-  { stage: 'Development', title: 'Webflow', text: 'We build the approved design as a fast, responsive Webflow site with user-friendly interactions.' },
-  { stage: 'Launch and support', title: 'Go live with confidence', text: 'Testing, launch and 14 days of support. Video guides help you take over, and ongoing care is there if you need it.' },
+  { icon: 'messages', title: 'Project discovery', text: 'We talk about your goals, who you want to reach and what visitors should do on your site.' },
+  { icon: 'layout', title: 'Wireframes', text: 'We map out each page so visitors can find what they need and know where to go next.' },
+  { icon: 'pen-tool', title: 'Design in Figma', text: 'We design your pages for desktop and mobile, then refine them with your feedback.' },
+  { icon: 'code', title: 'Webflow development', text: 'We build your approved design in Webflow, with fast load times and responsive layouts.' },
+  { icon: 'rocket', title: 'Launch and support', text: 'We test and launch your site, then give you video guides and 14 days of support.' },
+  { icon: 'shield', title: 'Ongoing website care', text: 'Our optional Website Care plan keeps your site secure, up to date and running smoothly.', care: true },
 ];
 
 /* ---------- Pricing and contact ---------- */
-export type Plan = { name: string; text: string; price: string; time: string; features: string[]; featured?: boolean };
+export type Plan = {
+  name: string; text: string; price: string;
+  /** Next to the price: "Ready in 7 days", or "/ month" for a monthly plan. */
+  time: string;
+  features: string[];
+  featured?: boolean;
+  /** Paid every month. The button opens an email instead of the booking page. */
+  monthly?: boolean;
+};
 export const plans: Plan[] = [
   {
     name: 'Landing page', price: '$949', time: 'Ready in 7 days',
     text: 'One focused page to launch a product, test an idea or start collecting leads.',
-    features: ['1 custom page, designed in Figma', 'Responsive on every device', 'Contact form for leads capture', 'Accessibility checked against WCAG', 'Hosting and domain set up', 'Video guide to edit your page', '14 days free post launch support'],
+    features: ['1 custom page, designed in Figma', 'Responsive on every device', 'Contact form to capture leads', 'Accessibility checked against WCAG', 'Hosting and domain setup', 'Video guide to edit your page', '14 days of free support after launch'],
   },
   {
     name: 'Business website', price: '$3,499', time: 'Ready in 21 days', featured: true,
     text: 'A complete website your team can update, built to be found on Google.',
-    features: ['Everything in Landing page', 'Up to 7 custom pages', 'CMS for your blog, projects or news', 'SEO and speed optimization', 'GSAP and Webflow interactions', 'Clean Client-First build that’s easy to edit'],
+    features: ['Everything in Landing page', 'Up to 7 custom pages', 'CMS for your blog, projects or news', 'SEO and speed optimization', 'GSAP and Webflow interactions', 'Clean Finsweet Client-First build'],
   },
   {
-    name: 'Ecommerce', price: '$6,499', time: 'Ready in 45 days',
-    text: 'An online store that’s easy to shop and easy to run.',
-    features: ['Everything in Business website', 'Webflow Ecommerce store setup', 'Custom product, cart and checkout pages', 'Payments, checkout and mailing integration', 'Inventory setup and product filtering', 'Store management training', '30 days free post launch support'],
+    name: 'Website care', price: '$200', time: '/ month', monthly: true,
+    text: 'Ongoing care that keeps your site fast, secure and easy to find on Google.',
+    features: ['SEO care and indexing fixes', 'Speed optimization', 'Content updates and bug fixes', 'Google Analytics and Tag Manager setup', 'Google Search Console setup', 'Backups and security', 'Monthly performance report', 'Advice on what to update next'],
   },
 ];
 
-export const care = {
-  price: '$125',
-  features: ['24/7 website monitoring', 'Content updates and bug fixes', 'Backups and security', 'Monthly performance reports'],
-};
-
 export const faqs = [
-  { q: 'How do we get started?', a: 'Book a free 30-minute call and tell us about your project. We then send you a quote and a timeline. If both work for you, we sign the agreement and get started.' },
+  { q: 'How do we get started?', a: 'Book a free 15-minute call and tell us about your project. We then send you a quote and a timeline. If both work for you, we sign the agreement and get started.' },
   { q: 'Can you redesign or move my current website?', a: 'Yes. We can redesign your current site and move it to Webflow, including your pages and blog posts, while keeping your SEO and features intact.' },
   { q: 'What can you help with?', a: 'Website design in Figma, Webflow builds, online stores, SEO and speed work, and Website Care. Hire us for the whole project or just one part of it.' },
   { q: 'How does payment work?', a: 'You pay 40% before we start and the remaining 60% once you approve the design. Then we build the site, set up hosting and your domain, and launch it.' },
   { q: 'Do I need to provide the content?', a: 'It helps if you have content or ideas, but you don’t need to write it yourself. Our in-house content team can write and review the copy so it’s clear and ready to convert.' },
-  { q: 'What happens after launch?', a: 'You get 14 days of free support, or 30 days with the Ecommerce package, plus video guides that show you how to update your content. After that, you can subscribe to Website Care and we’ll keep your site fast, secure and up to date.' },
+  { q: 'What happens after launch?', a: 'You get 14 days of free support, plus video guides that show you how to update your content. After that, you can subscribe to Website Care and we’ll keep your site fast, secure and up to date.' },
   { q: 'Can I update the website myself?', a: 'Yes. We build in Webflow so you can edit text, images and blog posts without code, and we give you video guides to show you how.' },
 ];

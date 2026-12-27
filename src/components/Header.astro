@@ -1,5 +1,5 @@
 ---
-import { nav, mobileNav, site } from '../data/site';
+import { nav, site } from '../data/site';
 const base = import.meta.env.BASE_URL;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 // Page paths get the base path; on the page itself, Home glides to the top instead of reloading.
@@ -39,7 +39,7 @@ const link = (href: string) => {
   <div class="container menu__body">
     <nav aria-label="Mobile">
       <ul class="menu__list">
-        {mobileNav.map((l) => (
+        {nav.map((l) => (
           <li class="menu__item"><span class="menu__mask">{l.href ? <a class="menu__link" {...link(l.href)} data-menu-link>{l.label}</a> : <a class="menu__link">{l.label}</a>}</span></li>
         ))}
       </ul>
@@ -47,7 +47,7 @@ const link = (href: string) => {
     <div class="menu__foot" data-menu-foot>
       <p class="large menu__note">Bring us your big question. No pitch, just a real conversation.</p>
       <a class="btn btn--light btn--block" href={site.booking} target="_blank" rel="noopener" data-booking="Menu button">
-        <span class="btn__label"><span>Book a discovery call</span><span aria-hidden="true">Book a discovery call</span></span>
+        <span class="btn__label"><span>Book 15min discovery call</span><span aria-hidden="true">Book 15min discovery call</span></span>
       </a>
     </div>
   </div>
@@ -68,14 +68,14 @@ const link = (href: string) => {
   .wordmark span { display: inline-block; transition: transform 0.5s var(--ease); }
   @media (hover: hover) { .wordmark:hover span { transform: translateY(-4px); } }
   @media (min-width: 768px) { .wordmark { font-size: 22px; } }
-  @media (min-width: 1024px) { .wordmark { font-size: 24px; } }
+  @media (min-width: 1024px) { .wordmark { font-size: 21px; } }
 
   .header__nav { display: none; }
-  .header__nav ul { display: flex; gap: 24px; }
-  .nav-link { font-size: 15px; line-height: 1.55; color: var(--ink-2); white-space: nowrap; transition: color 0.3s; }
+  .header__nav ul { display: flex; gap: 28px; }
+  .nav-link { font-size: 16px; letter-spacing: var(--tracking); line-height: 1.55; color: var(--ink-2); white-space: nowrap; transition: color 0.3s; }
   .nav-link:hover { color: var(--ink); }
   @media (min-width: 768px) { .header__nav { display: block; } .header .menu-btn { display: none; } }
-  @media (min-width: 1024px) { .header__nav ul { gap: 36px; } .nav-link { font-size: 16px; } }
+  @media (min-width: 1024px) { .header__nav ul { gap: 36px; } }
 
   .menu-btn {
     width: 40px; height: 40px; border-radius: var(--r-ctl);
@@ -101,14 +101,14 @@ const link = (href: string) => {
   .menu .menu-btn { border: 0; background: rgb(229 238 244 / 0.1); }
   .menu .menu-btn__bar { background: var(--white); }
   .menu__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 48px; padding-bottom: 32px; overflow-y: auto; }
-  .menu__list { display: grid; gap: 16px; }
+  .menu__list { display: grid; gap: 19px; }
   /* Each link sits in its own mask so it can rise from below the line. */
   .menu__mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
   .menu__link {
-    display: block; font-size: 36px; font-weight: 500; line-height: 1.12; letter-spacing: -0.04em;
+    display: block; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: -0.04em;
     color: var(--white);
   }
-  .menu__foot { display: grid; gap: 24px; }
-  .menu__note { color: var(--white); }
+  .menu__foot { display: grid; gap: 20px; }
+  .menu__note { max-width: 287px; color: var(--white); }
   .menu__foot .btn--light { --btn-bg: var(--bg); }
 </style>

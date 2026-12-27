@@ -1,4 +1,4 @@
-/* Soye Studio
+/* SoyeStudio
    Calm, minimal, a lot of air. One brand teal, a sky blue page and frosted surfaces.
    Type is Onest. Sizes step from mobile (≤767) to tablet (768–1023) to desktop (≥1024),
    matching the text styles in the Figma file. */
@@ -24,8 +24,8 @@
   /* Type scale from the Figma text styles (Mobile / Tablet / Desktop). Headings and paragraphs
      share one letter spacing; labels use none. --blog-h is the heading inside articles. */
   --h1: 40px;
-  --h2: 30px;
-  --h3: 22px;
+  --h2: 36px;
+  --h3: 20px;
   --label: 15px;
   --large: 18px;
   --body: 16px;
@@ -46,10 +46,10 @@
 }
 
 @media (min-width: 768px) {
-  :root { --h1: 44px; --h2: 32px; --h3: 22px; --large: 19px; --blog-h: 28px; --pad: 24px; --section: 96px; --nav-h: 61px; }
+  :root { --h1: 44px; --h2: 40px; --h3: 22px; --large: 19px; --blog-h: 28px; --pad: 24px; --section: 96px; --nav-h: 62px; }
 }
 @media (min-width: 1024px) {
-  :root { --h1: 56px; --h2: 40px; --h3: 24px; --large: 20px; --blog-h: 30px; --pad: 40px; --section: 120px; --nav-h: 78px; }
+  :root { --h1: 56px; --h2: 48px; --h3: 24px; --large: 20px; --blog-h: 30px; --pad: 40px; --section: 120px; --nav-h: 73px; }
 }
 
 /* ---------- Reset ---------- */
@@ -108,6 +108,8 @@ a:focus-visible:not(.btn) { text-decoration: underline; text-underline-offset: 4
 .h1 { font-size: var(--h1); line-height: 1.1; letter-spacing: var(--tracking); }
 .h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: var(--tracking); }
 .h3 { font-size: var(--h3); line-height: 1.25; letter-spacing: var(--tracking); }
+/* Keeps a hyphenated word on one line, where the line is wide enough for it. */
+@media (min-width: 768px) { .nobr { white-space: nowrap; } }
 .label { font-size: var(--label); line-height: 1.4; font-weight: 500; letter-spacing: 0; color: var(--brand); }
 .large { font-size: var(--large); line-height: 1.5; letter-spacing: var(--tracking); color: var(--ink-2); }
 .body { font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: var(--ink-2); }
@@ -119,18 +121,15 @@ a:focus-visible:not(.btn) { text-decoration: underline; text-underline-offset: 4
 .skip-link { position: fixed; left: 12px; top: 12px; z-index: 200; padding: 10px 14px; border-radius: var(--r-ctl); background: var(--brand); color: var(--white); transform: translateY(-160%); transition: transform 0.2s var(--ease); }
 .skip-link:focus { transform: none; }
 
-.section-head { display: grid; gap: 12px; }
-@media (min-width: 1024px) { .section-head { gap: 11px; } }
-
 /* ---------- Button ---------- */
 .btn {
   --btn-bg: var(--brand);
   --btn-fg: var(--white);
   /* Spacing works from these. --inset is the space above and below a line of content,
      including what min-height adds, so an icon can sit the same distance from the side. */
-  --btn-h: 48px;
-  --py: 12px;
-  --px: 20px;
+  --btn-h: 49px;
+  --py: 14px;
+  --px: 22px;
   --r: var(--r-ctl);
   --inset: max(var(--py), (var(--btn-h) - 1lh) / 2);
   position: relative;

@@ -83,7 +83,7 @@ $subject = '=?UTF-8?B?' . base64_encode($clean('Website enquiry from ' . $name .
 $body = "Name: $name\nEmail: {$f['email']}\nWhat can we help with: {$f['topic']}\nWants updates: " . ($f['updates'] ? 'Yes' : 'No')
   . "\nPage: {$f['page']}\n" . ($ref ? "Reference: $ref\n" : '') . "\n{$f['message']}\n";
 $headers = implode("\r\n", [
-  'From: Soye Studio website <' . ($config['mail_from'] ?? 'no-reply@soyestudio.com') . '>',
+  'From: SoyeStudio website <' . ($config['mail_from'] ?? 'no-reply@soyestudio.com') . '>',
   'Reply-To: ' . $clean($f['email']),
   'Content-Type: text/plain; charset=UTF-8',
 ]);

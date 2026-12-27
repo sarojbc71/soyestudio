@@ -4,12 +4,9 @@ import { reasons } from '../data/site';
 ---
 <section class="why section" id="about" aria-labelledby="why-title">
   <div class="container">
-    <div class="section-head">
-      <p class="label" data-reveal>Why Soye Studio</p>
-      <div class="why__head">
-        <h2 id="why-title" class="h2 why__title" data-split>Good enough? Not on our watch.</h2>
-        <p class="large why__lead" data-reveal>Every site we build is responsive, fast and ready for search. That’s the baseline. Here’s what we add on top.</p>
-      </div>
+    <div class="why__head">
+      <h2 id="why-title" class="h2 why__title" data-split>Good enough is not enough for us.</h2>
+      <p class="large why__lead" data-reveal>Every site we build is responsive, fast and ready for search. That’s the baseline. Here’s what we add on top.</p>
     </div>
 
     <ul class="why__grid" data-stagger>
@@ -30,9 +27,11 @@ import { reasons } from '../data/site';
 
 <style>
   /* Spacing from the design. Cards: 1 column on phones, 2 on tablets, 4 on desktop. */
+  .why { background: var(--bg-2); }
   .why__head { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .why__title { max-width: 416px; } }
   @media (min-width: 1024px) {
-    .why__head { grid-template-columns: minmax(0, 416px) minmax(0, 400px); justify-content: space-between; align-items: start; gap: 40px; }
+    .why__head { grid-template-columns: minmax(0, 416px) minmax(0, 411px); justify-content: space-between; align-items: end; gap: 40px; }
   }
 
   .why__grid { display: grid; gap: 16px; margin-top: 32px; }
@@ -43,8 +42,7 @@ import { reasons } from '../data/site';
     position: relative;
     display: flex; flex-direction: column;
     padding: 24px; border-radius: var(--r-card);
-    background: var(--frost);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: var(--white);
   }
   @media (min-width: 1024px) { .reason { min-height: 356px; } }
   .reason__icon {
@@ -53,7 +51,7 @@ import { reasons } from '../data/site';
   }
   .reason__text { display: grid; gap: 8px; padding: 28px 0 24px; }
   .reason__spacer { flex: 1; }
-  .reason__tags { padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--body); line-height: 1.55; color: var(--brand); }
-  @media (min-width: 768px) { .reason__text { padding-top: 32px; } }
-  @media (min-width: 1024px) { .reason__text { padding-top: 40px; } }
+  .reason__tags { padding-top: 14px; border-top: 1px solid var(--line); font-size: var(--body); line-height: 1.55; letter-spacing: var(--tracking); color: var(--brand); }
+  @media (min-width: 768px) { .reason__text { padding: 32px 0 16px; } }
+  @media (min-width: 1024px) { .reason__text { padding: 40px 0 24px; } .reason__tags { padding-top: 16px; } }
 </style>
