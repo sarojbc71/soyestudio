@@ -62,8 +62,8 @@ export type Link = { label: string; url?: string };
 // the same page. Items without an href have no page yet and show as plain text.
 export const nav: { label: string; href?: string }[] = [
   { label: 'About', href: '/about/' },
-  { label: 'Case Studies', href: '/case-studies/' },
   { label: 'Projects', href: '/work/' },
+  { label: 'Case Studies', href: '/case-studies/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Contact', href: '/contact/' },
 ];
