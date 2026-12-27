@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <h2 id="more-title" class="h2" data-split>Read more blogs</h2>
     <ul class="more__list">
       {items.map((p) => (
-        <li data-reveal><BlogCard post={p} /></li>
+        <li data-card><BlogCard post={p} /></li>
       ))}
     </ul>
     <a class="btn more__btn" href={`${base}blog/`}>

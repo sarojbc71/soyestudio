@@ -95,6 +95,11 @@ if (root.classList.contains('no-intro')) {
 }
 const loader = $('[data-loader]');
 
+// Resolves as the loading panel lifts, so cards near the top don't play their entrance under it.
+let showPage = () => {};
+const pageShown = new Promise<void>((resolve) => { showPage = resolve; });
+if (reduced || !loader) showPage();
+
 // Everything the hero entrance moves starts hidden, so nothing shows at full strength
 // under the lifting loader and then blinks out when the entrance begins.
 const heroTargets = {
@@ -180,7 +185,7 @@ function runLoader(): Promise<void> {
         if (!quick) out.to(line, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0.15);
         out.to(panel, { yPercent: -100, duration: quick ? 1.1 : 1.3, ease: 'expo.inOut' }, lift);
         if (heroTargets.cases) out.to(heroTargets.cases, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, lift + 0.4);
-        out.add(() => { hero.play(0); }, lift + 0.7);
+        out.add(() => { hero.play(0); showPage(); }, lift + 0.7);
       }
     };
     gsap.ticker.add(tick);
@@ -190,6 +195,13 @@ function runLoader(): Promise<void> {
 }
 
 /* ---------- Scroll reveals ---------- */
+// Cards wait lower down and invisible, then rise into place one after the other. The ease starts
+// gently enough to see the whole move; a steeper one looks as if the cards just pop in.
+const CARD_DROP = 80;
+const rise = (els: Element[], done?: gsap.TweenVars) => pageShown.then(() => gsap.to(els, {
+  opacity: 1, y: 0, duration: 1.5, ease: 'power2.out', stagger: 0.18, overwrite: 'auto', ...done,
+}));
+
 function initReveals() {
   if (reduced) {
     gsap.set('[data-reveal]', { opacity: 1, y: 0 });
@@ -207,10 +219,9 @@ function initReveals() {
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }),
   });
   for (const group of $$('[data-stagger]')) {
-    gsap.from($$('[data-stagger-item]', group), {
-      opacity: 0, y: 48, duration: 1.2, ease: 'expo.out', stagger: 0.1,
-      scrollTrigger: { trigger: group, start: 'top 85%', once: true },
-    });
+    const items = $$('[data-stagger-item]', group);
+    gsap.set(items, { opacity: 0, y: CARD_DROP });
+    ScrollTrigger.create({ trigger: group, start: 'top 85%', once: true, onEnter: () => rise(items) });
   }
   initCards();
   // Rules draw from left to right.
@@ -230,10 +241,11 @@ function initCards() {
     triggers.forEach((t) => t.kill());
     gsap.killTweensOf(cards);
     const shown = cards.filter((c) => !c.hidden);
-    gsap.set(shown, { opacity: 0, y: 48 });
+    gsap.set(shown, { opacity: 0, y: CARD_DROP });
     triggers = ScrollTrigger.batch(shown, {
-      start: 'top 90%', once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, clearProps: 'transform,opacity' }),
+      // Measured from the lowered position, so a card's own place is already well in view.
+      start: 'top 95%', once: true,
+      onEnter: (els) => rise(els, { clearProps: 'transform,opacity' }),
     });
   };
   play();
