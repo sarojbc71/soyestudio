@@ -34,8 +34,8 @@ Open http://localhost:4321. `npm run build` writes the finished site to `dist/`,
 - **Page loader.** A teal panel with the wordmark and a counter that runs steadily from 000 to 100, finishing once the fonts and first hero image have loaded. It lifts away and the hero headline rises line by line. Repeat visits in the same session get a shorter version.
 - **Smooth scroll.** Lenis, synced with GSAP ScrollTrigger. In-page links glide to their section.
 - **Hero case studies.** On desktop the section pins and the cards move sideways as you scroll, with the images drifting inside their frames. On touch screens they swipe with scroll snap.
-- **Reveals.** Headings rise line by line (GSAP SplitText), images open like a blind, rules draw across and the service icons draw their strokes.
-- **Reviews slider.** A sideways-scrolling row. Swipe, trackpad, mouse drag, arrow buttons or arrow keys move it; after the last review the arrows start again.
+- **Reveals.** Headings rise line by line (GSAP SplitText), project cards rise in one after the other and rules draw across.
+- **Reviews slider.** An endless row. Swipe, trackpad, mouse drag, arrow buttons or arrow keys move it. Without JavaScript it is a plain scrolling list.
 - **CTA lines.** Kept very subtle. On desktop the flow lines from the design act as strings: moving the cursor across one gives it a soft, short ripple. On phones and tablets the lines swell slowly like water, with a faint ripple when the panel scrolls into view or is tapped.
 - **Small touches.** Buttons roll their label letter by letter on hover (GSAP SplitText) and a very slight zoom on project images.
 

@@ -70,7 +70,7 @@ const schema = [
 
           <ul class="grid">
             {projects.map((p, i) => (
-              <li class="item" data-tags={p.tags.map(tagSlug).join(' ')}>
+              <li class="item" data-card data-tags={p.tags.map(tagSlug).join(' ')}>
                 <Image class="item__img" src={projectImage(p.slug)} alt={p.alt} widths={[440, 660, 760, 880]} sizes="(min-width: 1024px) calc((100vw - 120px) / 3), (min-width: 768px) calc(50vw - 36px), 100vw" format="avif" quality={70} loading={i < 3 ? 'eager' : 'lazy'} />
                 <div class="item__text">
                   <ul class="tags" aria-label="Services">
@@ -110,6 +110,7 @@ const schema = [
       if (status) status.textContent = `${shown} projects shown`;
       // The page got shorter or longer: let smooth scrolling and scroll effects measure again.
       window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event('cards:filtered'));
     }),
   );
 </script>
@@ -124,15 +125,18 @@ const schema = [
     .whead { grid-template-columns: minmax(0, 1fr) minmax(0, 490px); align-items: start; gap: 30px; }
     .whead__title { max-width: 10em; }
   }
-  .work__body { display: grid; gap: 40px; }
+  .work__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   @media (min-width: 1024px) { .work__body { gap: 48px; } }
 
-  .filters { display: grid; gap: 16px; }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   @media (min-width: 1024px) { .filters { gap: 24px; } }
   .filters__label { color: var(--ink-3); }
-  .filters__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* On phones the filters are one row that swipes sideways, out to the screen edges, as on the blog. */
+  .filters__row { display: flex; gap: 8px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .filters__row::-webkit-scrollbar { display: none; }
+  @media (min-width: 768px) { .filters__row { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; } }
   .chip {
-    display: inline-flex; align-items: flex-start; gap: 4px; padding: 8px 12px; border: 0; border-radius: 6px;
+    flex: none; display: inline-flex; align-items: flex-start; gap: 4px; padding: 8px 12px; white-space: nowrap; border: 0; border-radius: 6px;
     background: var(--brand-soft); color: var(--brand); font: inherit; font-size: 14px; line-height: 1.3; cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
   }

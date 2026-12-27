@@ -16,9 +16,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
     <ul class="featured__grid">
       {items.map((p) => (
-        <li class="project" data-project>
+        <li class="project" data-project data-card>
           <a class="project__inner" href={p.url} target="_blank" rel="noopener">
-            <div class="project__media" data-clip>
+            <div class="project__media">
               <Picture
                 src={p.image}
                 alt={p.alt}

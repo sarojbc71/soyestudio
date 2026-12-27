@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__intro container">
-    <h1 id="hero-title" class="h1 hero__title" data-split data-hero-title>We design and develop <span class="nobr">high-converting</span> Webflow business websites.</h1>
+    <h1 id="hero-title" class="h1 hero__title" data-split data-hero-title>We design and develop high converting Webflow business websites.</h1>
     <div class="hero__side">
       <p class="large hero__lead" data-hero-fade>SoyeStudio is a creative design agency helping businesses grow online with beautiful, lightning-fast websites built around their content and customers.</p>
       <div class="hero__btn" data-hero-fade>
@@ -62,8 +62,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     .hero__btn .btn { width: auto; }
   }
   @media (min-width: 1024px) {
-    .hero__intro { grid-template-columns: minmax(0, 660px) minmax(0, 464px); justify-content: space-between; column-gap: 38px; align-items: end; }
+    .hero__intro { grid-template-columns: minmax(0, 620px) minmax(0, 464px); justify-content: space-between; column-gap: 38px; align-items: end; }
     .hero__side { gap: 30px; }
+  }
+
+  /* Small laptops: a narrower side column and a slightly smaller title keep the headline on three lines. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .hero__intro { grid-template-columns: minmax(0, 1fr) 330px; }
+    .hero__title { font-size: 50px; }
   }
 
   .hero__cases { margin-top: 40px; }

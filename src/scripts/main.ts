@@ -212,28 +212,32 @@ function initReveals() {
       scrollTrigger: { trigger: group, start: 'top 85%', once: true },
     });
   }
-  // Images open like a blind as they arrive. The image itself is never scaled, so its crop is always
-  // exactly the one in the design.
-  for (const el of $$('[data-clip]')) {
-    gsap.fromTo(el, { clipPath: 'inset(18% 0 0 0)' }, {
-      clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.out', clearProps: 'clipPath',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-    });
-  }
+  initCards();
   // Rules draw from left to right.
   for (const el of $$('[data-rule]')) {
     gsap.from(el, { scaleX: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   }
-  // Service icons draw their strokes.
-  for (const el of $$('[data-draw]')) {
-    const paths = $$<SVGPathElement>('path', el);
-    paths.forEach((p) => {
-      const len = p.getTotalLength();
-      p.style.strokeDasharray = `${len}`;
-      p.style.strokeDashoffset = `${len}`;
+}
+
+/* ---------- Project cards ---------- */
+// Every project and case study card rises in, one after the other, as its row scrolls into view.
+// Filtering the projects lays out a new grid, so the cards that are left play it again.
+function initCards() {
+  const cards = $$('[data-card]');
+  if (!cards.length) return;
+  let triggers: ScrollTrigger[] = [];
+  const play = () => {
+    triggers.forEach((t) => t.kill());
+    gsap.killTweensOf(cards);
+    const shown = cards.filter((c) => !c.hidden);
+    gsap.set(shown, { opacity: 0, y: 48 });
+    triggers = ScrollTrigger.batch(shown, {
+      start: 'top 90%', once: true,
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, clearProps: 'transform,opacity' }),
     });
-    gsap.to(paths, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: 0.12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-  }
+  };
+  play();
+  window.addEventListener('cards:filtered', () => { play(); ScrollTrigger.refresh(); });
 }
 
 /* ---------- Hero case studies: an endless marquee you can also drag ---------- */
@@ -391,10 +395,11 @@ function initNewTabLinks() {
 }
 
 /* ---------- Boot ---------- */
+// Before the reveals, so any extra review cards take part in them.
+initReviews({ reduced });
 initReveals();
 initCases();
 initButtons();
-initReviews({ reduced });
 initStrings({ reduced });
 initPageTransitions();
 

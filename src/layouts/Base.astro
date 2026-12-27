@@ -20,7 +20,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'SoyeStudio: we design and develop high-converting Webflow business websites', imageSize = [1440, 824], type = 'website', published, instant = false } = Astro.props;
+const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'SoyeStudio: we design and develop high converting Webflow business websites', imageSize = [1440, 824], type = 'website', published, instant = false } = Astro.props;
 // The staging preview must never be indexed, whatever the page says.
 const noindex = Astro.props.noindex || import.meta.env.PUBLIC_STAGING === '1';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');

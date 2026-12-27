@@ -50,7 +50,7 @@ const schema = [
 
         <ul class="grid">
           {cases.map((c, i) => (
-            <li class="item" data-reveal>
+            <li class="item" data-card>
               <Image class="item__img" src={caseImage(card(c.slug))} alt={c.cardAlt} widths={[400, 664, 900, 1328]} sizes="(min-width: 1024px) calc(50vw - 60px), 100vw" format="avif" quality={72} loading={i < 2 ? 'eager' : 'lazy'} />
               <div class="item__text">
                 <ul class="tags" aria-label="Services and industry">

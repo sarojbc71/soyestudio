@@ -8,7 +8,7 @@ import { services } from '../data/site';
     <ul class="services__grid" data-stagger>
       {services.map((s) => (
         <li class="service" data-stagger-item>
-          <span class="service__icon" data-draw><Icon name={s.icon} size={50} /></span>
+          <span class="service__icon"><Icon name={s.icon} size={50} /></span>
           <div class="service__text">
             <h3 class="h3">{s.title}</h3>
             <p class="body">{s.text}</p>
