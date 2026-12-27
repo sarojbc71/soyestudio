@@ -198,9 +198,11 @@ function runLoader(): Promise<void> {
 // Cards wait lower down and invisible, then rise into place one after the other. The ease starts
 // gently enough to see the whole move; a steeper one looks as if the cards just pop in.
 const CARD_DROP = 80;
-const rise = (els: Element[], done?: gsap.TweenVars) => pageShown.then(() => gsap.to(els, {
-  opacity: 1, y: 0, duration: 1.5, ease: 'power2.out', stagger: 0.18, overwrite: 'auto', ...done,
-}));
+const rise = async (els: Element[], done?: gsap.TweenVars) => {
+  await pageShown;
+  // Wrapped: a bare tween has a then(), so awaiting it would wait for the whole animation.
+  return { tween: gsap.to(els, { opacity: 1, y: 0, duration: 1.5, ease: 'power2.out', stagger: 0.18, overwrite: 'auto', ...done }) };
+};
 
 function initReveals() {
   if (reduced) {
@@ -237,15 +239,17 @@ function initCards() {
   const cards = $$('[data-card]');
   if (!cards.length) return;
   let triggers: ScrollTrigger[] = [];
+  let rising: gsap.core.Tween[] = [];
   const play = () => {
     triggers.forEach((t) => t.kill());
-    gsap.killTweensOf(cards);
+    rising.forEach((t) => t.kill());
+    rising = [];
     const shown = cards.filter((c) => !c.hidden);
     gsap.set(shown, { opacity: 0, y: CARD_DROP });
     triggers = ScrollTrigger.batch(shown, {
       // Measured from the lowered position, so a card's own place is already well in view.
       start: 'top 95%', once: true,
-      onEnter: (els) => rise(els, { clearProps: 'transform,opacity' }),
+      onEnter: (els) => { rise(els, { clearProps: 'transform,opacity' }).then(({ tween }) => rising.push(tween)); },
     });
   };
   play();
