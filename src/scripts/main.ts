@@ -198,10 +198,15 @@ function runLoader(): Promise<void> {
 // Cards wait lower down and invisible, then rise into place one after the other. The ease starts
 // gently enough to see the whole move; a steeper one looks as if the cards just pop in.
 const CARD_DROP = 80;
-const rise = async (els: Element[], done?: gsap.TweenVars) => {
+const rise = async (els: Element[]) => {
   await pageShown;
+  // An image that is still being decoded would blink in halfway through, so give it a moment first.
+  const images = els.flatMap((el) => $$<HTMLImageElement>('img', el)).filter((img) => img.complete);
+  await Promise.race([Promise.allSettled(images.map((img) => img.decode())), new Promise((r) => setTimeout(r, 250))]);
   // Wrapped: a bare tween has a then(), so awaiting it would wait for the whole animation.
-  return { tween: gsap.to(els, { opacity: 1, y: 0, duration: 1.5, ease: 'power2.out', stagger: 0.18, overwrite: 'auto', ...done }) };
+  // force3D and will-change (global.css) keep each card on its own layer afterwards as well:
+  // dropping the layer on the last frame redraws the card, which shows as a flicker.
+  return { tween: gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.1, force3D: true, overwrite: 'auto' }) };
 };
 
 function initReveals() {
@@ -240,16 +245,21 @@ function initCards() {
   if (!cards.length) return;
   let triggers: ScrollTrigger[] = [];
   let rising: gsap.core.Tween[] = [];
+  let round = 0; // goes up with every filter, so an entrance from before it can't carry on
   const play = () => {
     triggers.forEach((t) => t.kill());
     rising.forEach((t) => t.kill());
     rising = [];
+    round++;
     const shown = cards.filter((c) => !c.hidden);
     gsap.set(shown, { opacity: 0, y: CARD_DROP });
     triggers = ScrollTrigger.batch(shown, {
       // Measured from the lowered position, so a card's own place is already well in view.
       start: 'top 95%', once: true,
-      onEnter: (els) => { rise(els, { clearProps: 'transform,opacity' }).then(({ tween }) => rising.push(tween)); },
+      onEnter: (els) => {
+        const n = round;
+        rise(els).then(({ tween }) => { if (n === round) rising.push(tween); else tween.kill(); });
+      },
     });
   };
   play();

@@ -160,6 +160,7 @@ a:focus-visible:not(.btn) { text-decoration: underline; text-underline-offset: 4
 /* ---------- Reveal defaults (motion script lifts these) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); }
 .js [data-split] { visibility: hidden; }
+.js :is([data-card], [data-stagger-item]) { will-change: transform, opacity; }
 /* Split headings fill their container (up to their max-width), so their width always follows the
    window and SplitText's autoSplit re-splits the lines on every resize. Shrink-to-fit headings
    (centred ones) would otherwise keep the width of their first split. */
