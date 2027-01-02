@@ -1,0 +1,22 @@
+# Serve the site's own 404 page for addresses that don't exist.
+ErrorDocument 404 /404.html
+
+# One address for the site: https://soyestudio.com (www and http redirect here).
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.soyestudio\.com$ [NC]
+RewriteRule ^(.*)$ https://soyestudio.com/$1 [R=301,L]
+
+<IfModule mod_headers.c>
+  # Security: HTTPS only, no MIME sniffing, no framing by other sites, minimal referrer data,
+  # and no access to camera, microphone or location.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Pages always check for a newer version, so a deploy shows up straight away.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
