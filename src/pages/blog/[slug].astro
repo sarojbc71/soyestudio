@@ -28,7 +28,7 @@ const schema = [
     description: post.desc,
     image: shareUrl,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     articleSection: post.topic,
     inLanguage: 'en',
     mainEntityOfPage: { '@id': `${url}#webpage` },
@@ -54,6 +54,7 @@ const schema = [
   imageSize={[Number(share.attributes.width), Number(share.attributes.height)]}
   type="article"
   published={post.date}
+  modified={post.updated}
   schema={schema}
 >
   <Header />

@@ -14,13 +14,14 @@ interface Props {
   imageSize?: [number, number];
   type?: 'website' | 'article';
   published?: string;
+  modified?: string;
   /** Skip the counting loader when a visit starts here, so readers from search see the page at once. */
   instant?: boolean;
   /** For pages search engines should skip, like the 404 page: no index and no canonical. */
   noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'SoyeStudio: we design and develop high converting Webflow business websites', imageSize = [1440, 824], type = 'website', published, instant = false } = Astro.props;
+const { title = site.title, description = site.description, image = 'og.jpg', schema = [], imageAlt = 'SoyeStudio: we design and develop high converting Webflow business websites', imageSize = [1440, 824], type = 'website', published, modified, instant = false } = Astro.props;
 // The staging preview must never be indexed, whatever the page says.
 const noindex = Astro.props.noindex || import.meta.env.PUBLIC_STAGING === '1';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -99,6 +100,7 @@ const graph = {
 
     <meta property="og:type" content={type} />
     {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonical} />

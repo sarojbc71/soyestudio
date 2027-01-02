@@ -6,7 +6,10 @@ import type { ImageMetadata } from 'astro';
 export type Block = { html?: string; img?: string; alt?: string; caption?: string };
 export type Post = {
   slug: string; crumb: string; title: string; seo: string; desc: string; lead: string; card: string;
-  topic: string; mins: number; date: string; hero: string; alt: string; related: string[]; blocks: Block[];
+  topic: string; mins: number; date: string;
+  /** Set when the text of a published post changes, for search engines. */
+  updated?: string;
+  hero: string; alt: string; related: string[]; blocks: Block[];
 };
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/blog/*.jpg', { eager: true });
@@ -126,15 +129,15 @@ export const posts: Post[] = [
   {
     "slug": "website-care-plan",
     "crumb": "Website care plans",
-    "title": "Website care plans: what should happen after launch",
-    "seo": "Website Care Plans Explained | SoyeStudio",
-    "desc": "Learn what a website care plan should cover, what you can do yourself, and when monthly website maintenance is worth paying for.",
-    "lead": "Launch day isn’t the finish line. Here’s what keeps a website healthy, what you can do yourself and when a care plan pays off.",
-    "card": "What keeps a website healthy after launch, and when a care plan is worth paying for.",
+    "title": "Website care plan: what your website needs after launch",
+    "seo": "Website Care Plan: What You Need After Launch | SoyeStudio",
+    "desc": "See what our website care plan covers, what you can update yourself and whether you need one. $200 a month, cancel anytime with 14 days’ notice.",
+    "lead": "We love launch day as much as you do, but we don’t see it as the end. Your website still needs regular care to stay healthy and useful to your business. That’s exactly what our website care plan provides, so your website keeps running smoothly and doing its job long after launch.",
+    "card": "What our website care plan covers, what you can do yourself and whether you need one.",
     "topic": "Webflow",
     "mins": 2,
     "hero": "website-care",
-    "alt": "Webflow website care: a radar watching over security, backups, speed and search",
+    "alt": "Webflow website care, $200 a month: a radar watching over security, backups, speed and search",
     "related": [
       "webflow-page-speed",
       "webflow-seo-checklist",
@@ -142,10 +145,27 @@ export const posts: Post[] = [
     ],
     "blocks": [
       {
-        "html": "<p>Content goes out of date, links break, new pages are needed and browsers change. Without regular care, small problems pile up until the site feels slow or broken.</p><h2 id=\"what-a-website-care-plan-covers\">What a website care plan covers</h2><ul><li><strong>Monitoring:</strong> you know quickly if your site goes down.</li><li><strong>Backups and security:</strong> roll back mistakes and catch problems with forms or integrations early.</li><li><strong>Speed:</strong> pages stay fast as content grows.</li><li><strong>Updates and fixes:</strong> small changes happen without a new project.</li><li><strong>Reports:</strong> see what was done each month.</li></ul><p>New pages and features are bigger work, usually quoted separately. On WordPress, care includes core, theme and plugin updates. Webflow handles platform updates, so your effort goes into content, speed and SEO.</p><h2 id=\"what-you-can-do-yourself\">What you can do yourself</h2><ul><li><strong>Content:</strong> edit text, images and posts in Webflow with the Content editor role. The legacy Editor was retired in August 2026.</li><li><strong>Forms:</strong> send a test and check it reaches the right inbox.</li><li><strong>Search:</strong> review Google Search Console monthly.</li><li><strong>Speed:</strong> run PageSpeed Insights after big changes.</li></ul><h2 id=\"is-a-care-plan-worth-it\">Is a care plan worth it?</h2><p>Yes if your site brings in leads or sales, changes often or has nobody to look after it. If it rarely changes, the free support after launch and an occasional check-up may be enough.</p><h2 id=\"how-our-website-care-works\">How our Website Care works</h2><p>Every project includes 14 days of free support. After that, Website Care is $200 a month with SEO care, speed optimization, content updates and bug fixes, backups, security and a monthly performance report. Cancel with 14 days’ notice. <a href=\"https://cal.com/soyestudio/book-a-call\" target=\"_blank\" rel=\"noopener\">Book a free discovery call</a> to talk it through.</p>"
+        "html": "<p>Would you buy a nice car and never service it? Probably not, and a website is no different. It may run well at first, but over time links may break, content gets old and pages can slow down. Your business keeps changing too, and so do the tools people use to find you online and your website needs to keep up with both.</p><p>Our website care plan keeps those small issues from turning into expensive ones. This guide covers what our plan includes, what you can do yourself and whether you even need it or not.</p><h2 id=\"who-is-this-website-care-plan-for\">Who is this website care plan for?</h2><p>First things first, do you even need our website care plan? If you have a business website, then yes, you’ll probably benefit from it the most. Your content may not stay accurate for long as your business changes, and you might need new blog posts, news pages, events or landing pages along the way.</p><p>Keeping up with all that hassle can take a lot of your business resources, so we’ll take it off your plate and take care of it for you. Fresh content shows potential customers that you care about them and know your services. Search engines like it too, which helps more people find you.</p><p>However, a simple one or two page landing page is different. You put it up for a campaign, it does its job, and then it probably goes offline. In that case, there’s no point in subscribing to our website care plan.</p><h2 id=\"what-a-website-care-plan-covers\">What a website care plan covers</h2><p><strong>24/7 website monitoring:</strong> We are always on the lookout for your website, even when you are sleeping. We make sure it’s running at its best and working as it’s supposed to.</p><p><strong>Content updates:</strong> We take care of simple text and image changes, and add new content using the design elements already on your website, without breaking the existing content and layout. For example, new team members, blog posts, event pages and so on.</p><p><strong>Bug fixes:</strong> If anything isn’t working on your website, we fix it. We pay extra attention whenever we add new content or functionality, since that’s when bugs are most likely to show up.</p><p><strong>Speed and SEO checks:</strong> At the end of every month, we check your website’s speed score, Core Web Vitals and any pages that aren’t indexed on Google. We look closely at newly added pages and make improvements where they’re needed, so your speed and SEO stay at the highest standard possible.</p><p><strong>Backups and security:</strong> We back up your website at least once a month, and more often when we are making updates. If a change goes live by mistake or causes a bug, we can roll it back. We also try to catch problems with forms, integrations, content and other functionality early on.</p><p><strong>Monthly reports:</strong> Content updates, bug fixes and security alone aren’t enough for us. We also give you detailed insights into your website traffic: where it’s coming from, which keywords you are ranking for and what sort of content you can focus on next. We use Google Search Console, Google Analytics and Google Tag Manager, but if you prefer other tools, let us know and we will integrate them for you.</p>"
+      },
+      {
+        "img": "care-plan-search-console",
+        "alt": "Google Search Console performance report showing 140 clicks, 2.26k impressions and the top search queries",
+        "caption": "Google Search Console shows who finds you and what they searched for"
+      },
+      {
+        "html": "<h2 id=\"what-a-website-care-plan-doesnt-cover\">What a website care plan doesn’t cover</h2><p>New pages with different designs and features are bigger work, usually quoted separately. With webflow websites, we already have built it tools like backups, security checks, bandwidth for the website and so on, so most of our effort will go into content, speed and SEO.</p><h2 id=\"what-you-can-do-yourself\">What you can do yourself</h2><p>Webflow have a very user friendly interface so most of the simple content updates, text changes, image updates or event link changes can be done by yourself with the content editor role and we will set up everything for your team. We also provide personalized video guide recorded just for your website to you so you can do the same.</p>"
+      },
+      {
+        "img": "care-plan-webflow-editor",
+        "alt": "A paragraph selected on a website page in Webflow, with its text settings open on the right",
+        "caption": "Preview of webflow editor mode to change text and images"
+      },
+      {
+        "html": "<p>We also provide access to google search console, so you can have a quick look into how your website is performing and where it’s doing better and what sort of content you can focus on. Of course, we will also send you a monthly report of that at the end of the month but if you want to, you can view it anytime as well.</p><h2 id=\"is-a-care-plan-worth-it\">Is a care plan worth it?</h2><p>Yes if your site brings in leads or sales, changes often or has nobody to look after it. If it rarely changes, the free support after launch and an occasional check-up may be enough.</p><h2 id=\"how-our-website-care-works\">How our Website Care works</h2><p>Every project includes 14 days of free support after the website launch. After that, Website Care is $200 a month with 24/7 monitoring, content updates and bug fixes, backups, security and monthly performance reports. You can cancel it anytime with 14 days’ notice.</p><p>If you are interested in our website care plan, <a href=\"https://cal.com/soyestudio/book-a-call\" target=\"_blank\" rel=\"noopener\">Book a free discovery call</a> and we will walk you though the whole process and answer any questions you have.</p>"
       }
     ],
-    "date": "2026-12-01"
+    "date": "2026-12-01",
+    "updated": "2027-01-02"
   },
   {
     "slug": "webflow-vs-wordpress",
